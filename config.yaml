@@ -18,18 +18,18 @@ carpentry: 'incubator'
 # carpentry_description: "Custom Carpentry"
 
 # Overall title for pages.
-title: 'Python Data Model'
+title: 'Python Data Model Visually Explained'
 
 # Date the lesson was created (YYYY-MM-DD, this is empty by default)
-created: ~ # FIXME
+created: 2026-12-20
 
 # Comma-separated list of keywords for the lesson
-keywords: 'Python, references, mutability, copying, memory graph'
+keywords: 'Python, data model, references, aliasing, mutability, shallow copy, deep copy,visualization, memory_graph, The Carpentries'
 
 # Life cycle stage of the lesson
 # refer to <https://docs.carpentries.org/resources/curriculum/lesson-life-cycle.html> for details
 # possible values: pre-alpha, alpha, beta, stable, retired
-life_cycle: 'pre-alpha' # FIXME
+life_cycle: 'pre-alpha'
 
 # License of the lesson
 license: 'CC-BY 4.0'
@@ -41,7 +41,7 @@ source: 'https://github.com/bterwijn/python-data-model'
 branch: 'main'
 
 # Who to contact if there are any issues
-contact: 'team@carpentries.org' # FIXME
+contact: 'bterwijn@gmail.com'
 
 # Navigation ------------------------------------------------
 #
