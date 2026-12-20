@@ -2,8 +2,9 @@
 site: sandpaper::sandpaper_site
 ---
 
-This is a new lesson built with [The Carpentries Workbench][workbench]. 
+Learn how Python names refer to objects and how aliasing, mutation, and copying
+affect your data. Use memory_graph to visualize the references behind common
+Python operations.
 
-
-[workbench]: https://carpentries.github.io/sandpaper-docs
-
+Start with [setup](learners/setup.md), then work through the Python Data Model
+episode. Basic familiarity with Python variables and lists is recommended.

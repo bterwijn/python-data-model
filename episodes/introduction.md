@@ -1,114 +1,227 @@
 ---
-title: "Using Markdown"
-teaching: 10 # teaching time in minutes
-exercises: 2 # exercise time in minutes
+title: "Python Data Model"
+teaching: 35
+exercises: 20
 ---
 
-:::::::::::::::::::::::::::::::::::::: questions 
+:::::::::::::::::::::::::::::::::::::: questions
 
-- How do you write a lesson using Markdown and `{sandpaper}`?
+- How do Python names refer to objects?
+- When does a change affect another name, and when is a copy independent?
 
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
 ::::::::::::::::::::::::::::::::::::: objectives
 
-- Explain how to use markdown with The Carpentries Workbench
-- Demonstrate how to include pieces of code, figures, and nested challenge blocks
+- Explain references, identity, aliasing, mutation, and rebinding.
+- Predict the effects of assignment and shallow and deep copies of nested data.
+- Use memory_graph to inspect relationships between Python objects.
 
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
-## Introduction
+## Reading a memory graph
 
-This is a lesson created via The Carpentries Workbench. It is written in
-[Pandoc-flavored Markdown](https://pandoc.org/MANUAL.html) for static files and
-[R Markdown][r-markdown] for dynamic files that can render code into output. 
-Please refer to the [Introduction to The Carpentries 
-Workbench](https://carpentries.github.io/sandpaper-docs/) for full documentation.
+Python names refer to objects. Assignment binds a name to an object; it does
+not normally copy the object. Containers such as lists also hold references to
+objects. In a memory graph, follow the arrows from names or container entries
+to the objects they reference. Two arrows pointing to the same object indicate
+sharing.
 
-What you need to know is that there are three sections required for a valid
-Carpentries lesson:
+The figures in this lesson are generated with
+[memory_graph](https://github.com/bterwijn/memory_graph#python-data-model).
+To generate your own, follow the [setup instructions](../learners/setup.md).
+Each code example is independent. Run it in a Python script, then open the
+named PNG file. `mg.render` writes a graph of the supplied mapping of names to
+objects; passing a small mapping keeps the graph focused.
 
- 1. `questions` are displayed at the beginning of the episode to prime the
-    learner for the content.
- 2. `objectives` are the learning objectives for an episode displayed with
-    the questions.
- 3. `keypoints` are displayed at the end of the episode to reinforce the
-    objectives.
+## References and aliasing
 
-:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: instructor
+```python
+import memory_graph as mg
 
-Inline instructor notes can help inform instructors of timing challenges
-associated with the lessons. They appear in the "Instructor View"
-
-::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
-
-::::::::::::::::::::::::::::::::::::: challenge 
-
-## Challenge 1: Can you do it?
-
-What is the output of this command?
-
-```r
-paste("This", "new", "lesson", "looks", "good")
+a = [4, 3, 2]
+b = a
+b.append(1)
+print(a, b)
+print(a is b)
+mg.render({"a": a, "b": b}, "aliasing.png")
 ```
 
-:::::::::::::::::::::::: solution 
-
-## Output
- 
 ```output
-[1] "This new lesson looks good"
+[4, 3, 2, 1] [4, 3, 2, 1]
+True
 ```
 
+![A memory graph with both a and b pointing to the same list, containing 4, 3, 2, and 1.](https://raw.githubusercontent.com/bterwijn/memory_graph/main/images/mutable2.png){alt='Both a and b point to one list containing 4, 3, 2, and 1.'}
+
+`a` and `b` are **aliases**: both refer to the same list. `append` mutates
+that list, so the change is visible through either name. `is` tests object
+identity, whereas `==` compares values: two separate lists can be equal
+without being the same object.
+
+```python
+x = [1, 2]
+y = [1, 2]
+print(x == y, x is y)
+```
+
+```output
+True False
+```
+
+## Mutation and rebinding
+
+Lists, dictionaries, and sets are mutable: their contents can change without
+replacing the object. Integers, strings, and tuples are immutable: they cannot
+be changed in place. Operations that appear to change an immutable object
+instead produce another value and bind the name to it.
+
+```python
+import memory_graph as mg
+
+a = (4, 3, 2)
+b = a
+mg.render({"a": a, "b": b}, "tuple-before.png")
+b += (1,)
+mg.render({"a": a, "b": b}, "tuple-after.png")
+print(a, b)
+```
+
+```output
+(4, 3, 2) (4, 3, 2, 1)
+```
+
+![Before tuple concatenation, a and b refer to the same tuple.](https://raw.githubusercontent.com/bterwijn/memory_graph/main/images/immutable1.png){alt='Both a and b point to one tuple containing 4, 3, and 2.'}
+
+![After tuple concatenation, b refers to a different tuple.](https://raw.githubusercontent.com/bterwijn/memory_graph/main/images/immutable2.png){alt='a points to the original tuple and b points to a tuple containing 4, 3, 2, and 1.'}
+
+The first graph has two arrows to one tuple. In the second, `b` has been
+**rebound** to the result of concatenation; `a` still refers to the original
+tuple. Immutability is not recursive: a tuple cannot replace its entries, but
+a list inside it can still be mutated.
+
+Rebinding also matters for mutable objects. For lists, `+=` extends the
+existing list, whereas `+` creates a new list:
+
+```python
+a = [100, 200]
+b = a
+b += [300]
+print(a, b, a is b)
+b = b + [400]
+print(a, b, a is b)
+```
+
+```output
+[100, 200, 300] [100, 200, 300] True
+[100, 200, 300] [100, 200, 300, 400] False
+```
+
+The behavior of `+=` depends on the type; do not assume it always mutates.
+
+::::::::::::::::::::::::::::::::::::: challenge
+
+## Predict the aliases
+
+Before running this code, predict the two lists and whether `a is b` is true.
+Draw the arrows after each assignment, and check your prediction with
+`mg.render({"a": a, "b": b}, "challenge-alias.png")`.
+
+```python
+import memory_graph as mg
+
+a = [1, 2]
+b = a
+b.append(3)
+b = [4]
+```
+
+:::::::::::::::::::::::: solution
+
+`a` is `[1, 2, 3]`, `b` is `[4]`, and `a is b` is `False`. The append
+changed the shared list; the final assignment rebound only `b`.
+
 :::::::::::::::::::::::::::::::::
+::::::::::::::::::::::::::::::::::::::::::::::::
 
+## Assignment, shallow copy, and deep copy
 
-## Challenge 2: how do you nest solutions within challenge blocks?
+For nested lists, compare these three ways to bind another name:
 
-:::::::::::::::::::::::: solution 
+```python
+import copy
+import memory_graph as mg
 
-You can add a line with at least three colons and a `solution` tag.
+a = [[1, 2], ["x", "y"]]
+c1 = a
+c2 = copy.copy(a)
+c3 = copy.deepcopy(a)
+mg.render({"a": a, "c1": c1, "c2": c2, "c3": c3}, "copies.png")
+```
+
+![Memory graph comparing assignment, a shallow copy, and a deep copy of a nested list.](https://raw.githubusercontent.com/bterwijn/memory_graph/main/images/copy_mutable.png){alt='a and c1 share the outer list; c2 has a separate outer list pointing to the same inner lists; c3 has separate outer and inner lists.'}
+
+- Assignment (`c1`) copies no list: it refers to the same outer list as `a`.
+- A **shallow copy** (`c2`) creates a new outer list, but its entries refer to
+  the same inner lists as `a`. For lists, `a.copy()` and `a[:]` are also
+  shallow copies.
+- A **deep copy** (`c3`) recursively copies the nested mutable lists, so
+  changes to those lists do not affect `a`.
+
+For example, after the code above, `c2.append([3])` does not change `a`,
+but `c2[0].append(3)` changes the inner list shared with `a` and `c1`.
+`c3[0].append(4)` changes only the deep-copied inner list.
+
+Deep copying does not promise a distinct object for every value: immutable
+objects may be shared, and the copy mechanism preserves sharing within the
+copied structure. Custom objects can also define their own copying behavior.
+For example, a deep copy of a tuple containing a list must copy the list even
+though the tuple itself is immutable.
+
+::::::::::::::::::::::::::::::::::::: challenge
+
+## Predict a nested copy
+
+What does each `print` show? Draw a graph first, then run the code and use
+memory_graph to inspect `original`, `shallow`, and `deep`.
+
+```python
+import copy
+import memory_graph as mg
+
+original = [[1], [2]]
+shallow = original.copy()
+deep = copy.deepcopy(original)
+shallow[0].append(3)
+deep[1].append(4)
+shallow.append([5])
+print(original)
+print(shallow)
+print(deep)
+mg.render({"original": original, "shallow": shallow, "deep": deep},
+          "challenge-copies.png")
+```
+
+:::::::::::::::::::::::: solution
+
+```output
+[[1, 3], [2]]
+[[1, 3], [2], [5]]
+[[1], [2, 4]]
+```
+
+The first inner list is shared by `original` and `shallow`. Their outer lists
+are separate, and the nested lists in `deep` are separate from the originals.
 
 :::::::::::::::::::::::::::::::::
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
-## Figures
+::::::::::::::::::::::::::::::::::::: keypoints
 
-You can use standard markdown for static figures with the following syntax:
-
-`![optional caption that appears below the figure](figure url){alt='alt text for
-accessibility purposes'}`
-
-![You belong in The Carpentries!](https://raw.githubusercontent.com/carpentries/logo/master/Badge_Carpentries.svg){alt='Blue Carpentries hex person logo with no text.'}
-
-::::::::::::::::::::::::::::::::::::: callout
-
-Callout sections can highlight information.
-
-They are sometimes used to emphasise particularly important points
-but are also used in some lessons to present "asides": 
-content that is not central to the narrative of the lesson,
-e.g. by providing the answer to a commonly-asked question.
+- Assignment binds a name to an object; aliases share an object.
+- Mutation changes an object, while rebinding changes what one name refers to.
+- A shallow copy shares nested objects; a deep copy recursively copies nested
+  mutable objects, subject to the object's copying behavior.
+- A memory graph makes references and shared objects visible.
 
 ::::::::::::::::::::::::::::::::::::::::::::::::
-
-
-## Math
-
-One of our episodes contains $\LaTeX$ equations when describing how to create
-dynamic reports with {knitr}, so we now use mathjax to describe this:
-
-`$\alpha = \dfrac{1}{(1 - \beta)^2}$` becomes: $\alpha = \dfrac{1}{(1 - \beta)^2}$
-
-Cool, right?
-
-::::::::::::::::::::::::::::::::::::: keypoints 
-
-- Use `.md` files for episodes when you want static content
-- Use `.Rmd` files for episodes when you need to generate output
-- Run `sandpaper::check_lesson()` to identify any issues with your lesson
-- Run `sandpaper::build_lesson()` to preview your lesson locally
-
-::::::::::::::::::::::::::::::::::::::::::::::::
-
-[r-markdown]: https://rmarkdown.rstudio.com/

@@ -35,7 +35,7 @@ life_cycle: 'pre-alpha'
 license: 'CC-BY 4.0'
 
 # Link to the source repository for this lesson
-source: 'https://github.com/carpentries/workbench-template-md' # FIXME
+source: 'https://github.com/bterwijn/python-data-model'
 
 # Default branch of your lesson
 branch: 'main'
