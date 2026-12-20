@@ -2,53 +2,36 @@
 title: Setup
 ---
 
-FIXME: Setup instructions live in this document. Please specify the tools and
-the data sets the Learner needs to have installed.
+You should be familiar with running Python code and with basic lists and
+variables. No data files are needed.
 
-## Data Sets
+## Run locally
 
-<!--
-FIXME: place any data you want learners to use in `episodes/data` and then use
-       a relative link ( [data zip file](data/lesson-data.zip) ) to provide a
-       link to it, replacing the example.com link.
--->
-Download the [data zip file](https://example.com/FIXME) and unzip it to your Desktop
+Install Python 3 and [Graphviz](https://graphviz.org/download/), including its
+`dot` executable. In a terminal, install memory_graph with:
 
-## Software Setup
+```bash
+python -m pip install --upgrade memory_graph
+```
 
-::::::::::::::::::::::::::::::::::::::: discussion
+On systems where Python 3 is invoked as `python3`, use that command instead.
+Check the installation with:
 
-### Details
+```bash
+python -c "import memory_graph; print('memory_graph is available')"
+dot -V
+```
 
-Setup for different systems can be presented in dropdown menus via a `spoiler`
-tag. They will join to this discussion block, so you can give a general overview
-of the software used in this lesson here and fill out the individual operating
-systems (and potentially add more, e.g. online setup) in the solutions blocks.
+Run each lesson example as a Python script, or in an interactive Python
+session. `mg.render` writes a PNG into the current working directory; open it
+with an image viewer. If `dot` is not found, ensure Graphviz is installed and
+its executable is on your PATH.
 
-:::::::::::::::::::::::::::::::::::::::::::::::::::
+## Use a browser instead
 
-:::::::::::::::: spoiler
-
-### Windows
-
-Use PuTTY
-
-::::::::::::::::::::::::
-
-:::::::::::::::: spoiler
-
-### MacOS
-
-Use Terminal.app
-
-::::::::::::::::::::::::
-
-
-:::::::::::::::: spoiler
-
-### Linux
-
-Use Terminal
-
-::::::::::::::::::::::::
-
+The [Memory Graph Web Debugger](https://memory-graph.com/) runs without local
+installation. Enter a Python example there and step through it to inspect the
+graph. For a ready-to-run comparison of copies, open
+[the copying example](https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/memory_graph/refs/heads/main/src/copies.py&play).
+In the debugger, omit `import memory_graph` and `mg.render` lines: the debugger
+displays the program state itself.
