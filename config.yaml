@@ -68,6 +68,7 @@ contact: 'bterwijn@gmail.com'
 # Order of episodes in your lesson
 episodes: 
 - introduction.md
+- mutability.Rmd
 
 # Information for Learners
 learners: 
