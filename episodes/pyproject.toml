@@ -3,6 +3,6 @@ requires = ["setuptools"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "python_code_figs"
+name = "files"
 version = "0.1.0"
 dependencies = []

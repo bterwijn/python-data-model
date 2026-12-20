@@ -19,8 +19,8 @@ exercises: 20
 
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
-```{python, file="files/python_code_figs/immutable.py", eval=FALSE, python.reticulate=FALSE}
+```{python, file="files/immutable.py", eval=FALSE, python.reticulate=FALSE}
 ```
 
-```{python, file="python_code_figs/mutable.py", eval=FALSE, python.reticulate=FALSE}
+```{python, file="files/mutable.py", eval=FALSE, python.reticulate=FALSE}
 ```
