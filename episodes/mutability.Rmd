@@ -19,5 +19,5 @@ exercises: 20
 
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
-```{python, file="python_code_figs/immutable.py", eval=FALSE}
+```{python, file="episodes/python_code_figs/immutable.py", eval=FALSE}
 ```
