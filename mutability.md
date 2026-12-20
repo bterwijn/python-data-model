@@ -30,6 +30,11 @@ mg.render(locals(), 'immutable1.png')
 b += (1,)
 mg.render(locals(), 'immutable2.png')
 ```
+| ![mutable1.png](https://raw.githubusercontent.com/bterwijn/memory_graph/main/images/immutable1.png) | ![mutable2.png](https://raw.githubusercontent.com/bterwijn/memory_graph/main/images/immutable2.png) |
+|:-----------------------------------------------------------:|:-------------------------------------------------------------:|
+| immutable1.png | immutable2.png |
+Or run in [Memory Graph Web Debugger]().
+
 
 
 ``` python
