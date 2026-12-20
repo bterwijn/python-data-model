@@ -35,12 +35,6 @@ mg.render(locals(), 'immutable2.png')
 | immutable1.png | immutable2.png |
 Or see it in [Memory Graph Web Debugger](https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/immutable_wd.py&play).
 
-link2:
-
-Or see it in [Memory Graph Web Debugger](https://memory-graph.com/#codeurl=https%3A%2F%2Fraw.githubusercontent.com%2Fbterwijn%2Fpython-data-model%2Frefs%2Fheads%2Fmain%2Fepisodes%2Ffiles%2Fimmutable_wd.py&play).
-
-html:
-<a href="https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/immutable_wd.py&amp;play">Memory Graph Web Debugger</a>
 
 
 ``` python
@@ -53,3 +47,7 @@ mg.render(locals(), 'mutable1.png')
 b += [1]  # equivalent to:  b.append(1)
 mg.render(locals(), 'mutable2.png')
 ```
+| ![mutable1.png](https://raw.githubusercontent.com/bterwijn/memory_graph/main/images/mutable1.png) | ![mutable2.png](https://raw.githubusercontent.com/bterwijn/memory_graph/main/images/mutable2.png) |
+|:-----------------------------------------------------------:|:-------------------------------------------------------------:|
+| immutable1.png | immutable2.png |
+Or see it in [Memory Graph Web Debugger](https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/mutable_wd.py&play).
