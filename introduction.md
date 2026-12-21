@@ -40,15 +40,15 @@ We can use the `id()` function or the `is` operattor to test if variables refere
 
 
 ``` python
-print(id(a))  # 139331986756160  different each run
+print(id(a))  # 139331986756160  different number each run
 print(id(b))  # 139331986754368
 print(id(c))  # 139331986756160  same as id(a)
 
-print(a == b)  # True
-print(a is b)  # False
+print(a is c)  # True   reference same values
+print(a == c)  # True   values are equal
 
-print(a == c)  # True
-print(a is c)  # True
+print(a is b)  # False  don't reference same values
+print(a == b)  # True   values are equal
 ```
 
 Note that `a is b` tests is `a` and `b` have the same identity so it returns `False`, whereas `a == b` tests if their value is equal so it returns `True` as both reference a `[1, 2]` list value.
@@ -65,8 +65,8 @@ c = a
 mg.render(locals(), 'locals1.png')
 
 c[0] = 10
+print(a, c)  # [10, 2] [10, 2]
 mg.render(locals(), 'locals2.png')
-
 ```
 ![locals2.png](files/introduction/locals2.png) |
 |:---------------:|
@@ -84,9 +84,11 @@ c = a
 mg.render(locals(), 'locals1.png')
 
 c[0] = 10
+print(a, c)  # [10, 2] [10, 2]
 mg.render(locals(), 'locals2.png')
 
 a[1] = 200
+print(a, c)  # [10, 200] [10, 200]
 mg.render(locals(), 'locals3.png')
 ```
 ![locals3.png](files/introduction/locals3.png) |
