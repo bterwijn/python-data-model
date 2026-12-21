@@ -1,15 +1,15 @@
 
 # Output of this program?
-mylist1  = [10, 20]
-mytuple1 = (10, 20)
+list1  = [10, 20]
+tuple1 = (10, 20)
 
-mylist2  = mylist1
-mytuple2 = mytuple1
+list2  = list1
+tuple2 = tuple1
 
-mylist2  += [30]
-mytuple2 += (30,)
+list2  += [30]
+tuple2 += (30,)
 
-print(mylist2, mytuple2)
+print(list2, tuple2)
 # --- possible answers ---
 # A) [10, 20] (10, 20)
 # B) [10, 20, 30] (10, 20)
