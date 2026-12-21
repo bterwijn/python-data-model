@@ -6,7 +6,7 @@ exercises: 20
 
 :::::::::::::::::::::::::::::::::::::: questions
 
-- How do Python names refer to values?
+- How do Python variables refer to values?
 
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
