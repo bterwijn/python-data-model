@@ -353,7 +353,7 @@
 <div class="inner">
 <h3 class="card-title">Questions</h3>
 <ul>
-<li>How do Python names refer to values?</li>
+<li>How do Python variables refer to values?</li>
 </ul>
 </div>
 </div>
@@ -626,17 +626,20 @@ any links that you are not going to use.
 <div class="section level1">
 <h1 id="mutability">Mutability<a class="anchor" aria-label="anchor" href="#mutability"></a>
 </h1>
-<p>Python has two distiction categories of types, immutable and mutable
+<p>Python has two distict categories of types, immutable and mutable
 types:</p>
-<p><strong>immutable types</strong>: bool, int, float, complex, str,
-tuple, frozenset, frozendict, bytes <strong>mutable types</strong>:
-list, set, dict, classes, … (most other types)</p>
+<p><strong>immutable types</strong>: <code>bool</code>,
+<code>int</code>, <code>float</code>, <code>complex</code>,
+<code>str</code>, <code>tuple</code>, <code>frozenset</code>,
+<code>frozendict</code>, <code>bytes</code></p>
+<p><strong>mutable types</strong>: <code>list</code>, <code>set</code>,
+<code>dict</code>, and classes, … (most other types)</p>
 <div class="section level2">
 <h2 id="immutable-type">Immutable Type<a class="anchor" aria-label="anchor" href="#immutable-type"></a>
 </h2>
 <p>When a value of immutable type is changed it does
 <strong>not</strong> mutate in place, instead an automatic copy is made,
-and therefore it’s old value is preserved.</p>
+and therefore its old value is preserved.</p>
 <p>An example, in the code below variable <code>a</code> and
 <code>b</code> both reference the same tuple value
 <code>(4, 3, 2)</code>. A tuple is an immutable type and so when we
@@ -680,10 +683,8 @@ mutate in place, so no automatic copy is made.</p>
 <p>An example, in the code below variable <code>a</code> and
 <code>b</code> both reference the same list value
 <code>[4, 3, 2]</code>. A list is a mutable type and so when we change
-variable <code>b</code> its value can be mutated in place and thus
-<code>a</code> and <code>b</code> both reference the same new value
-afterwards. Thus changing <code>b</code> also changes <code>a</code> and
-vice versa.</p>
+variable <code>b</code> its value is mutated in place and so both
+<code>a</code> and <code>b</code> are changed.</p>
 <div class="codewrapper sourceCode" id="cb2">
 <h3 class="code-label">PYTHON<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
 </h3>
@@ -712,6 +713,24 @@ vice versa.</p>
 </table>
 <p>Or see it in <a href="https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/mutable_wd.py&amp;play" class="external-link">Memory
 Graph Web Debugger</a>.</p>
+</div>
+<div class="section level2">
+<h2 id="why-mutable-types">Why Mutable Types?<a class="anchor" aria-label="anchor" href="#why-mutable-types"></a>
+</h2>
+<p>We have to be careful with a value of mutable types as changing it
+can change the value of multiple variables. If we are not careful this
+can easily result in incorrect output of a program (bugs). Then why does
+Python have mutable types?</p>
+<p>One reason is that mutable types make Python faster. If every time we
+change or add a value to a long list, this list needs to be copied, then
+this would be very slow. It’s much faster for a list to mutate in
+place.</p>
+<p>On the other hand, the immutable types <code>bool</code>,
+<code>int</code>, <code>float</code>, <code>complex</code> have very
+small values so copying is not much of a concern, and the larger
+immutables types <code>str</code>, <code>tuple</code>,
+<code>frozenset</code>, <code>frozendict</code>, <code>bytes</code>
+generally don’t need to change as much.</p>
 <div id="challenge1" class="callout challenge">
 <div class="callout-square">
 <i class="callout-icon" data-feather="zap"></i>
@@ -906,14 +925,12 @@ Graph Web Debugger</a>.</p>
 <ul>
 <li>when changed, a value of mutable type mutates in place</li>
 <li>when changed, a value of immutable type does <strong>not</strong>
-mutate in place, instead it is copied and its the old value is
+mutate in place, instead it is copied so that its old value is
 preserved</li>
 <li>immutable types are: <code>bool</code>, <code>int</code>,
 <code>float</code>, <code>complex</code>, <code>str</code>,
 <code>tuple</code>, <code>frozenset</code>, <code>frozendict</code>,
-<code>bytes</code>
-</li>
-<li>most other types are mutable</li>
+<code>bytes</code>, most other types are mutable types</li>
 </ul>
 </div>
 </div>
