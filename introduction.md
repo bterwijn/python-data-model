@@ -36,7 +36,9 @@ mg.render(locals(), 'locals1.png')
 |:---------------:|
 | locals1.png |
 
-We can use the `id()` function or the `is` operattor to test if variables reference the same value. If two variables reference the same value, here `a` and `c`, they have the same `id()` and `a is c` returns `True`. But testing this way gets impractical as a program gets larger and gets more variables. A quicker way to understand which values are sharing values is making a memory graph.
+## Identity
+
+We can use the `id()` function to get the identity of a value, or the `is` operator to test if variables reference the same value. If two variables reference the same value, here `a` and `c`, their identity is same `id()` and `a is c` returns `True`. But testing this way gets impractical as a program gets larger and gets more variables. A quicker way to understand which variables are sharing values is making a memory graph.
 
 
 ``` python
@@ -52,6 +54,9 @@ print(a == b)  # True   values are equal
 ```
 
 Note that `a is b` tests is `a` and `b` have the same identity so it returns `False`, whereas `a == b` tests if their value is equal so it returns `True` as both reference a `[1, 2]` list value.
+
+
+## Changing Shared Values
 
 If we now use `c[0] = 10` to set the first value in the list to `10`, we see that both `c` and `a` change.
 
@@ -94,6 +99,42 @@ mg.render(locals(), 'locals3.png')
 ![locals3.png](files/introduction/locals3.png) |
 |:---------------:|
 | locals3.png |
+
+## Memory Graph
+
+We can render and save a memory graph of any value, like `locals()` or a variable, to many file formats like 'png', 'pdf', 'svg', ... using:
+
+```python
+mg.render(any_value, "filename.pdf")
+```
+
+We can also make a memory graph pop up using:
+
+```python
+mg.show(any_value)
+```
+
+or pop up and wait for an &lt;Enter&gt; key press before continuing Python execution using:
+
+```python
+mg.block(any_value, data)
+```
+
+## Memory Graph Web Debugger
+
+A better way to see the memory graph is to run a Python program in the Memory Graph Web Debugger (MGDB) where we don't need to add any `mg.render`, `mg.show`, ... calls to our program. We can run our program above in MGDB by [clicking this link](https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/introduction/references3_wd.py&play)
+
+
+The program runs line by line and shows the memory graph at each step.
+
+last executed line
+next line
+
+pause/play
+speed
+step into
+history
+
 
 
 type?
