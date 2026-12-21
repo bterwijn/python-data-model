@@ -31,6 +31,17 @@ b += (1,)
 mg.render(locals(), 'immutable2.png')
 ```
 
+<table>
+    <tr>
+        <td style="text-align: center;"><img src="files/immutable1.png" alt="immutable1.png"></td>
+        <td style="text-align: center;"><img src="files/immutable2.png" alt="immutable2.png"></td>
+    </tr>
+    <tr>
+        <td style="text-align: center;">immutable1.png</td>
+        <td style="text-align: center;">immutable2.png</td>
+    </tr>
+</table>
+
 | ![mutable1.png](files/immutable1.png){style="filter: none !important;"} | ![mutable2.png](files/immutable2.png){style="filter: none !important;"} |
 |:-----------------------------------------------------------:|:-------------------------------------------------------------:|
 | immutable1.png | immutable2.png |
@@ -52,7 +63,7 @@ mg.render(locals(), 'mutable1.png')
 b += [1]  # equivalent to:  b.append(1)
 mg.render(locals(), 'mutable2.png')
 ```
-| ![mutable1.png](https://raw.githubusercontent.com/bterwijn/memory_graph/main/images/mutable1.png) | ![mutable2.png](https://raw.githubusercontent.com/bterwijn/memory_graph/main/images/mutable2.png) |
+| ![mutable1.png](files/mutable1.png) | ![mutable2.png](files/mutable2.png) |
 |:-----------------------------------------------------------:|:-------------------------------------------------------------:|
 | immutable1.png | immutable2.png |
 Or see it in [Memory Graph Web Debugger](https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/mutable_wd.py&play).
