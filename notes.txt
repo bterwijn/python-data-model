@@ -1,0 +1,45 @@
+
+
+# install docker on Linux Mint
+
+sudo apt update
+sudo apt install docker.io
+sudo systemctl enable --now docker
+
+
+test install:
+
+sudo docker run --rm hello-world
+
+
+download Carpentries/workbench:
+
+sudo docker pull carpentries/workbench-docker:latest
+
+
+in config.yaml directory run:
+
+sudo docker run --rm -it \
+    --user "$(id -u):$(id -g)" \
+    -e HOME=/home/rstudio \
+    -v "$PWD:/lesson" \
+    -w /lesson \
+    -p 127.0.0.1:4321:4321 \
+    --entrypoint R \
+    carpentries/workbench-docker:latest \
+    -e 'sandpaper::serve(host="0.0.0.0", port=4321, quiet=FALSE)'
+
+this is in script 'workbench.sh'
+
+
+With options:
+
+--rm                     Removes the container when stopped.
+--user                   Runs with your Linux user and group IDs.
+-v "$PWD:/lesson"        Makes your local repository available inside Docker.
+-w /lesson               Sets the working directory.
+-p 127.0.0.1:4321:4321   Exposes the website on your local machine only.
+--entrypoint R           Starts R directly instead of RStudio Server.
+sandpaper::serve()       Builds, serves and monitors your lesson for changes.
+
+The bind mount means your files remain on your Linux Mint filesystem, including after the container is removed.
