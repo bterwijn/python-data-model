@@ -1,6 +1,6 @@
 #!/bin/bash
 
-python_files=$(find . -name '*.py' ! -name '__init__.py' ! -name '*_wd.py')
+python_files=$(find . -name '*.py' ! -name '__init__.py' ! -name '*_wd.py' ! -name 'run_*.py')
 
 remove_lines=(
     "import memory_graph"
