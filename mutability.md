@@ -31,7 +31,7 @@ b += (1,)
 mg.render(locals(), 'immutable2.png')
 ```
 
-| ![mutable1.png](files/immutable1.png) | ![mutable2.png](files/immutable2.png) |
+| ![mutable1.png](files/immutable1.png){style="filter: none !important;"} | ![mutable2.png](files/immutable2.png){style="filter: none !important;"} |
 |:-----------------------------------------------------------:|:-------------------------------------------------------------:|
 | immutable1.png | immutable2.png |
 
