@@ -66,38 +66,38 @@ On the other hand, the immutable types `bool`, `int`, `float`, `complex` have ve
 
 ::::::::::::::::::::::::::::::::::::: challenge
 ## challenge1
-```{python, file="files/exercise1.py", eval=FALSE, python.reticulate=FALSE}
+```{python, file="files/challenge1.py", eval=FALSE, python.reticulate=FALSE}
 ```
 :::::::::::::::::::::::: solution
-[Solution](https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/exercise1.py&play)
+[Solution](https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/challenge1.py&play)
 :::::::::::::::::::::::::::::::::
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
 
 ::::::::::::::::::::::::::::::::::::: challenge
 ## challenge2
-```{python, file="files/exercise2.py", eval=FALSE, python.reticulate=FALSE}
+```{python, file="files/challenge2.py", eval=FALSE, python.reticulate=FALSE}
 ```
 :::::::::::::::::::::::: solution
-[Solution](https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/exercise2.py&play)
+[Solution](https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/challenge2.py&play)
 :::::::::::::::::::::::::::::::::
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
 ::::::::::::::::::::::::::::::::::::: challenge
 ## challenge3
-```{python, file="files/exercise3.py", eval=FALSE, python.reticulate=FALSE}
+```{python, file="files/challenge3.py", eval=FALSE, python.reticulate=FALSE}
 ```
 :::::::::::::::::::::::: solution
-[Solution](https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/exercise3.py&play)
+[Solution](https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/challenge3.py&play)
 :::::::::::::::::::::::::::::::::
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
 ::::::::::::::::::::::::::::::::::::: challenge
 ## challenge4
-```{python, file="files/exercise4.py", eval=FALSE, python.reticulate=FALSE}
+```{python, file="files/challenge4.py", eval=FALSE, python.reticulate=FALSE}
 ```
 :::::::::::::::::::::::: solution
-[Solution](https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/exercise4.py&play)
+[Solution](https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/challenge4.py&play)
 :::::::::::::::::::::::::::::::::
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
