@@ -18,36 +18,36 @@ exercises: 20
 
 # References
 
-The Python Data Model determines how we should think about data in Python. A variable is just a name that references a value, also called an object. Multiple variables can reference the same value.
+The **Python Data Model** determines how we should think about data in Python. A variable is just a name that references a value, also called an object. Multiple variables can reference the same value.
 
 An example, here we create three variables `a`, `b`, and `c` that each reference a list value. Because of the `c = a` assignment the variable `c` references the same value as `a`, this is called **aliasing**. We can think of it as `a` and `c` sharing a value. We can visualize sharing by making a memory graph of all the local variables and saving it as "locals1.png".
 
 ```{python, file="files/introduction/references1.py", eval=FALSE, python.reticulate=FALSE}
 ```
-![locals1.png](files/mutability/locals1.png) |
+![locals1.png](files/introduction/locals1.png) |
 |:---------------:|
 | locals1.png |
 
-We can use the `id()` function or the `is` operattor to check if variables reference the same value. If two variables reference the same value, here `a` and `c`, they have the same `id()` and `a is c` returns `True`. 
+We can use the `id()` function or the `is` operattor to test if variables reference the same value. If two variables reference the same value, here `a` and `c`, they have the same `id()` and `a is c` returns `True`. But testing this way gets impractical as a program gets larger and gets more variables. A quicker way to understand which values are sharing values is making a memory graph.
 
 ```{python, file="files/introduction/identity.py", eval=FALSE, python.reticulate=FALSE}
 ```
 
-Note that `a is b` tests is `a` and `b` have the same identity so it returns `False`, whereas `a == b` tests if their value is equal so it returns `True` as both reference a list value `[1, 2]`.
+Note that `a is b` tests is `a` and `b` have the same identity so it returns `False`, whereas `a == b` tests if their value is equal so it returns `True` as both reference a `[1, 2]` list value.
 
 If we now use `c[0] = 10` to set the first value in the list to `10`, we see that both `c` and `a` change.
 
 ```{python, file="files/introduction/references2.py", eval=FALSE, python.reticulate=FALSE}
 ```
-![locals2.png](files/mutability/locals2.png) |
+![locals2.png](files/introduction/locals2.png) |
 |:---------------:|
 | locals2.png |
 
-Similarly if we use `a[1] = 200` to set the second value, we also see that both `c` and `a` change.
+Similarly if we use `a[1] = 200` to set the second value to `200`, we also see that both `c` and `a` change.
 
 ```{python, file="files/introduction/references3.py", eval=FALSE, python.reticulate=FALSE}
 ```
-![locals3.png](files/mutability/locals3.png) |
+![locals3.png](files/introduction/locals3.png) |
 |:---------------:|
 | locals3.png |
 
