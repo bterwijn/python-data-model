@@ -18,7 +18,7 @@ exercises: 20
 
 # References
 
-The **Python Data Model** determines how we should think about data in Python. A variable is just a name that references a value, also called an object. Multiple variables can reference the same value.
+The **Python Data Model** defines how data is organized in Python. It defines that a variable is just a name that references a value (also called an object) and that multiple variables can reference the same value.
 
 An example, here we create three variables `a`, `b`, and `c` that each reference a list value. Because of the `c = a` assignment the variable `c` references the same value as `a`, this is called **aliasing**. We can think of it as `a` and `c` sharing a value. We can visualize sharing by making a memory graph of all the local variables and saving it as "locals1.png".
 
@@ -46,11 +46,11 @@ print(id(a))  # 139331986756160  different number each run
 print(id(b))  # 139331986754368
 print(id(c))  # 139331986756160  same as id(a)
 
-print(a is c)  # True   reference same values
-print(a == c)  # True   values are equal
+print(a is c)  # True   do reference the same value
+print(a == c)  # True   values are equal, both [1, 2]
 
-print(a is b)  # False  don't reference same values
-print(a == b)  # True   values are equal
+print(a is b)  # False  don't reference the same value
+print(a == b)  # True   values are equal, both [1, 2]
 ```
 
 Note that `a is b` tests is `a` and `b` have the same identity so it returns `False`, whereas `a == b` tests if their value is equal so it returns `True` as both reference a `[1, 2]` list value.
@@ -122,7 +122,7 @@ mg.block(show, any_value)
 
 ## Memory Graph Web Debugger
 
-An even better way to see the memory graph is to run a Python program in the Memory Graph Web Debugger (MGDB) where we don't need to add any `mg.render`, `mg.show`, ... calls to our program. We can run our previous program in MGDB by [clicking this link](https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/introduction/references3_wd.py&dark&play), open this link now in a separate tab (by middle or right mouse click).
+An even better way to see the memory graph is to run a Python program in the Memory Graph Web Debugger (MGDB) where we don't need to add any `mg.render`, `mg.show`, ... calls to our program. We can run our previous program in MGDB by [clicking this link](https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/introduction/references3_wd.py&dark&play), open this link now in a separate tab (by middle or right mouse click?).
 
 The program runs line by line until it is finished and shows the memory graph at each step.
 
@@ -144,7 +144,7 @@ where
 
 ## Mental Model
 
-It's important to have the right mental model to think about data in Python. The Memory Graph Web Debugger will help us think in terms of references and help with other topics that we will soon discuss.
+It's important to have the right mental model to think about data in Python. The Memory Graph Web Debugger will help think in terms of references and help with other topics that we will soon discuss.
 
 ::::::::::::::::::::::::::::::::::::: challenge
 ## challenge1
@@ -176,5 +176,5 @@ run [MGWD](https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/b
 - variables are names that reference a value
 - multiple variables can reference the same value and share it (aliasing)
 - a memory graph can help us understand what data is shared
-- the Memory Graph Web Debugger (MGDB) shows the memory graph of each step of program execution
+- the Memory Graph Web Debugger (MGDB) shows the memory graph at each step of program execution
 ::::::::::::::::::::::::::::::::::::::::::::::::
