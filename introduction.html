@@ -369,15 +369,15 @@ graph.</p>
 <div class="codewrapper sourceCode" id="cb2">
 <h3 class="code-label">PYTHON<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
 </h3>
-<pre class="sourceCode python" tabindex="0"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" tabindex="-1" aria-label="code-block-2-1"></a><span class="bu">print</span>(<span class="bu">id</span>(a))  <span class="co"># 139331986756160  different each run</span></span>
+<pre class="sourceCode python" tabindex="0"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" tabindex="-1" aria-label="code-block-2-1"></a><span class="bu">print</span>(<span class="bu">id</span>(a))  <span class="co"># 139331986756160  different number each run</span></span>
 <span id="cb2-2"><a href="#cb2-2" tabindex="-1" aria-label="code-block-2-2"></a><span class="bu">print</span>(<span class="bu">id</span>(b))  <span class="co"># 139331986754368</span></span>
 <span id="cb2-3"><a href="#cb2-3" tabindex="-1" aria-label="code-block-2-3"></a><span class="bu">print</span>(<span class="bu">id</span>(c))  <span class="co"># 139331986756160  same as id(a)</span></span>
 <span id="cb2-4"><a href="#cb2-4" tabindex="-1" aria-label="code-block-2-4"></a></span>
-<span id="cb2-5"><a href="#cb2-5" tabindex="-1" aria-label="code-block-2-5"></a><span class="bu">print</span>(a <span class="op">==</span> b)  <span class="co"># True</span></span>
-<span id="cb2-6"><a href="#cb2-6" tabindex="-1" aria-label="code-block-2-6"></a><span class="bu">print</span>(a <span class="kw">is</span> b)  <span class="co"># False</span></span>
+<span id="cb2-5"><a href="#cb2-5" tabindex="-1" aria-label="code-block-2-5"></a><span class="bu">print</span>(a <span class="kw">is</span> c)  <span class="co"># True   reference same values</span></span>
+<span id="cb2-6"><a href="#cb2-6" tabindex="-1" aria-label="code-block-2-6"></a><span class="bu">print</span>(a <span class="op">==</span> c)  <span class="co"># True   values are equal</span></span>
 <span id="cb2-7"><a href="#cb2-7" tabindex="-1" aria-label="code-block-2-7"></a></span>
-<span id="cb2-8"><a href="#cb2-8" tabindex="-1" aria-label="code-block-2-8"></a><span class="bu">print</span>(a <span class="op">==</span> c)  <span class="co"># True</span></span>
-<span id="cb2-9"><a href="#cb2-9" tabindex="-1" aria-label="code-block-2-9"></a><span class="bu">print</span>(a <span class="kw">is</span> c)  <span class="co"># True</span></span></code></pre>
+<span id="cb2-8"><a href="#cb2-8" tabindex="-1" aria-label="code-block-2-8"></a><span class="bu">print</span>(a <span class="kw">is</span> b)  <span class="co"># False  don't reference same values</span></span>
+<span id="cb2-9"><a href="#cb2-9" tabindex="-1" aria-label="code-block-2-9"></a><span class="bu">print</span>(a <span class="op">==</span> b)  <span class="co"># True   values are equal</span></span></code></pre>
 </div>
 <p>Note that <code>a is b</code> tests is <code>a</code> and
 <code>b</code> have the same identity so it returns <code>False</code>,
@@ -398,7 +398,8 @@ list to <code>10</code>, we see that both <code>c</code> and
 <span id="cb3-6"><a href="#cb3-6" tabindex="-1" aria-label="code-block-3-6"></a>mg.render(<span class="bu">locals</span>(), <span class="st">'locals1.png'</span>)</span>
 <span id="cb3-7"><a href="#cb3-7" tabindex="-1" aria-label="code-block-3-7"></a></span>
 <span id="cb3-8"><a href="#cb3-8" tabindex="-1" aria-label="code-block-3-8"></a>c[<span class="dv">0</span>] <span class="op">=</span> <span class="dv">10</span></span>
-<span id="cb3-9"><a href="#cb3-9" tabindex="-1" aria-label="code-block-3-9"></a>mg.render(<span class="bu">locals</span>(), <span class="st">'locals2.png'</span>)</span></code></pre>
+<span id="cb3-9"><a href="#cb3-9" tabindex="-1" aria-label="code-block-3-9"></a><span class="bu">print</span>(a, c)  <span class="co"># [10, 2] [10, 2]</span></span>
+<span id="cb3-10"><a href="#cb3-10" tabindex="-1" aria-label="code-block-3-10"></a>mg.render(<span class="bu">locals</span>(), <span class="st">'locals2.png'</span>)</span></code></pre>
 </div>
 <table class="table"><thead><tr><th align="center"><img src="files/introduction/locals2.png" alt="locals2.png" class="figure"></th>
 </tr></thead><tbody><tr><td align="center">locals2.png</td>
@@ -416,10 +417,12 @@ to <code>200</code>, we also see that both <code>c</code> and
 <span id="cb4-6"><a href="#cb4-6" tabindex="-1" aria-label="code-block-4-6"></a>mg.render(<span class="bu">locals</span>(), <span class="st">'locals1.png'</span>)</span>
 <span id="cb4-7"><a href="#cb4-7" tabindex="-1" aria-label="code-block-4-7"></a></span>
 <span id="cb4-8"><a href="#cb4-8" tabindex="-1" aria-label="code-block-4-8"></a>c[<span class="dv">0</span>] <span class="op">=</span> <span class="dv">10</span></span>
-<span id="cb4-9"><a href="#cb4-9" tabindex="-1" aria-label="code-block-4-9"></a>mg.render(<span class="bu">locals</span>(), <span class="st">'locals2.png'</span>)</span>
-<span id="cb4-10"><a href="#cb4-10" tabindex="-1" aria-label="code-block-4-10"></a></span>
-<span id="cb4-11"><a href="#cb4-11" tabindex="-1" aria-label="code-block-4-11"></a>a[<span class="dv">1</span>] <span class="op">=</span> <span class="dv">200</span></span>
-<span id="cb4-12"><a href="#cb4-12" tabindex="-1" aria-label="code-block-4-12"></a>mg.render(<span class="bu">locals</span>(), <span class="st">'locals3.png'</span>)</span></code></pre>
+<span id="cb4-9"><a href="#cb4-9" tabindex="-1" aria-label="code-block-4-9"></a><span class="bu">print</span>(a, c)  <span class="co"># [10, 2] [10, 2]</span></span>
+<span id="cb4-10"><a href="#cb4-10" tabindex="-1" aria-label="code-block-4-10"></a>mg.render(<span class="bu">locals</span>(), <span class="st">'locals2.png'</span>)</span>
+<span id="cb4-11"><a href="#cb4-11" tabindex="-1" aria-label="code-block-4-11"></a></span>
+<span id="cb4-12"><a href="#cb4-12" tabindex="-1" aria-label="code-block-4-12"></a>a[<span class="dv">1</span>] <span class="op">=</span> <span class="dv">200</span></span>
+<span id="cb4-13"><a href="#cb4-13" tabindex="-1" aria-label="code-block-4-13"></a><span class="bu">print</span>(a, c)  <span class="co"># [10, 200] [10, 200]</span></span>
+<span id="cb4-14"><a href="#cb4-14" tabindex="-1" aria-label="code-block-4-14"></a>mg.render(<span class="bu">locals</span>(), <span class="st">'locals3.png'</span>)</span></code></pre>
 </div>
 <table class="table"><thead><tr><th align="center"><img src="files/introduction/locals3.png" alt="locals3.png" class="figure"></th>
 </tr></thead><tbody><tr><td align="center">locals3.png</td>
