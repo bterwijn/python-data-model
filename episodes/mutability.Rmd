@@ -30,14 +30,14 @@ When a value of immutable type is changed it does **not** mutate in place, inste
 
 An example, in the code below variable `a` and `b` both reference the same tuple value `(4, 3, 2)`. A tuple is an immutable type and so when we change variable `b` an automatic copy is made. Therefore, `a` and `b` each reference their own value afterwards.
 
-```{python, file="files/immutable.py", eval=FALSE, python.reticulate=FALSE}
+```{python, file="files/mutability/immutable.py", eval=FALSE, python.reticulate=FALSE}
 ```
 
-| ![mutable1.png](files/immutable1.png) | ![mutable2.png](files/immutable2.png) |
+| ![mutable1.png](files/mutability/immutable1.png) | ![mutable2.png](files/mutability/immutable2.png) |
 |:--------------:|:--------------:|
 | immutable1.png | immutable2.png |
 
-Or see it in [Memory Graph Web Debugger](https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/immutable_wd.py&play).
+Or see it in [Memory Graph Web Debugger](https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/mutability/immutable_wd.py&play).
 
 
 ## Mutable Type
@@ -46,14 +46,14 @@ When a value of mutable type is changed it **does** mutate in place, so no autom
 
 An example, in the code below variable `a` and `b` both reference the same list value `[4, 3, 2]`. A list is a mutable type and so when we change variable `b` its value is mutated in place and so both `a` and `b` are changed.
 
-```{python, file="files/mutable.py", eval=FALSE, python.reticulate=FALSE}
+```{python, file="files/mutability/mutable.py", eval=FALSE, python.reticulate=FALSE}
 ```
 
-| ![mutable1.png](files/mutable1.png) | ![mutable2.png](files/mutable2.png) |
+| ![mutable1.png](files/mutability/mutable1.png) | ![mutable2.png](files/mutability/mutable2.png) |
 |:------------:|:------------:|
 | mutable1.png | mutable2.png |
 
-Or see it in [Memory Graph Web Debugger](https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/mutable_wd.py&play).
+Or see it in [Memory Graph Web Debugger](https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/mutability/mutable_wd.py&play).
 
 
 ## Why Mutable Types?
@@ -66,38 +66,38 @@ On the other hand, the immutable types `bool`, `int`, `float`, `complex` have ve
 
 ::::::::::::::::::::::::::::::::::::: challenge
 ## challenge1
-```{python, file="files/challenge1.py", eval=FALSE, python.reticulate=FALSE}
+```{python, file="files/mutability/challenge1.py", eval=FALSE, python.reticulate=FALSE}
 ```
 :::::::::::::::::::::::: solution
-[Solution](https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/challenge1.py&play)
+[Solution](https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/mutability/challenge1.py&play)
 :::::::::::::::::::::::::::::::::
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
 
 ::::::::::::::::::::::::::::::::::::: challenge
 ## challenge2
-```{python, file="files/challenge2.py", eval=FALSE, python.reticulate=FALSE}
+```{python, file="files/mutability/challenge2.py", eval=FALSE, python.reticulate=FALSE}
 ```
 :::::::::::::::::::::::: solution
-[Solution](https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/challenge2.py&play)
+[Solution](https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/mutability/challenge2.py&play)
 :::::::::::::::::::::::::::::::::
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
 ::::::::::::::::::::::::::::::::::::: challenge
 ## challenge3
-```{python, file="files/challenge3.py", eval=FALSE, python.reticulate=FALSE}
+```{python, file="files/mutability/challenge3.py", eval=FALSE, python.reticulate=FALSE}
 ```
 :::::::::::::::::::::::: solution
-[Solution](https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/challenge3.py&play)
+[Solution](https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/mutability/challenge3.py&play)
 :::::::::::::::::::::::::::::::::
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
 ::::::::::::::::::::::::::::::::::::: challenge
 ## challenge4
-```{python, file="files/challenge4.py", eval=FALSE, python.reticulate=FALSE}
+```{python, file="files/mutability/challenge4.py", eval=FALSE, python.reticulate=FALSE}
 ```
 :::::::::::::::::::::::: solution
-[Solution](https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/challenge4.py&play)
+[Solution](https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/mutability/challenge4.py&play)
 :::::::::::::::::::::::::::::::::
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
