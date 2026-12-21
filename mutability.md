@@ -22,7 +22,7 @@ Python has two distict categories of types, immutable and mutable types:
 
 **immutable types**: `bool`, `int`, `float`, `complex`, `str`, `tuple`, `frozenset`, `frozendict`, `bytes`
 
-**mutable types**: `list`, `set`, `dict`, and classes, ... (most other types)
+**mutable types**: `list`, `set`, `dict`, classes, ... (most other types)
 
 ## Immutable Type
 
@@ -104,7 +104,9 @@ print(list1, tuple1)
 # D) [10, 20, 30] (10, 20, 30)
 ```
 :::::::::::::::::::::::: solution
-[Solution](https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/mutability/challenge1.py&play)
+B) [10, 20, 30] (10, 20)
+
+run [MGWD](https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/mutability/challenge1.py&play)
 :::::::::::::::::::::::::::::::::
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
@@ -137,7 +139,9 @@ print(float2, set2, str2, dict2)
 # D) 30 {10} 1020 {10: '10'}
 ```
 :::::::::::::::::::::::: solution
-[Solution](https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/mutability/challenge2.py&play)
+C) 10 {10, 20} 10 {10: '10', 20: '20'}
+
+run [MGWD](https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/mutability/challenge2.py&play)
 :::::::::::::::::::::::::::::::::
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
@@ -168,7 +172,9 @@ print(a1, b1, c1, d1)
 # D) [10] (10, 20) {10} frozenset({10, 20})
 ```
 :::::::::::::::::::::::: solution
-[Solution](https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/mutability/challenge3.py&play)
+A) [10, 20] (10,) {10, 20} frozenset({10})
+
+run [MGWD](https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/mutability/challenge3.py&play)
 :::::::::::::::::::::::::::::::::
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
@@ -195,7 +201,9 @@ print(list2, tuple2)
 # D) [10, 20, 30] (10, 20, 30)
 ```
 :::::::::::::::::::::::: solution
-[Solution](https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/mutability/challenge4.py&play)
+D) [10, 20, 30] (10, 20, 30)
+
+run [MGWD](https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/mutability/challenge4.py&play)
 :::::::::::::::::::::::::::::::::
 ::::::::::::::::::::::::::::::::::::::::::::::::
 

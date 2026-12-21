@@ -38,7 +38,7 @@ mg.render(locals(), 'locals1.png')
 
 ## Identity
 
-We can use the `id()` function to get the identity of a value, or the `is` operator to test if variables reference the same value. If two variables reference the same value, here `a` and `c`, their identity is same `id()` and `a is c` returns `True`. But testing this way gets impractical as a program gets larger and gets more variables. A quicker way to understand which variables are sharing values is making a memory graph.
+We can use the `id()` function to get the identity of a value, or the `is` operator to test if variables reference the same value. If two variables reference the same value, here `a` and `c`, their identity is same `id()` and `a is c` returns `True`. But, testing this way gets impractical as a program gets larger and gets more variables. A quicker way to understand which values are shared is making a memory graph.
 
 
 ``` python
@@ -102,41 +102,79 @@ mg.render(locals(), 'locals3.png')
 
 ## Memory Graph
 
-We can render and save a memory graph of any value, like `locals()` or a variable, to many file formats like 'png', 'pdf', 'svg', ... using:
+We can render and save a memory graph of any value, like `locals()` or a variable, to many different file formats like 'png', 'pdf', 'svg', ... using:
 
 ```python
 mg.render(any_value, "filename.pdf")
 ```
 
-We can also make a memory graph pop up using:
+We can also make a memory graph pop up instantly by using:
 
 ```python
 mg.show(any_value)
 ```
 
-or pop up and wait for an &lt;Enter&gt; key press before continuing Python execution using:
+or pop up and wait for an &lt;Enter&gt; key press before continuing further Python execution using:
 
 ```python
-mg.block(any_value, data)
+mg.block(show, any_value)
 ```
 
 ## Memory Graph Web Debugger
 
-A better way to see the memory graph is to run a Python program in the Memory Graph Web Debugger (MGDB) where we don't need to add any `mg.render`, `mg.show`, ... calls to our program. We can run our program above in MGDB by [clicking this link](https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/introduction/references3_wd.py&play)
+An even better way to see the memory graph is to run a Python program in the Memory Graph Web Debugger (MGDB) where we don't need to add any `mg.render`, `mg.show`, ... calls to our program. We can run our previous program in MGDB by [clicking this link](https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/introduction/references3_wd.py&dark&play), open this link now in a separate tab (by middle or right mouse click).
+
+The program runs line by line until it is finished and shows the memory graph at each step.
+
+![MGWD.png](files/introduction/MGWD.png)
+
+Play around and get familiar with the following user interface elements:
+
+- **Play/Pause**, starts or pauses the execution of lines until program termination
+- **Speed**, controls the execution speed of a program
+- **Step Into**, executes just a single line (use when paused) 
+- **History**, stores the state of previously executed lines that we can look back in (drag the blue rectangle left and right)
+
+where
+
+- **Last Line** highlights the last line that was executed
+- **Next Line** highlights the next line that will be executed
+
+![MGWD_highlights.png](files/introduction/MGWD_highlights.png)
+
+## Mental Model
+
+It's important to have the right mental model to think about data in Python. The Memory Graph Web Debugger will help us think in terms of references and help with other topics that we will soon discuss.
+
+::::::::::::::::::::::::::::::::::::: challenge
+## challenge1
+
+``` python
+# Output of this program?
+a = [100, 200]
+b = [100, 200]
+c = b
+d = a
+
+print(a is c, b == a, b is c, d == b)
+# --- possible answers ---
+# A) False True True True
+# B) False True True False
+# C) True True False False
+# D) True False True True
+```
+:::::::::::::::::::::::: solution
+A) False True True True
+
+run [MGWD](https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/introduction/challenge1.py&play)
+:::::::::::::::::::::::::::::::::
+::::::::::::::::::::::::::::::::::::::::::::::::
 
 
-The program runs line by line and shows the memory graph at each step.
 
-last executed line
-next line
-
-pause/play
-speed
-step into
-history
-
-
-
-type?
-web debugger
-
+::::::::::::::::::::::::::::::::::::: keypoints
+- variables are names that reference a value
+- multiple variables can reference the same value and share it (aliasing)
+- a memory graph can help us understand what data is shared
+- the Memory Graph Web Debugger (MGDB) shows the memory graph of each step of program execution
+::::::::::::::::::::::::::::::::::::::::::::::::
