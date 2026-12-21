@@ -77,16 +77,16 @@ Or see it in [Memory Graph Web Debugger](https://memory-graph.com/#codeurl=https
 
 ``` python
 # Output of this program?
-mylist1  = [10, 20]
-mytuple1 = (10, 20)
+list1  = [10, 20]
+tuple1 = (10, 20)
 
-mylist2  = mylist1
-mytuple2 = mytuple1
+list2  = list1
+tuple2 = tuple1
 
-mylist2  += [30]
-mytuple2 += (30,)
+list2  += [30]
+tuple2 += (30,)
 
-print(mylist1, mytuple1)
+print(list1, tuple1)
 # --- possible answers ---
 # A) [10, 20] (10, 20)
 # B) [10, 20, 30] (10, 20)
@@ -104,22 +104,22 @@ print(mylist1, mytuple1)
 
 ``` python
 # Output of this program?
-myfloat1 = 10
-myset1   = {10}
-mystr1   = "10"
-mydict1  = {10: "10"}
+float1 = 10
+set1   = {10}
+str1   = "10"
+dict1  = {10: "10"}
 
-myfloat2 = myfloat1
-myset2   = myset1
-mystr2   = mystr1
-mydict2  = mydict1
+float2 = float1
+set2   = set1
+str2   = str1
+dict2  = dict1
 
-myfloat1 += 20         # adds:  20
-myset1   |= {20}       # adds:  20
-mystr1   += "20"       # adds:  "20"
-mydict1  |= {20: "20"} # adds:  20: "20"
+float1 += 20         # adds:  20
+set1   |= {20}       # adds:  20
+str1   += "20"       # adds:  "20"
+dict1  |= {20: "20"} # adds:  20: "20"
 
-print(myfloat2, myset2, mystr2, mydict2)
+print(float2, set2, str2, dict2)
 # --- possible answers ---
 # A) 30 {10} 10 {10: '10', 20: '20'}
 # B) 10 {10, 20} 1020 {10: '10'}
@@ -168,16 +168,16 @@ print(a1, b1, c1, d1)
 ``` python
 
 # Output of this program?
-mylist1  = [10, 20]
-mytuple1 = (10, 20)
+list1  = [10, 20]
+tuple1 = (10, 20)
 
-mylist2  = mylist1
-mytuple2 = mytuple1
+list2  = list1
+tuple2 = tuple1
 
-mylist2  += [30]
-mytuple2 += (30,)
+list2  += [30]
+tuple2 += (30,)
 
-print(mylist2, mytuple2)
+print(list2, tuple2)
 # --- possible answers ---
 # A) [10, 20] (10, 20)
 # B) [10, 20, 30] (10, 20)
