@@ -18,14 +18,15 @@ exercises: 20
 
 # Mutability
 
-Python has two distiction categories of types, immutable and mutable types:
+Python has two distict categories of types, immutable and mutable types:
 
-**immutable types**: bool, int, float, complex, str, tuple, frozenset, frozendict, bytes
-**mutable types**: list, set, dict, classes, ... (most other types)
+**immutable types**: `bool`, `int`, `float`, `complex`, `str`, `tuple`, `frozenset`, `frozendict`, `bytes`
+
+**mutable types**: `list`, `set`, `dict`, and classes, ... (most other types)
 
 ## Immutable Type
 
-When a value of immutable type is changed it does **not** mutate in place, instead an automatic copy is made, and therefore it's old value is preserved. 
+When a value of immutable type is changed it does **not** mutate in place, instead an automatic copy is made, and therefore its old value is preserved. 
 
 An example, in the code below variable `a` and `b` both reference the same tuple value `(4, 3, 2)`. A tuple is an immutable type and so when we change variable `b` an automatic copy is made. Therefore, `a` and `b` each reference their own value afterwards.
 
@@ -43,7 +44,7 @@ Or see it in [Memory Graph Web Debugger](https://memory-graph.com/#codeurl=https
 
 When a value of mutable type is changed it **does** mutate in place, so no automatic copy is made.
 
-An example, in the code below variable `a` and `b` both reference the same list value `[4, 3, 2]`. A list is a mutable type and so when we change variable `b` its value can be mutated in place and thus `a` and `b` both reference the same new value afterwards. Thus changing `b` also changes `a` and vice versa.
+An example, in the code below variable `a` and `b` both reference the same list value `[4, 3, 2]`. A list is a mutable type and so when we change variable `b` its value is mutated in place and so both `a` and `b` are changed.
 
 ```{python, file="files/mutable.py", eval=FALSE, python.reticulate=FALSE}
 ```
@@ -53,6 +54,15 @@ An example, in the code below variable `a` and `b` both reference the same list 
 | mutable1.png | mutable2.png |
 
 Or see it in [Memory Graph Web Debugger](https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/mutable_wd.py&play).
+
+
+## Why Mutable Types?
+We have to be careful with a value of mutable types as changing it can change the value of multiple variables. If we are not careful this can easily result in incorrect output of a program (bugs). Then why does Python have mutable types?
+
+One reason is that mutable types make Python faster. If every time we change or add a value to a long list, this list needs to be copied, then this would be very slow. It's much faster for a list to mutate in place.
+
+On the other hand, the immutable types `bool`, `int`, `float`, `complex` have very small values so copying is not much of a concern, and the larger immutables types `str`, `tuple`, `frozenset`, `frozendict`, `bytes` generally don't need to change as much.
+
 
 ::::::::::::::::::::::::::::::::::::: challenge
 ## challenge1
@@ -93,7 +103,6 @@ Or see it in [Memory Graph Web Debugger](https://memory-graph.com/#codeurl=https
 
 ::::::::::::::::::::::::::::::::::::: keypoints
 - when changed, a value of mutable type mutates in place
-- when changed, a value of immutable type does **not** mutate in place, instead it is copied and its the old value is preserved 
-- immutable types are: `bool`, `int`, `float`, `complex`, `str`, `tuple`, `frozenset`, `frozendict`, `bytes`
-- most other types are mutable
+- when changed, a value of immutable type does **not** mutate in place, instead it is copied so that its old value is preserved 
+- immutable types are: `bool`, `int`, `float`, `complex`, `str`, `tuple`, `frozenset`, `frozendict`, `bytes`, most other types are mutable types
 ::::::::::::::::::::::::::::::::::::::::::::::::
