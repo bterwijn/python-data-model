@@ -337,17 +337,21 @@
     <main id="main-content" class="main-content"><div class="container lesson-content">
         <h1>Key Points</h1>
         
-<section id="introduction"><h2 class="section-heading"><a href="introduction.html">Python Data Model</a></h2>
+<section id="introduction"><h2 class="section-heading"><a href="introduction.html">Python Data ModelReferences<a class="anchor" aria-label="anchor" href="#references"></a>id<a class="anchor" aria-label="anchor" href="#id"></a></a></h2>
+<hr class="half-width"></section><section id="mutability"><h2 class="section-heading"><a href="mutability.html">MutabilityMutability<a class="anchor" aria-label="anchor" href="#mutability"></a></a></h2>
 <hr class="half-width">
 <ul>
-<li>Assignment binds a name to an object; aliases share an object.</li>
-<li>Mutation changes an object, while rebinding changes what one name
-refers to.</li>
-<li>A shallow copy shares nested objects; a deep copy recursively copies
-nested mutable objects, subject to the object’s copying behavior.</li>
-<li>A memory graph makes references and shared objects visible.</li>
-</ul></section><section id="mutability"><h2 class="section-heading"><a href="mutability.html">MutabilityMutability<a class="anchor" aria-label="anchor" href="#mutability"></a></a></h2>
-<hr class="half-width"></section>
+<li>when changed, a value of mutable type mutates in place</li>
+<li>when changed, a value of immutable type does <strong>not</strong>
+mutate in place, instead it is copied and its the old value is
+preserved</li>
+<li>immutable types are: <code>bool</code>, <code>int</code>,
+<code>float</code>, <code>complex</code>, <code>str</code>,
+<code>tuple</code>, <code>frozenset</code>, <code>frozendict</code>,
+<code>bytes</code>
+</li>
+<li>most other types are mutable</li>
+</ul></section>
 </div>
     </main>
 </div>
