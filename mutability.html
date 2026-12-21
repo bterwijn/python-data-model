@@ -318,9 +318,7 @@
 <div class="card-body">
 <div class="inner">
 <h3 class="card-title">Questions</h3>
-<ul><li>How do Python names refer to objects?</li>
-<li>When does a change affect another name, and when is a copy
-independent?</li>
+<ul><li>What is the difference between mutable and immutable types?</li>
 </ul></div>
 </div>
 </div>
@@ -328,17 +326,30 @@ independent?</li>
 <div class="card-body">
 <div class="inner bordered">
 <h3 class="card-title">Objectives</h3>
-<ul><li>Explain references, identity, aliasing, mutation, and
-rebinding.</li>
-<li>Predict the effects of assignment and shallow and deep copies of
-nested data.</li>
-<li>Use memory_graph to inspect relationships between Python
-objects.</li>
+<ul><li>Understand the effects of changing a value.</li>
 </ul></div>
 </div>
 </div>
 </div>
 </div>
+<div class="section level1">
+<h1 id="mutability">Mutability<a class="anchor" aria-label="anchor" href="#mutability"></a></h1>
+<p>Python has two distiction categories of types, immutable and mutable
+types:</p>
+<p><strong>immutable types</strong>: bool, int, float, complex, str,
+tuple, frozenset, frozendict, bytes <strong>mutable types</strong>:
+list, set, dict, classes, … (most other types)</p>
+<div class="section level2">
+<h2 id="immutable-type">Immutable Type<a class="anchor" aria-label="anchor" href="#immutable-type"></a></h2>
+<p>When a value of immutable type is changed it <strong>cannot</strong>
+mutate in place, so an automatic copy is made, and it’s old value is
+preserved.</p>
+<p>An example, in the code below variable <code>a</code> and
+<code>b</code> both reference the same tuple value
+<code>(4, 3, 2)</code>. A tuple is an immutable type and so when we
+change variable <code>b</code> an automatic copy is made. Therefore,
+<code>a</code> and <code>b</code> each reference their own value
+afterwards.</p>
 <div class="codewrapper sourceCode" id="cb1">
 <h3 class="code-label">PYTHON<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
 </h3>
@@ -351,12 +362,24 @@ objects.</li>
 <span id="cb1-7"><a href="#cb1-7" tabindex="-1" aria-label="code-block-1-7"></a>b <span class="op">+=</span> (<span class="dv">1</span>,)</span>
 <span id="cb1-8"><a href="#cb1-8" tabindex="-1" aria-label="code-block-1-8"></a>mg.render(<span class="bu">locals</span>(), <span class="st">'immutable2.png'</span>)</span></code></pre>
 </div>
-<table class="table"><colgroup><col width="49%"><col width="50%"></colgroup><thead><tr><th align="center"><img src="files/immutable1.png" alt="mutable1.png" class="figure"></th>
+<table class="table"><colgroup><col width="50%"><col width="50%"></colgroup><thead><tr><th align="center"><img src="files/immutable1.png" alt="mutable1.png" class="figure"></th>
 <th align="center"><img src="files/immutable2.png" alt="mutable2.png" class="figure"></th>
 </tr></thead><tbody><tr><td align="center">immutable1.png</td>
 <td align="center">immutable2.png</td>
 </tr></tbody></table><p>Or see it in <a href="https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/immutable_wd.py&amp;play" class="external-link">Memory
 Graph Web Debugger</a>.</p>
+</div>
+<div class="section level2">
+<h2 id="mutable-type">Mutable Type<a class="anchor" aria-label="anchor" href="#mutable-type"></a></h2>
+<p>When a value of mutable type is changed it <strong>can</strong>
+mutate in place, so <strong>no</strong> automatic copy is made.</p>
+<p>An example, in the code below variable <code>a</code> and
+<code>b</code> both reference the same list value
+<code>[4, 3, 2]</code>. A list is a mutable type and so when we change
+variable <code>b</code> its value can be mutated in place and thus
+<code>a</code> and <code>b</code> both reference the same new value
+afterwards. Thus changing <code>b</code> also changes <code>a</code> and
+vice versa.</p>
 <div class="codewrapper sourceCode" id="cb2">
 <h3 class="code-label">PYTHON<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
 </h3>
@@ -369,16 +392,117 @@ Graph Web Debugger</a>.</p>
 <span id="cb2-7"><a href="#cb2-7" tabindex="-1" aria-label="code-block-2-7"></a>b <span class="op">+=</span> [<span class="dv">1</span>]  <span class="co"># equivalent to:  b.append(1)</span></span>
 <span id="cb2-8"><a href="#cb2-8" tabindex="-1" aria-label="code-block-2-8"></a>mg.render(<span class="bu">locals</span>(), <span class="st">'mutable2.png'</span>)</span></code></pre>
 </div>
-<table class="table"><colgroup><col width="49%"><col width="50%"></colgroup><thead><tr><th align="center"><img src="files/mutable1.png" alt="mutable1.png" class="figure"></th>
+<table class="table"><colgroup><col width="50%"><col width="50%"></colgroup><thead><tr><th align="center"><img src="files/mutable1.png" alt="mutable1.png" class="figure"></th>
 <th align="center"><img src="files/mutable2.png" alt="mutable2.png" class="figure"></th>
 </tr></thead><tbody><tr><td align="center">mutable1.png</td>
 <td align="center">mutable2.png</td>
 </tr></tbody></table><p>Or see it in <a href="https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/mutable_wd.py&amp;play" class="external-link">Memory
 Graph Web Debugger</a>.</p>
+</div>
+<div class="section level2">
+<h2 id="exercises">Exercises<a class="anchor" aria-label="anchor" href="#exercises"></a></h2>
+<div class="codewrapper sourceCode" id="cb3">
+<h3 class="code-label">PYTHON<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
+</h3>
+<pre class="sourceCode python" tabindex="0"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" tabindex="-1" aria-label="code-block-3-1"></a><span class="co"># Output of this program?</span></span>
+<span id="cb3-2"><a href="#cb3-2" tabindex="-1" aria-label="code-block-3-2"></a>mylist1  <span class="op">=</span> [<span class="dv">10</span>, <span class="dv">20</span>]</span>
+<span id="cb3-3"><a href="#cb3-3" tabindex="-1" aria-label="code-block-3-3"></a>mytuple1 <span class="op">=</span> (<span class="dv">10</span>, <span class="dv">20</span>)</span>
+<span id="cb3-4"><a href="#cb3-4" tabindex="-1" aria-label="code-block-3-4"></a></span>
+<span id="cb3-5"><a href="#cb3-5" tabindex="-1" aria-label="code-block-3-5"></a>mylist2  <span class="op">=</span> mylist1</span>
+<span id="cb3-6"><a href="#cb3-6" tabindex="-1" aria-label="code-block-3-6"></a>mytuple2 <span class="op">=</span> mytuple1</span>
+<span id="cb3-7"><a href="#cb3-7" tabindex="-1" aria-label="code-block-3-7"></a></span>
+<span id="cb3-8"><a href="#cb3-8" tabindex="-1" aria-label="code-block-3-8"></a>mylist2  <span class="op">+=</span> [<span class="dv">30</span>]</span>
+<span id="cb3-9"><a href="#cb3-9" tabindex="-1" aria-label="code-block-3-9"></a>mytuple2 <span class="op">+=</span> (<span class="dv">30</span>,)</span>
+<span id="cb3-10"><a href="#cb3-10" tabindex="-1" aria-label="code-block-3-10"></a></span>
+<span id="cb3-11"><a href="#cb3-11" tabindex="-1" aria-label="code-block-3-11"></a><span class="bu">print</span>(mylist1, mytuple1)</span>
+<span id="cb3-12"><a href="#cb3-12" tabindex="-1" aria-label="code-block-3-12"></a><span class="co"># --- possible answers ---</span></span>
+<span id="cb3-13"><a href="#cb3-13" tabindex="-1" aria-label="code-block-3-13"></a><span class="co"># A) [10, 20] (10, 20)</span></span>
+<span id="cb3-14"><a href="#cb3-14" tabindex="-1" aria-label="code-block-3-14"></a><span class="co"># B) [10, 20, 30] (10, 20)</span></span>
+<span id="cb3-15"><a href="#cb3-15" tabindex="-1" aria-label="code-block-3-15"></a><span class="co"># C) [10, 20] (10, 20, 30)</span></span>
+<span id="cb3-16"><a href="#cb3-16" tabindex="-1" aria-label="code-block-3-16"></a><span class="co"># D) [10, 20, 30] (10, 20, 30)</span></span></code></pre>
+</div>
+<p><a href="https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/exercise1.py&amp;play" class="external-link">Solution</a></p>
+<div class="codewrapper sourceCode" id="cb4">
+<h3 class="code-label">PYTHON<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
+</h3>
+<pre class="sourceCode python" tabindex="0"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" tabindex="-1" aria-label="code-block-4-1"></a><span class="co"># Output of this program?</span></span>
+<span id="cb4-2"><a href="#cb4-2" tabindex="-1" aria-label="code-block-4-2"></a>myfloat1 <span class="op">=</span> <span class="dv">10</span></span>
+<span id="cb4-3"><a href="#cb4-3" tabindex="-1" aria-label="code-block-4-3"></a>myset1   <span class="op">=</span> {<span class="dv">10</span>}</span>
+<span id="cb4-4"><a href="#cb4-4" tabindex="-1" aria-label="code-block-4-4"></a>mystr1   <span class="op">=</span> <span class="st">"10"</span></span>
+<span id="cb4-5"><a href="#cb4-5" tabindex="-1" aria-label="code-block-4-5"></a>mydict1  <span class="op">=</span> {<span class="dv">10</span>: <span class="st">"10"</span>}</span>
+<span id="cb4-6"><a href="#cb4-6" tabindex="-1" aria-label="code-block-4-6"></a></span>
+<span id="cb4-7"><a href="#cb4-7" tabindex="-1" aria-label="code-block-4-7"></a>myfloat2 <span class="op">=</span> myfloat1</span>
+<span id="cb4-8"><a href="#cb4-8" tabindex="-1" aria-label="code-block-4-8"></a>myset2   <span class="op">=</span> myset1</span>
+<span id="cb4-9"><a href="#cb4-9" tabindex="-1" aria-label="code-block-4-9"></a>mystr2   <span class="op">=</span> mystr1</span>
+<span id="cb4-10"><a href="#cb4-10" tabindex="-1" aria-label="code-block-4-10"></a>mydict2  <span class="op">=</span> mydict1</span>
+<span id="cb4-11"><a href="#cb4-11" tabindex="-1" aria-label="code-block-4-11"></a></span>
+<span id="cb4-12"><a href="#cb4-12" tabindex="-1" aria-label="code-block-4-12"></a>myfloat1 <span class="op">+=</span> <span class="dv">20</span>         <span class="co"># adds:  20</span></span>
+<span id="cb4-13"><a href="#cb4-13" tabindex="-1" aria-label="code-block-4-13"></a>myset1   <span class="op">|=</span> {<span class="dv">20</span>}       <span class="co"># adds:  20</span></span>
+<span id="cb4-14"><a href="#cb4-14" tabindex="-1" aria-label="code-block-4-14"></a>mystr1   <span class="op">+=</span> <span class="st">"20"</span>       <span class="co"># adds:  "20"</span></span>
+<span id="cb4-15"><a href="#cb4-15" tabindex="-1" aria-label="code-block-4-15"></a>mydict1  <span class="op">|=</span> {<span class="dv">20</span>: <span class="st">"20"</span>} <span class="co"># adds:  20: "20"</span></span>
+<span id="cb4-16"><a href="#cb4-16" tabindex="-1" aria-label="code-block-4-16"></a></span>
+<span id="cb4-17"><a href="#cb4-17" tabindex="-1" aria-label="code-block-4-17"></a><span class="bu">print</span>(myfloat2, myset2, mystr2, mydict2)</span>
+<span id="cb4-18"><a href="#cb4-18" tabindex="-1" aria-label="code-block-4-18"></a><span class="co"># --- possible answers ---</span></span>
+<span id="cb4-19"><a href="#cb4-19" tabindex="-1" aria-label="code-block-4-19"></a><span class="co"># A) 30 {10} 10 {10: '10', 20: '20'}</span></span>
+<span id="cb4-20"><a href="#cb4-20" tabindex="-1" aria-label="code-block-4-20"></a><span class="co"># B) 10 {10, 20} 1020 {10: '10'}</span></span>
+<span id="cb4-21"><a href="#cb4-21" tabindex="-1" aria-label="code-block-4-21"></a><span class="co"># C) 10 {10, 20} 10 {10: '10', 20: '20'}</span></span>
+<span id="cb4-22"><a href="#cb4-22" tabindex="-1" aria-label="code-block-4-22"></a><span class="co"># D) 30 {10} 1020 {10: '10'}</span></span></code></pre>
+</div>
+<p><a href="https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/exercise2.py&amp;play" class="external-link">Solution</a></p>
+<div class="codewrapper sourceCode" id="cb5">
+<h3 class="code-label">PYTHON<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
+</h3>
+<pre class="sourceCode python" tabindex="0"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" tabindex="-1" aria-label="code-block-5-1"></a><span class="co"># Output of this program?</span></span>
+<span id="cb5-2"><a href="#cb5-2" tabindex="-1" aria-label="code-block-5-2"></a>a1 <span class="op">=</span> [<span class="dv">10</span>]</span>
+<span id="cb5-3"><a href="#cb5-3" tabindex="-1" aria-label="code-block-5-3"></a>a2 <span class="op">=</span> a1</span>
+<span id="cb5-4"><a href="#cb5-4" tabindex="-1" aria-label="code-block-5-4"></a>b1 <span class="op">=</span> (<span class="dv">10</span>,)</span>
+<span id="cb5-5"><a href="#cb5-5" tabindex="-1" aria-label="code-block-5-5"></a>b2 <span class="op">=</span> b1</span>
+<span id="cb5-6"><a href="#cb5-6" tabindex="-1" aria-label="code-block-5-6"></a>c1 <span class="op">=</span> {<span class="dv">10</span>}</span>
+<span id="cb5-7"><a href="#cb5-7" tabindex="-1" aria-label="code-block-5-7"></a>c2 <span class="op">=</span> c1</span>
+<span id="cb5-8"><a href="#cb5-8" tabindex="-1" aria-label="code-block-5-8"></a>d1 <span class="op">=</span> <span class="bu">frozenset</span>({<span class="dv">10</span>})</span>
+<span id="cb5-9"><a href="#cb5-9" tabindex="-1" aria-label="code-block-5-9"></a>d2 <span class="op">=</span> d1</span>
+<span id="cb5-10"><a href="#cb5-10" tabindex="-1" aria-label="code-block-5-10"></a></span>
+<span id="cb5-11"><a href="#cb5-11" tabindex="-1" aria-label="code-block-5-11"></a>a2 <span class="op">+=</span> [<span class="dv">20</span>]   <span class="co"># adds:  20</span></span>
+<span id="cb5-12"><a href="#cb5-12" tabindex="-1" aria-label="code-block-5-12"></a>b2 <span class="op">+=</span> (<span class="dv">20</span>,)  <span class="co"># adds:  20</span></span>
+<span id="cb5-13"><a href="#cb5-13" tabindex="-1" aria-label="code-block-5-13"></a>c2 <span class="op">|=</span> {<span class="dv">20</span>}   <span class="co"># adds:  20</span></span>
+<span id="cb5-14"><a href="#cb5-14" tabindex="-1" aria-label="code-block-5-14"></a>d2 <span class="op">|=</span> {<span class="dv">20</span>}   <span class="co"># adds:  20</span></span>
+<span id="cb5-15"><a href="#cb5-15" tabindex="-1" aria-label="code-block-5-15"></a></span>
+<span id="cb5-16"><a href="#cb5-16" tabindex="-1" aria-label="code-block-5-16"></a><span class="bu">print</span>(a1, b1, c1, d1)</span>
+<span id="cb5-17"><a href="#cb5-17" tabindex="-1" aria-label="code-block-5-17"></a><span class="co"># --- possible answers ---</span></span>
+<span id="cb5-18"><a href="#cb5-18" tabindex="-1" aria-label="code-block-5-18"></a><span class="co"># A) [10, 20] (10,) {10, 20} frozenset({10})</span></span>
+<span id="cb5-19"><a href="#cb5-19" tabindex="-1" aria-label="code-block-5-19"></a><span class="co"># B) [10] (10, 20) {10, 20} frozenset({10})</span></span>
+<span id="cb5-20"><a href="#cb5-20" tabindex="-1" aria-label="code-block-5-20"></a><span class="co"># C) [10, 20] (10,) {10} frozenset({10, 20})</span></span>
+<span id="cb5-21"><a href="#cb5-21" tabindex="-1" aria-label="code-block-5-21"></a><span class="co"># D) [10] (10, 20) {10} frozenset({10, 20})</span></span></code></pre>
+</div>
+<p><a href="https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/exercise3.py&amp;play" class="external-link">Solution</a></p>
+<div class="codewrapper sourceCode" id="cb6">
+<h3 class="code-label">PYTHON<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
+</h3>
+<pre class="sourceCode python" tabindex="0"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" tabindex="-1" aria-label="code-block-6-1"></a></span>
+<span id="cb6-2"><a href="#cb6-2" tabindex="-1" aria-label="code-block-6-2"></a><span class="co"># Output of this program?</span></span>
+<span id="cb6-3"><a href="#cb6-3" tabindex="-1" aria-label="code-block-6-3"></a>mylist1  <span class="op">=</span> [<span class="dv">10</span>, <span class="dv">20</span>]</span>
+<span id="cb6-4"><a href="#cb6-4" tabindex="-1" aria-label="code-block-6-4"></a>mytuple1 <span class="op">=</span> (<span class="dv">10</span>, <span class="dv">20</span>)</span>
+<span id="cb6-5"><a href="#cb6-5" tabindex="-1" aria-label="code-block-6-5"></a></span>
+<span id="cb6-6"><a href="#cb6-6" tabindex="-1" aria-label="code-block-6-6"></a>mylist2  <span class="op">=</span> mylist1</span>
+<span id="cb6-7"><a href="#cb6-7" tabindex="-1" aria-label="code-block-6-7"></a>mytuple2 <span class="op">=</span> mytuple1</span>
+<span id="cb6-8"><a href="#cb6-8" tabindex="-1" aria-label="code-block-6-8"></a></span>
+<span id="cb6-9"><a href="#cb6-9" tabindex="-1" aria-label="code-block-6-9"></a>mylist2  <span class="op">+=</span> [<span class="dv">30</span>]</span>
+<span id="cb6-10"><a href="#cb6-10" tabindex="-1" aria-label="code-block-6-10"></a>mytuple2 <span class="op">+=</span> (<span class="dv">30</span>,)</span>
+<span id="cb6-11"><a href="#cb6-11" tabindex="-1" aria-label="code-block-6-11"></a></span>
+<span id="cb6-12"><a href="#cb6-12" tabindex="-1" aria-label="code-block-6-12"></a><span class="bu">print</span>(mylist2, mytuple2)</span>
+<span id="cb6-13"><a href="#cb6-13" tabindex="-1" aria-label="code-block-6-13"></a><span class="co"># --- possible answers ---</span></span>
+<span id="cb6-14"><a href="#cb6-14" tabindex="-1" aria-label="code-block-6-14"></a><span class="co"># A) [10, 20] (10, 20)</span></span>
+<span id="cb6-15"><a href="#cb6-15" tabindex="-1" aria-label="code-block-6-15"></a><span class="co"># B) [10, 20, 30] (10, 20)</span></span>
+<span id="cb6-16"><a href="#cb6-16" tabindex="-1" aria-label="code-block-6-16"></a><span class="co"># C) [10, 20] (10, 20, 30)</span></span>
+<span id="cb6-17"><a href="#cb6-17" tabindex="-1" aria-label="code-block-6-17"></a><span class="co"># D) [10, 20, 30] (10, 20, 30)</span></span></code></pre>
+</div>
+<p><a href="https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/exercise4.py&amp;play" class="external-link">Solution</a></p>
 <!--
 Place links that you need to refer to multiple times across pages here. Delete
 any links that you are not going to use.
  -->
+</div>
+</div>
 
 
 
