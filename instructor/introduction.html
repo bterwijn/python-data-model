@@ -360,14 +360,16 @@ memory graph of all the local variables and saving it as
 </div>
 <table class="table"><thead><tr><th align="center"><img src="../files/introduction/locals1.png" alt="locals1.png" class="figure"></th>
 </tr></thead><tbody><tr><td align="center">locals1.png</td>
-</tr></tbody></table><p>We can use the <code>id()</code> function or the <code>is</code>
-operattor to test if variables reference the same value. If two
-variables reference the same value, here <code>a</code> and
-<code>c</code>, they have the same <code>id()</code> and
-<code>a is c</code> returns <code>True</code>. But testing this way gets
-impractical as a program gets larger and gets more variables. A quicker
-way to understand which values are sharing values is making a memory
-graph.</p>
+</tr></tbody></table><div class="section level2">
+<h2 id="identity">Identity<a class="anchor" aria-label="anchor" href="#identity"></a></h2>
+<p>We can use the <code>id()</code> function to get the identity of a
+value, or the <code>is</code> operator to test if variables reference
+the same value. If two variables reference the same value, here
+<code>a</code> and <code>c</code>, their identity is same
+<code>id()</code> and <code>a is c</code> returns <code>True</code>. But
+testing this way gets impractical as a program gets larger and gets more
+variables. A quicker way to understand which variables are sharing
+values is making a memory graph.</p>
 <div class="codewrapper sourceCode" id="cb2">
 <h3 class="code-label">PYTHON<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
 </h3>
@@ -386,6 +388,9 @@ graph.</p>
 whereas <code>a == b</code> tests if their value is equal so it returns
 <code>True</code> as both reference a <code>[1, 2]</code> list
 value.</p>
+</div>
+<div class="section level2">
+<h2 id="changing-shared-values">Changing Shared Values<a class="anchor" aria-label="anchor" href="#changing-shared-values"></a></h2>
 <p>If we now use <code>c[0] = 10</code> to set the first value in the
 list to <code>10</code>, we see that both <code>c</code> and
 <code>a</code> change.</p>
@@ -428,11 +433,48 @@ to <code>200</code>, we also see that both <code>c</code> and
 </div>
 <table class="table"><thead><tr><th align="center"><img src="../files/introduction/locals3.png" alt="locals3.png" class="figure"></th>
 </tr></thead><tbody><tr><td align="center">locals3.png</td>
-</tr></tbody></table><p>type? web debugger</p>
+</tr></tbody></table></div>
+<div class="section level2">
+<h2 id="memory-graph">Memory Graph<a class="anchor" aria-label="anchor" href="#memory-graph"></a></h2>
+<p>We can render and save a memory graph of any value, like
+<code>locals()</code> or a variable, to many file formats like ‘png’,
+‘pdf’, ‘svg’, … using:</p>
+<div class="codewrapper sourceCode" id="cb5">
+<h3 class="code-label">PYTHON<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
+</h3>
+<pre class="sourceCode python" tabindex="0"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" tabindex="-1" aria-label="code-block-5-1"></a>mg.render(any_value, <span class="st">"filename.pdf"</span>)</span></code></pre>
+</div>
+<p>We can also make a memory graph pop up using:</p>
+<div class="codewrapper sourceCode" id="cb6">
+<h3 class="code-label">PYTHON<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
+</h3>
+<pre class="sourceCode python" tabindex="0"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" tabindex="-1" aria-label="code-block-6-1"></a>mg.show(any_value)</span></code></pre>
+</div>
+<p>or pop up and wait for an &lt;Enter&gt; key press before continuing
+Python execution using:</p>
+<div class="codewrapper sourceCode" id="cb7">
+<h3 class="code-label">PYTHON<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
+</h3>
+<pre class="sourceCode python" tabindex="0"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" tabindex="-1" aria-label="code-block-7-1"></a>mg.block(any_value, data)</span></code></pre>
+</div>
+</div>
+<div class="section level2">
+<h2 id="memory-graph-web-debugger">Memory Graph Web Debugger<a class="anchor" aria-label="anchor" href="#memory-graph-web-debugger"></a></h2>
+<p>A better way to see the memory graph is to run a Python program in
+the Memory Graph Web Debugger (MGDB) where we don’t need to add any
+<code>mg.render</code>, <code>mg.show</code>, … calls to our program. We
+can run our program above in MGDB by <a href="https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/introduction/references3_wd.py&amp;play" class="external-link">clicking
+this link</a></p>
+<p>The program runs line by line and shows the memory graph at each
+step.</p>
+<p>last executed line next line</p>
+<p>pause/play speed step into history</p>
+<p>type? web debugger</p>
 <!--
 Place links that you need to refer to multiple times across pages here. Delete
 any links that you are not going to use.
  -->
+</div>
 </div>
 
 
