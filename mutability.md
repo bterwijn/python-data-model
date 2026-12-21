@@ -42,11 +42,11 @@ b += (1,)
 mg.render(locals(), 'immutable2.png')
 ```
 
-| ![mutable1.png](files/immutable1.png) | ![mutable2.png](files/immutable2.png) |
+| ![mutable1.png](files/mutability/immutable1.png) | ![mutable2.png](files/mutability/immutable2.png) |
 |:--------------:|:--------------:|
 | immutable1.png | immutable2.png |
 
-Or see it in [Memory Graph Web Debugger](https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/immutable_wd.py&play).
+Or see it in [Memory Graph Web Debugger](https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/mutability/immutable_wd.py&play).
 
 
 ## Mutable Type
@@ -67,11 +67,11 @@ b += [1]  # equivalent to:  b.append(1)
 mg.render(locals(), 'mutable2.png')
 ```
 
-| ![mutable1.png](files/mutable1.png) | ![mutable2.png](files/mutable2.png) |
+| ![mutable1.png](files/mutability/mutable1.png) | ![mutable2.png](files/mutability/mutable2.png) |
 |:------------:|:------------:|
 | mutable1.png | mutable2.png |
 
-Or see it in [Memory Graph Web Debugger](https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/mutable_wd.py&play).
+Or see it in [Memory Graph Web Debugger](https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/mutability/mutable_wd.py&play).
 
 
 ## Why Mutable Types?
@@ -104,7 +104,7 @@ print(list1, tuple1)
 # D) [10, 20, 30] (10, 20, 30)
 ```
 :::::::::::::::::::::::: solution
-[Solution](https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/exercise1.py&play)
+[Solution](https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/mutability/challenge1.py&play)
 :::::::::::::::::::::::::::::::::
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
@@ -137,7 +137,7 @@ print(float2, set2, str2, dict2)
 # D) 30 {10} 1020 {10: '10'}
 ```
 :::::::::::::::::::::::: solution
-[Solution](https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/exercise2.py&play)
+[Solution](https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/mutability/challenge2.py&play)
 :::::::::::::::::::::::::::::::::
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
@@ -168,7 +168,7 @@ print(a1, b1, c1, d1)
 # D) [10] (10, 20) {10} frozenset({10, 20})
 ```
 :::::::::::::::::::::::: solution
-[Solution](https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/exercise3.py&play)
+[Solution](https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/mutability/challenge3.py&play)
 :::::::::::::::::::::::::::::::::
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
@@ -195,7 +195,7 @@ print(list2, tuple2)
 # D) [10, 20, 30] (10, 20, 30)
 ```
 :::::::::::::::::::::::: solution
-[Solution](https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/exercise4.py&play)
+[Solution](https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/mutability/challenge4.py&play)
 :::::::::::::::::::::::::::::::::
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
