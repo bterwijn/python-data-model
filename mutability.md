@@ -25,7 +25,7 @@ Python has two distiction categories of types, immutable and mutable types:
 
 ## Immutable Type
 
-When a value of immutable type is changed it **cannot** mutate in place, so an automatic copy is made, and it's old value is preserved. 
+When a value of immutable type is changed it does **not** mutate in place, instead an automatic copy is made, and therefore it's old value is preserved. 
 
 An example, in the code below variable `a` and `b` both reference the same tuple value `(4, 3, 2)`. A tuple is an immutable type and so when we change variable `b` an automatic copy is made. Therefore, `a` and `b` each reference their own value afterwards.
 
@@ -50,7 +50,7 @@ Or see it in [Memory Graph Web Debugger](https://memory-graph.com/#codeurl=https
 
 ## Mutable Type
 
-When a value of mutable type is changed it **can** mutate in place, so **no** automatic copy is made.
+When a value of mutable type is changed it **does** mutate in place, so no automatic copy is made.
 
 An example, in the code below variable `a` and `b` both reference the same list value `[4, 3, 2]`. A list is a mutable type and so when we change variable `b` its value can be mutated in place and thus `a` and `b` both reference the same new value afterwards. Thus changing `b` also changes `a` and vice versa.
 
@@ -72,9 +72,8 @@ mg.render(locals(), 'mutable2.png')
 
 Or see it in [Memory Graph Web Debugger](https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/mutable_wd.py&play).
 
-
-## Exercises
-
+::::::::::::::::::::::::::::::::::::: challenge
+## challenge1
 
 ``` python
 # Output of this program?
@@ -94,8 +93,14 @@ print(mylist1, mytuple1)
 # C) [10, 20] (10, 20, 30)
 # D) [10, 20, 30] (10, 20, 30)
 ```
+:::::::::::::::::::::::: solution
 [Solution](https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/exercise1.py&play)
+:::::::::::::::::::::::::::::::::
+::::::::::::::::::::::::::::::::::::::::::::::::
 
+
+::::::::::::::::::::::::::::::::::::: challenge
+## challenge2
 
 ``` python
 # Output of this program?
@@ -121,8 +126,13 @@ print(myfloat2, myset2, mystr2, mydict2)
 # C) 10 {10, 20} 10 {10: '10', 20: '20'}
 # D) 30 {10} 1020 {10: '10'}
 ```
+:::::::::::::::::::::::: solution
 [Solution](https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/exercise2.py&play)
+:::::::::::::::::::::::::::::::::
+::::::::::::::::::::::::::::::::::::::::::::::::
 
+::::::::::::::::::::::::::::::::::::: challenge
+## challenge3
 
 ``` python
 # Output of this program?
@@ -147,9 +157,13 @@ print(a1, b1, c1, d1)
 # C) [10, 20] (10,) {10} frozenset({10, 20})
 # D) [10] (10, 20) {10} frozenset({10, 20})
 ```
+:::::::::::::::::::::::: solution
 [Solution](https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/exercise3.py&play)
+:::::::::::::::::::::::::::::::::
+::::::::::::::::::::::::::::::::::::::::::::::::
 
-
+::::::::::::::::::::::::::::::::::::: challenge
+## challenge4
 
 ``` python
 
@@ -170,4 +184,14 @@ print(mylist2, mytuple2)
 # C) [10, 20] (10, 20, 30)
 # D) [10, 20, 30] (10, 20, 30)
 ```
+:::::::::::::::::::::::: solution
 [Solution](https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/exercise4.py&play)
+:::::::::::::::::::::::::::::::::
+::::::::::::::::::::::::::::::::::::::::::::::::
+
+::::::::::::::::::::::::::::::::::::: keypoints
+- when changed, a value of mutable type mutates in place
+- when changed, a value of immutable type does **not** mutate in place, instead it is copied and its the old value is preserved 
+- immutable types are: `bool`, `int`, `float`, `complex`, `str`, `tuple`, `frozenset`, `frozendict`, `bytes`
+- most other types are mutable
+::::::::::::::::::::::::::::::::::::::::::::::::
