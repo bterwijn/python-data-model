@@ -1,5 +1,5 @@
 ---
-title: "Python Data Model"
+title: "Mutability"
 teaching: 35
 exercises: 20
 ---
@@ -22,32 +22,6 @@ exercises: 20
 ```{python, file="files/immutable.py", eval=FALSE, python.reticulate=FALSE}
 ```
 
-html
-<table>
-    <tr>
-        <td style="text-align: center;"><img src="files/immutable1.png" alt="immutable1.png"></td>
-        <td style="text-align: center;"><img src="files/immutable2.png" alt="immutable2.png"></td>
-    </tr>
-    <tr>
-        <td style="text-align: center;">immutable1.png</td>
-        <td style="text-align: center;">immutable2.png</td>
-    </tr>
-</table>
-
-dark
-
-| ![mutable1.png](files/immutable1-dark.png){style="filter: none !important;"} | ![mutable2.png](files/immutable2-dark.png){style="filter: none !important;"} |
-|:-----------------------------------------------------------:|:-------------------------------------------------------------:|
-| immutable1.png | immutable2.png |
-
-style
-
-| ![mutable1.png](files/immutable1.png){style="filter: none !important;"} | ![mutable2.png](files/immutable2.png){style="filter: none !important;"} |
-|:-----------------------------------------------------------:|:-------------------------------------------------------------:|
-| immutable1.png | immutable2.png |
-
-normal
-
 | ![mutable1.png](files/immutable1.png) | ![mutable2.png](files/immutable2.png) |
 |:-----------------------------------------------------------:|:-------------------------------------------------------------:|
 | immutable1.png | immutable2.png |
@@ -57,7 +31,11 @@ Or see it in [Memory Graph Web Debugger](https://memory-graph.com/#codeurl=https
 
 ```{python, file="files/mutable.py", eval=FALSE, python.reticulate=FALSE}
 ```
+
 | ![mutable1.png](files/mutable1.png) | ![mutable2.png](files/mutable2.png) |
 |:-----------------------------------------------------------:|:-------------------------------------------------------------:|
-| immutable1.png | immutable2.png |
+| mutable1.png | mutable2.png |
+
 Or see it in [Memory Graph Web Debugger](https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/mutable_wd.py&play).
+
+
