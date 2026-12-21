@@ -6,18 +6,28 @@ exercises: 20
 
 :::::::::::::::::::::::::::::::::::::: questions
 
-- How do Python names refer to objects?
-- When does a change affect another name, and when is a copy independent?
+- What is the difference between mutable and immutable types?
 
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
 ::::::::::::::::::::::::::::::::::::: objectives
 
-- Explain references, identity, aliasing, mutation, and rebinding.
-- Predict the effects of assignment and shallow and deep copies of nested data.
-- Use memory_graph to inspect relationships between Python objects.
+- Understand the effects of changing a value.
 
 ::::::::::::::::::::::::::::::::::::::::::::::::
+
+# Mutability
+
+Python has two distiction categories of types, immutable and mutable types:
+
+**immutable types**: bool, int, float, complex, str, tuple, frozenset, frozendict, bytes
+**mutable types**: list, set, dict, classes, ... (most other types)
+
+## Immutable Type
+
+When a value of immutable type is changed it **cannot** mutate in place, so an automatic copy is made, and it's old value is preserved. 
+
+An example, in the code below variable `a` and `b` both reference the same tuple value `(4, 3, 2)`. A tuple is an immutable type and so when we change variable `b` an automatic copy is made. Therefore, `a` and `b` each reference their own value afterwards.
 
 
 ``` python
@@ -32,11 +42,17 @@ mg.render(locals(), 'immutable2.png')
 ```
 
 | ![mutable1.png](files/immutable1.png) | ![mutable2.png](files/immutable2.png) |
-|:-----------------------------------------------------------:|:-------------------------------------------------------------:|
+|:--------------:|:--------------:|
 | immutable1.png | immutable2.png |
 
 Or see it in [Memory Graph Web Debugger](https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/immutable_wd.py&play).
 
+
+## Mutable Type
+
+When a value of mutable type is changed it **can** mutate in place, so **no** automatic copy is made.
+
+An example, in the code below variable `a` and `b` both reference the same list value `[4, 3, 2]`. A list is a mutable type and so when we change variable `b` its value can be mutated in place and thus `a` and `b` both reference the same new value afterwards. Thus changing `b` also changes `a` and vice versa.
 
 
 ``` python
@@ -51,9 +67,107 @@ mg.render(locals(), 'mutable2.png')
 ```
 
 | ![mutable1.png](files/mutable1.png) | ![mutable2.png](files/mutable2.png) |
-|:-----------------------------------------------------------:|:-------------------------------------------------------------:|
+|:------------:|:------------:|
 | mutable1.png | mutable2.png |
 
 Or see it in [Memory Graph Web Debugger](https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/mutable_wd.py&play).
 
 
+## Exercises
+
+
+``` python
+# Output of this program?
+mylist1  = [10, 20]
+mytuple1 = (10, 20)
+
+mylist2  = mylist1
+mytuple2 = mytuple1
+
+mylist2  += [30]
+mytuple2 += (30,)
+
+print(mylist1, mytuple1)
+# --- possible answers ---
+# A) [10, 20] (10, 20)
+# B) [10, 20, 30] (10, 20)
+# C) [10, 20] (10, 20, 30)
+# D) [10, 20, 30] (10, 20, 30)
+```
+[Solution](https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/exercise1.py&play)
+
+
+``` python
+# Output of this program?
+myfloat1 = 10
+myset1   = {10}
+mystr1   = "10"
+mydict1  = {10: "10"}
+
+myfloat2 = myfloat1
+myset2   = myset1
+mystr2   = mystr1
+mydict2  = mydict1
+
+myfloat1 += 20         # adds:  20
+myset1   |= {20}       # adds:  20
+mystr1   += "20"       # adds:  "20"
+mydict1  |= {20: "20"} # adds:  20: "20"
+
+print(myfloat2, myset2, mystr2, mydict2)
+# --- possible answers ---
+# A) 30 {10} 10 {10: '10', 20: '20'}
+# B) 10 {10, 20} 1020 {10: '10'}
+# C) 10 {10, 20} 10 {10: '10', 20: '20'}
+# D) 30 {10} 1020 {10: '10'}
+```
+[Solution](https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/exercise2.py&play)
+
+
+``` python
+# Output of this program?
+a1 = [10]
+a2 = a1
+b1 = (10,)
+b2 = b1
+c1 = {10}
+c2 = c1
+d1 = frozenset({10})
+d2 = d1
+
+a2 += [20]   # adds:  20
+b2 += (20,)  # adds:  20
+c2 |= {20}   # adds:  20
+d2 |= {20}   # adds:  20
+
+print(a1, b1, c1, d1)
+# --- possible answers ---
+# A) [10, 20] (10,) {10, 20} frozenset({10})
+# B) [10] (10, 20) {10, 20} frozenset({10})
+# C) [10, 20] (10,) {10} frozenset({10, 20})
+# D) [10] (10, 20) {10} frozenset({10, 20})
+```
+[Solution](https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/exercise3.py&play)
+
+
+
+``` python
+
+# Output of this program?
+mylist1  = [10, 20]
+mytuple1 = (10, 20)
+
+mylist2  = mylist1
+mytuple2 = mytuple1
+
+mylist2  += [30]
+mytuple2 += (30,)
+
+print(mylist2, mytuple2)
+# --- possible answers ---
+# A) [10, 20] (10, 20)
+# B) [10, 20, 30] (10, 20)
+# C) [10, 20] (10, 20, 30)
+# D) [10, 20, 30] (10, 20, 30)
+```
+[Solution](https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/exercise4.py&play)
