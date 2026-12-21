@@ -341,7 +341,7 @@
 <hr>
 <p>Last updated on 2026-12-21 |
 
-        <a href="https://github.com/bterwijn/python-data-model/edit/main/episodes/introduction.md" class="external-link">Edit this page <i aria-hidden="true" data-feather="edit"></i></a></p>
+        <a href="https://github.com/bterwijn/python-data-model/edit/main/episodes/introduction.Rmd" class="external-link">Edit this page <i aria-hidden="true" data-feather="edit"></i></a></p>
 <div class="text-end">
           <button role="button" aria-pressed="false" tabindex="0" id="expand-code" class="pull-right" data-expand="Expand All Solutions " data-collapse="Collapse All Solutions "> Expand All Solutions <i aria-hidden="true" data-feather="plus"></i></button>
         </div>
@@ -373,219 +373,109 @@
 <div class="section level1">
 <h1 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a>
 </h1>
-<p>The Python Data Model determines how you should think about data in
-Python.</p>
+<p>The Python Data Model determines how we should think about data in
+Python. A variable is just a name that references a value, also called
+an object. Multiple variables can reference the same value.</p>
+<p>An example, here we create three variables <code>a</code>,
+<code>b</code>, and <code>c</code> that each reference a list value.
+Because of the <code>c = a</code> assignment the variable <code>c</code>
+references the same value as <code>a</code>, this is called
+<strong>aliasing</strong>. We can think of it as <code>a</code> and
+<code>c</code> sharing a value. We can visualize sharing by making a
+memory graph of all the local variables and saving it as
+“locals1.png”.</p>
+<div class="codewrapper sourceCode" id="cb1">
+<h3 class="code-label">PYTHON<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
+</h3>
+<pre class="sourceCode python" tabindex="0"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" tabindex="-1" aria-label="code-block-1-1"></a><span class="im">import</span> memory_graph <span class="im">as</span> mg</span>
+<span id="cb1-2"><a href="#cb1-2" tabindex="-1" aria-label="code-block-1-2"></a></span>
+<span id="cb1-3"><a href="#cb1-3" tabindex="-1" aria-label="code-block-1-3"></a>a <span class="op">=</span> [<span class="dv">1</span>, <span class="dv">2</span>]</span>
+<span id="cb1-4"><a href="#cb1-4" tabindex="-1" aria-label="code-block-1-4"></a>b <span class="op">=</span> [<span class="dv">1</span>, <span class="dv">2</span>]</span>
+<span id="cb1-5"><a href="#cb1-5" tabindex="-1" aria-label="code-block-1-5"></a>c <span class="op">=</span> a</span>
+<span id="cb1-6"><a href="#cb1-6" tabindex="-1" aria-label="code-block-1-6"></a>mg.render(<span class="bu">locals</span>(), <span class="st">'locals1.png'</span>)</span></code></pre>
 </div>
-<div class="section level1">
-<h1 id="id">id<a class="anchor" aria-label="anchor" href="#id"></a>
-</h1>
-<p>type</p>
-<!-- ## Reading a memory graph
-
-Python names refer to objects. Assignment binds a name to an object; it does
-not normally copy the object. Containers such as lists also hold references to
-objects. In a memory graph, follow the arrows from names or container entries
-to the objects they reference. Two arrows pointing to the same object indicate
-sharing.
-
-The figures in this lesson are generated with
-[memory_graph](https://github.com/bterwijn/memory_graph#python-data-model).
-To generate your own, follow the [setup instructions](../learners/setup.md).
-Each code example is independent. Run it in a Python script, then open the
-named PNG file. `mg.render` writes a graph of the supplied mapping of names to
-objects; passing a small mapping keeps the graph focused.
-
-## References and aliasing
-
-```python
-import memory_graph as mg
-
-a = [4, 3, 2]
-b = a
-b.append(1)
-print(a, b)
-print(a is b)
-mg.render({"a": a, "b": b}, "aliasing.png")
-```
-
-```output
-[4, 3, 2, 1] [4, 3, 2, 1]
-True
-```
-
-![A memory graph with both a and b pointing to the same list, containing 4, 3, 2, and 1.](https://raw.githubusercontent.com/bterwijn/memory_graph/main/images/mutable2.png){alt='Both a and b point to one list containing 4, 3, 2, and 1.'}
-
-`a` and `b` are **aliases**: both refer to the same list. `append` mutates
-that list, so the change is visible through either name. `is` tests object
-identity, whereas `==` compares values: two separate lists can be equal
-without being the same object.
-
-```python
-x = [1, 2]
-y = [1, 2]
-print(x == y, x is y)
-```
-
-```output
-True False
-```
-
-## Mutation and rebinding
-
-Lists, dictionaries, and sets are mutable: their contents can change without
-replacing the object. Integers, strings, and tuples are immutable: they cannot
-be changed in place. Operations that appear to change an immutable object
-instead produce another value and bind the name to it.
-
-```python
-import memory_graph as mg
-
-a = (4, 3, 2)
-b = a
-mg.render({"a": a, "b": b}, "tuple-before.png")
-b += (1,)
-mg.render({"a": a, "b": b}, "tuple-after.png")
-print(a, b)
-```
-
-```output
-(4, 3, 2) (4, 3, 2, 1)
-```
-
-![Before tuple concatenation, a and b refer to the same tuple.](https://raw.githubusercontent.com/bterwijn/memory_graph/main/images/immutable1.png){alt='Both a and b point to one tuple containing 4, 3, and 2.'}
-
-![After tuple concatenation, b refers to a different tuple.](https://raw.githubusercontent.com/bterwijn/memory_graph/main/images/immutable2.png){alt='a points to the original tuple and b points to a tuple containing 4, 3, 2, and 1.'}
-
-The first graph has two arrows to one tuple. In the second, `b` has been
-**rebound** to the result of concatenation; `a` still refers to the original
-tuple. Immutability is not recursive: a tuple cannot replace its entries, but
-a list inside it can still be mutated.
-
-Rebinding also matters for mutable objects. For lists, `+=` extends the
-existing list, whereas `+` creates a new list:
-
-```python
-a = [100, 200]
-b = a
-b += [300]
-print(a, b, a is b)
-b = b + [400]
-print(a, b, a is b)
-```
-
-```output
-[100, 200, 300] [100, 200, 300] True
-[100, 200, 300] [100, 200, 300, 400] False
-```
-
-The behavior of `+=` depends on the type; do not assume it always mutates.
-
-::::::::::::::::::::::::::::::::::::: challenge
-
-## Predict the aliases
-
-Before running this code, predict the two lists and whether `a is b` is true.
-Draw the arrows after each assignment, and check your prediction with
-`mg.render({"a": a, "b": b}, "challenge-alias.png")`.
-
-```python
-import memory_graph as mg
-
-a = [1, 2]
-b = a
-b.append(3)
-b = [4]
-```
-
-:::::::::::::::::::::::: solution
-
-`a` is `[1, 2, 3]`, `b` is `[4]`, and `a is b` is `False`. The append
-changed the shared list; the final assignment rebound only `b`.
-
-:::::::::::::::::::::::::::::::::
-::::::::::::::::::::::::::::::::::::::::::::::::
-
-## Assignment, shallow copy, and deep copy
-
-For nested lists, compare these three ways to bind another name:
-
-```python
-import copy
-import memory_graph as mg
-
-a = [[1, 2], ["x", "y"]]
-c1 = a
-c2 = copy.copy(a)
-c3 = copy.deepcopy(a)
-mg.render({"a": a, "c1": c1, "c2": c2, "c3": c3}, "copies.png")
-```
-
-![Memory graph comparing assignment, a shallow copy, and a deep copy of a nested list.](https://raw.githubusercontent.com/bterwijn/memory_graph/main/images/copy_mutable.png){alt='a and c1 share the outer list; c2 has a separate outer list pointing to the same inner lists; c3 has separate outer and inner lists.'}
-
-- Assignment (`c1`) copies no list: it refers to the same outer list as `a`.
-- A **shallow copy** (`c2`) creates a new outer list, but its entries refer to
-  the same inner lists as `a`. For lists, `a.copy()` and `a[:]` are also
-  shallow copies.
-- A **deep copy** (`c3`) recursively copies the nested mutable lists, so
-  changes to those lists do not affect `a`.
-
-For example, after the code above, `c2.append([3])` does not change `a`,
-but `c2[0].append(3)` changes the inner list shared with `a` and `c1`.
-`c3[0].append(4)` changes only the deep-copied inner list.
-
-Deep copying does not promise a distinct object for every value: immutable
-objects may be shared, and the copy mechanism preserves sharing within the
-copied structure. Custom objects can also define their own copying behavior.
-For example, a deep copy of a tuple containing a list must copy the list even
-though the tuple itself is immutable.
-
-::::::::::::::::::::::::::::::::::::: challenge
-
-## Predict a nested copy
-
-What does each `print` show? Draw a graph first, then run the code and use
-memory_graph to inspect `original`, `shallow`, and `deep`.
-
-```python
-import copy
-import memory_graph as mg
-
-original = [[1], [2]]
-shallow = original.copy()
-deep = copy.deepcopy(original)
-shallow[0].append(3)
-deep[1].append(4)
-shallow.append([5])
-print(original)
-print(shallow)
-print(deep)
-mg.render({"original": original, "shallow": shallow, "deep": deep},
-          "challenge-copies.png")
-```
-
-:::::::::::::::::::::::: solution
-
-```output
-[[1, 3], [2]]
-[[1, 3], [2], [5]]
-[[1], [2, 4]]
-```
-
-The first inner list is shared by `original` and `shallow`. Their outer lists
-are separate, and the nested lists in `deep` are separate from the originals.
-
-:::::::::::::::::::::::::::::::::
-::::::::::::::::::::::::::::::::::::::::::::::::
-
-::::::::::::::::::::::::::::::::::::: keypoints
-
-- Assignment binds a name to an object; aliases share an object.
-- Mutation changes an object, while rebinding changes what one name refers to.
-- A shallow copy shares nested objects; a deep copy recursively copies nested
-  mutable objects, subject to the object's copying behavior.
-- A memory graph makes references and shared objects visible.
-
-:::::::::::::::::::::::::::::::::::::::::::::::: -->
+<table class="table">
+<thead><tr>
+<th align="center"><img src="files/mutability/locals1.png" alt="locals1.png" class="figure"></th>
+</tr></thead>
+<tbody><tr>
+<td align="center">locals1.png</td>
+</tr></tbody>
+</table>
+<p>We can use the <code>id()</code> function or the <code>is</code>
+operattor to check if variables reference the same value. If two
+variables reference the same value, here <code>a</code> and
+<code>c</code>, they have the same <code>id()</code> and
+<code>a is c</code> returns <code>True</code>.</p>
+<div class="codewrapper sourceCode" id="cb2">
+<h3 class="code-label">PYTHON<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
+</h3>
+<pre class="sourceCode python" tabindex="0"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" tabindex="-1" aria-label="code-block-2-1"></a><span class="bu">print</span>(<span class="bu">id</span>(a))  <span class="co"># 139331986756160  different each run</span></span>
+<span id="cb2-2"><a href="#cb2-2" tabindex="-1" aria-label="code-block-2-2"></a><span class="bu">print</span>(<span class="bu">id</span>(b))  <span class="co"># 139331986754368</span></span>
+<span id="cb2-3"><a href="#cb2-3" tabindex="-1" aria-label="code-block-2-3"></a><span class="bu">print</span>(<span class="bu">id</span>(c))  <span class="co"># 139331986756160  same as id(a)</span></span>
+<span id="cb2-4"><a href="#cb2-4" tabindex="-1" aria-label="code-block-2-4"></a></span>
+<span id="cb2-5"><a href="#cb2-5" tabindex="-1" aria-label="code-block-2-5"></a><span class="bu">print</span>(a <span class="op">==</span> b)  <span class="co"># True</span></span>
+<span id="cb2-6"><a href="#cb2-6" tabindex="-1" aria-label="code-block-2-6"></a><span class="bu">print</span>(a <span class="kw">is</span> b)  <span class="co"># False</span></span>
+<span id="cb2-7"><a href="#cb2-7" tabindex="-1" aria-label="code-block-2-7"></a></span>
+<span id="cb2-8"><a href="#cb2-8" tabindex="-1" aria-label="code-block-2-8"></a><span class="bu">print</span>(a <span class="op">==</span> c)  <span class="co"># True</span></span>
+<span id="cb2-9"><a href="#cb2-9" tabindex="-1" aria-label="code-block-2-9"></a><span class="bu">print</span>(a <span class="kw">is</span> c)  <span class="co"># True</span></span></code></pre>
+</div>
+<p>Note that <code>a is b</code> tests is <code>a</code> and
+<code>b</code> have the same identity so it returns <code>False</code>,
+whereas <code>a == b</code> tests if their value is equal so it returns
+<code>True</code> as both reference a list value
+<code>[1, 2]</code>.</p>
+<p>If we now use <code>c[0] = 10</code> to set the first value in the
+list to <code>10</code>, we see that both <code>c</code> and
+<code>a</code> change.</p>
+<div class="codewrapper sourceCode" id="cb3">
+<h3 class="code-label">PYTHON<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
+</h3>
+<pre class="sourceCode python" tabindex="0"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" tabindex="-1" aria-label="code-block-3-1"></a><span class="im">import</span> memory_graph <span class="im">as</span> mg</span>
+<span id="cb3-2"><a href="#cb3-2" tabindex="-1" aria-label="code-block-3-2"></a></span>
+<span id="cb3-3"><a href="#cb3-3" tabindex="-1" aria-label="code-block-3-3"></a>a <span class="op">=</span> [<span class="dv">1</span>, <span class="dv">2</span>]</span>
+<span id="cb3-4"><a href="#cb3-4" tabindex="-1" aria-label="code-block-3-4"></a>b <span class="op">=</span> [<span class="dv">1</span>, <span class="dv">2</span>]</span>
+<span id="cb3-5"><a href="#cb3-5" tabindex="-1" aria-label="code-block-3-5"></a>c <span class="op">=</span> a</span>
+<span id="cb3-6"><a href="#cb3-6" tabindex="-1" aria-label="code-block-3-6"></a>mg.render(<span class="bu">locals</span>(), <span class="st">'locals1.png'</span>)</span>
+<span id="cb3-7"><a href="#cb3-7" tabindex="-1" aria-label="code-block-3-7"></a></span>
+<span id="cb3-8"><a href="#cb3-8" tabindex="-1" aria-label="code-block-3-8"></a>c[<span class="dv">0</span>] <span class="op">=</span> <span class="dv">10</span></span>
+<span id="cb3-9"><a href="#cb3-9" tabindex="-1" aria-label="code-block-3-9"></a>mg.render(<span class="bu">locals</span>(), <span class="st">'locals2.png'</span>)</span></code></pre>
+</div>
+<table class="table">
+<thead><tr>
+<th align="center"><img src="files/mutability/locals2.png" alt="locals2.png" class="figure"></th>
+</tr></thead>
+<tbody><tr>
+<td align="center">locals2.png</td>
+</tr></tbody>
+</table>
+<p>Similarly if we use <code>a[1] = 200</code> to set the second value,
+we also see that both <code>c</code> and <code>a</code> change.</p>
+<div class="codewrapper sourceCode" id="cb4">
+<h3 class="code-label">PYTHON<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
+</h3>
+<pre class="sourceCode python" tabindex="0"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" tabindex="-1" aria-label="code-block-4-1"></a><span class="im">import</span> memory_graph <span class="im">as</span> mg</span>
+<span id="cb4-2"><a href="#cb4-2" tabindex="-1" aria-label="code-block-4-2"></a></span>
+<span id="cb4-3"><a href="#cb4-3" tabindex="-1" aria-label="code-block-4-3"></a>a <span class="op">=</span> [<span class="dv">1</span>, <span class="dv">2</span>]</span>
+<span id="cb4-4"><a href="#cb4-4" tabindex="-1" aria-label="code-block-4-4"></a>b <span class="op">=</span> [<span class="dv">1</span>, <span class="dv">2</span>]</span>
+<span id="cb4-5"><a href="#cb4-5" tabindex="-1" aria-label="code-block-4-5"></a>c <span class="op">=</span> a</span>
+<span id="cb4-6"><a href="#cb4-6" tabindex="-1" aria-label="code-block-4-6"></a>mg.render(<span class="bu">locals</span>(), <span class="st">'locals1.png'</span>)</span>
+<span id="cb4-7"><a href="#cb4-7" tabindex="-1" aria-label="code-block-4-7"></a></span>
+<span id="cb4-8"><a href="#cb4-8" tabindex="-1" aria-label="code-block-4-8"></a>c[<span class="dv">0</span>] <span class="op">=</span> <span class="dv">10</span></span>
+<span id="cb4-9"><a href="#cb4-9" tabindex="-1" aria-label="code-block-4-9"></a>mg.render(<span class="bu">locals</span>(), <span class="st">'locals2.png'</span>)</span>
+<span id="cb4-10"><a href="#cb4-10" tabindex="-1" aria-label="code-block-4-10"></a></span>
+<span id="cb4-11"><a href="#cb4-11" tabindex="-1" aria-label="code-block-4-11"></a>a[<span class="dv">1</span>] <span class="op">=</span> <span class="dv">200</span></span>
+<span id="cb4-12"><a href="#cb4-12" tabindex="-1" aria-label="code-block-4-12"></a>mg.render(<span class="bu">locals</span>(), <span class="st">'locals3.png'</span>)</span></code></pre>
+</div>
+<table class="table">
+<thead><tr>
+<th align="center"><img src="files/mutability/locals3.png" alt="locals3.png" class="figure"></th>
+</tr></thead>
+<tbody><tr>
+<td align="center">locals3.png</td>
+</tr></tbody>
+</table>
+<p>type? web debugger</p>
 <!--
 Place links that you need to refer to multiple times across pages here. Delete
 any links that you are not going to use.
