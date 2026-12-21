@@ -6,20 +6,30 @@ exercises: 20
 
 :::::::::::::::::::::::::::::::::::::: questions
 
-- How do Python names refer to objects?
-- When does a change affect another name, and when is a copy independent?
+- How do Python names refer to values?
 
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
 ::::::::::::::::::::::::::::::::::::: objectives
 
-- Explain references, identity, aliasing, mutation, and rebinding.
-- Predict the effects of assignment and shallow and deep copies of nested data.
-- Use memory_graph to inspect relationships between Python objects.
+- Understand references and identity
 
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
-## Reading a memory graph
+# References
+
+The Python Data Model determines how you should think about data in Python.
+
+id
+==
+
+type
+
+
+
+
+
+<!-- ## Reading a memory graph
 
 Python names refer to objects. Assignment binds a name to an object; it does
 not normally copy the object. Containers such as lists also hold references to
@@ -224,4 +234,4 @@ are separate, and the nested lists in `deep` are separate from the originals.
   mutable objects, subject to the object's copying behavior.
 - A memory graph makes references and shared objects visible.
 
-::::::::::::::::::::::::::::::::::::::::::::::::
+:::::::::::::::::::::::::::::::::::::::::::::::: -->
