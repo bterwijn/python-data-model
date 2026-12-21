@@ -43,3 +43,11 @@ With options:
 sandpaper::serve()       Builds, serves and monitors your lesson for changes.
 
 The bind mount means your files remain on your Linux Mint filesystem, including after the container is removed.
+
+
+add user to docker group, so 'sudo' is not needed:
+
+sudo usermod -aG docker "$USER"
+newgrp docker
+
+

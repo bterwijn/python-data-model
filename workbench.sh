@@ -1,6 +1,6 @@
 #!/bin/bash
 
-sudo docker run --rm -it \
+docker run --rm -it \
     --user "$(id -u):$(id -g)" \
     -e HOME=/home/rstudio \
     -v "$PWD:/lesson" \
