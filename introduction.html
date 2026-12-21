@@ -364,10 +364,10 @@ memory graph of all the local variables and saving it as
 value, or the <code>is</code> operator to test if variables reference
 the same value. If two variables reference the same value, here
 <code>a</code> and <code>c</code>, their identity is same
-<code>id()</code> and <code>a is c</code> returns <code>True</code>. But
-testing this way gets impractical as a program gets larger and gets more
-variables. A quicker way to understand which variables are sharing
-values is making a memory graph.</p>
+<code>id()</code> and <code>a is c</code> returns <code>True</code>.
+But, testing this way gets impractical as a program gets larger and gets
+more variables. A quicker way to understand which values are shared is
+making a memory graph.</p>
 <div class="codewrapper sourceCode" id="cb2">
 <h3 class="code-label">PYTHON<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
 </h3>
@@ -435,39 +435,123 @@ to <code>200</code>, we also see that both <code>c</code> and
 <div class="section level2">
 <h2 id="memory-graph">Memory Graph<a class="anchor" aria-label="anchor" href="#memory-graph"></a></h2>
 <p>We can render and save a memory graph of any value, like
-<code>locals()</code> or a variable, to many file formats like ‘png’,
-‘pdf’, ‘svg’, … using:</p>
+<code>locals()</code> or a variable, to many different file formats like
+‘png’, ‘pdf’, ‘svg’, … using:</p>
 <div class="codewrapper sourceCode" id="cb5">
 <h3 class="code-label">PYTHON<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
 </h3>
 <pre class="sourceCode python" tabindex="0"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" tabindex="-1" aria-label="code-block-5-1"></a>mg.render(any_value, <span class="st">"filename.pdf"</span>)</span></code></pre>
 </div>
-<p>We can also make a memory graph pop up using:</p>
+<p>We can also make a memory graph pop up instantly by using:</p>
 <div class="codewrapper sourceCode" id="cb6">
 <h3 class="code-label">PYTHON<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
 </h3>
 <pre class="sourceCode python" tabindex="0"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" tabindex="-1" aria-label="code-block-6-1"></a>mg.show(any_value)</span></code></pre>
 </div>
 <p>or pop up and wait for an &lt;Enter&gt; key press before continuing
-Python execution using:</p>
+further Python execution using:</p>
 <div class="codewrapper sourceCode" id="cb7">
 <h3 class="code-label">PYTHON<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
 </h3>
-<pre class="sourceCode python" tabindex="0"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" tabindex="-1" aria-label="code-block-7-1"></a>mg.block(any_value, data)</span></code></pre>
+<pre class="sourceCode python" tabindex="0"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" tabindex="-1" aria-label="code-block-7-1"></a>mg.block(show, any_value)</span></code></pre>
 </div>
 </div>
 <div class="section level2">
 <h2 id="memory-graph-web-debugger">Memory Graph Web Debugger<a class="anchor" aria-label="anchor" href="#memory-graph-web-debugger"></a></h2>
-<p>A better way to see the memory graph is to run a Python program in
-the Memory Graph Web Debugger (MGDB) where we don’t need to add any
+<p>An even better way to see the memory graph is to run a Python program
+in the Memory Graph Web Debugger (MGDB) where we don’t need to add any
 <code>mg.render</code>, <code>mg.show</code>, … calls to our program. We
-can run our program above in MGDB by <a href="https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/introduction/references3_wd.py&amp;play" class="external-link">clicking
-this link</a></p>
-<p>The program runs line by line and shows the memory graph at each
-step.</p>
-<p>last executed line next line</p>
-<p>pause/play speed step into history</p>
-<p>type? web debugger</p>
+can run our previous program in MGDB by <a href="https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/introduction/references3_wd.py&amp;dark&amp;play" class="external-link">clicking
+this link</a>, open this link now in a separate tab (by middle or right
+mouse click).</p>
+<p>The program runs line by line until it is finished and shows the
+memory graph at each step.</p>
+<figure><img src="files/introduction/MGWD.png" alt="MGWD.png" class="figure mx-auto d-block"><div class="figcaption">MGWD.png</div>
+</figure><p>Play around and get familiar with the following user interface
+elements:</p>
+<ul><li>
+<strong>Play/Pause</strong>, starts or pauses the execution of lines
+until program termination</li>
+<li>
+<strong>Speed</strong>, controls the execution speed of a
+program</li>
+<li>
+<strong>Step Into</strong>, executes just a single line (use when
+paused)</li>
+<li>
+<strong>History</strong>, stores the state of previously executed
+lines that we can look back in (drag the blue rectangle left and
+right)</li>
+</ul><p>where</p>
+<ul><li>
+<strong>Last Line</strong> highlights the last line that was
+executed</li>
+<li>
+<strong>Next Line</strong> highlights the next line that will be
+executed</li>
+</ul><figure><img src="files/introduction/MGWD_highlights.png" alt="MGWD_highlights.png" class="figure mx-auto d-block"><div class="figcaption">MGWD_highlights.png</div>
+</figure></div>
+<div class="section level2">
+<h2 id="mental-model">Mental Model<a class="anchor" aria-label="anchor" href="#mental-model"></a></h2>
+<p>It’s important to have the right mental model to think about data in
+Python. The Memory Graph Web Debugger will help us think in terms of
+references and help with other topics that we will soon discuss.</p>
+<div id="challenge1" class="callout challenge">
+<div class="callout-square">
+<i class="callout-icon" data-feather="zap"></i>
+</div>
+<span class="callout-header">Challenge</span>
+<div id="challenge1" class="callout-inner">
+<h3 class="callout-title">challenge1</h3>
+<div class="callout-content">
+<div class="codewrapper sourceCode" id="cb8">
+<h3 class="code-label">PYTHON<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
+</h3>
+<pre class="sourceCode python" tabindex="0"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" tabindex="-1" aria-label="code-block-8-1"></a><span class="co"># Output of this program?</span></span>
+<span id="cb8-2"><a href="#cb8-2" tabindex="-1" aria-label="code-block-8-2"></a>a <span class="op">=</span> [<span class="dv">100</span>, <span class="dv">200</span>]</span>
+<span id="cb8-3"><a href="#cb8-3" tabindex="-1" aria-label="code-block-8-3"></a>b <span class="op">=</span> [<span class="dv">100</span>, <span class="dv">200</span>]</span>
+<span id="cb8-4"><a href="#cb8-4" tabindex="-1" aria-label="code-block-8-4"></a>c <span class="op">=</span> b</span>
+<span id="cb8-5"><a href="#cb8-5" tabindex="-1" aria-label="code-block-8-5"></a>d <span class="op">=</span> a</span>
+<span id="cb8-6"><a href="#cb8-6" tabindex="-1" aria-label="code-block-8-6"></a></span>
+<span id="cb8-7"><a href="#cb8-7" tabindex="-1" aria-label="code-block-8-7"></a><span class="bu">print</span>(a <span class="kw">is</span> c, b <span class="op">==</span> a, b <span class="kw">is</span> c, d <span class="op">==</span> b)</span>
+<span id="cb8-8"><a href="#cb8-8" tabindex="-1" aria-label="code-block-8-8"></a><span class="co"># --- possible answers ---</span></span>
+<span id="cb8-9"><a href="#cb8-9" tabindex="-1" aria-label="code-block-8-9"></a><span class="co"># A) False True True True</span></span>
+<span id="cb8-10"><a href="#cb8-10" tabindex="-1" aria-label="code-block-8-10"></a><span class="co"># B) False True True False</span></span>
+<span id="cb8-11"><a href="#cb8-11" tabindex="-1" aria-label="code-block-8-11"></a><span class="co"># C) True True False False</span></span>
+<span id="cb8-12"><a href="#cb8-12" tabindex="-1" aria-label="code-block-8-12"></a><span class="co"># D) True False True True</span></span></code></pre>
+</div>
+</div>
+</div>
+</div>
+<div id="accordionSolution1" class="accordion challenge-accordion accordion-flush">
+<div class="accordion-item">
+<button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution1" aria-expanded="false" aria-controls="collapseSolution1">
+  <h4 class="accordion-header" id="headingSolution1"> Show me the solution </h4>
+</button>
+<div id="collapseSolution1" class="accordion-collapse collapse" data-bs-parent="#accordionSolution1" aria-labelledby="headingSolution1">
+<div class="accordion-body">
+<ol style="list-style-type: upper-alpha"><li>False True True True</li>
+</ol><p>run <a href="https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/introduction/challenge1.py&amp;play" class="external-link">MGWD</a></p>
+</div>
+</div>
+</div>
+</div>
+<div id="keypoints1" class="callout keypoints">
+<div class="callout-square">
+<i class="callout-icon" data-feather="key"></i>
+</div>
+<h2 class="callout-header">Key Points</h2>
+<div class="callout-inner">
+<div class="callout-content">
+<ul><li>variables are names that reference a value</li>
+<li>multiple variables can reference the same value and share it
+(aliasing)</li>
+<li>a memory graph can help us understand what data is shared</li>
+<li>the Memory Graph Web Debugger (MGDB) shows the memory graph of each
+step of program execution</li>
+</ul></div>
+</div>
+</div>
 <!--
 Place links that you need to refer to multiple times across pages here. Delete
 any links that you are not going to use.
