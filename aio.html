@@ -267,7 +267,19 @@
 <div class="accordion accordion-flush" id="accordionFlush4">
   <div class="accordion-item">
     <div class="accordion-header" id="flush-heading4">
-        <a href="copying.html">3. Copying</a>
+        <a href="functions.html">3. Functions</a>
+    </div>
+<!--/div.accordion-header-->
+
+  </div>
+<!--/div.accordion-item-->
+</div>
+<!--/div.accordion-flush-->
+
+<div class="accordion accordion-flush" id="accordionFlush5">
+  <div class="accordion-item">
+    <div class="accordion-header" id="flush-heading5">
+        <a href="copying.html">4. Copying</a>
     </div>
 <!--/div.accordion-header-->
 
@@ -607,7 +619,7 @@ references and help with other topics that we will soon discuss.</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution1" aria-expanded="false" aria-controls="collapseSolution1">
   <h4 class="accordion-header" id="headingSolution1"> Show me the solution </h4>
 </button>
-<div id="collapseSolution1" class="accordion-collapse collapse" data-bs-parent="#accordionSolution1" aria-labelledby="headingSolution1">
+<div id="collapseSolution1" class="accordion-collapse collapse" aria-labelledby="headingSolution1" data-bs-parent="#accordionSolution1">
 <div class="accordion-body">
 <ol style="list-style-type: upper-alpha">
 <li>False True True True</li>
@@ -1002,6 +1014,162 @@ Place links that you need to refer to multiple times across pages here. Delete
 any links that you are not going to use.
  -->
 </div>
+</div></section><section id="aio-functions"><p>Content from <a href="functions.html">Functions</a></p>
+<hr>
+<p>Last updated on 2026-12-22 |
+
+        <a href="https://github.com/bterwijn/python-data-model/edit/main/episodes/functions.Rmd" class="external-link">Edit this page <i aria-hidden="true" data-feather="edit"></i></a></p>
+<div class="text-end">
+          <button role="button" aria-pressed="false" tabindex="0" id="expand-code" class="pull-right" data-expand="Expand All Solutions " data-collapse="Collapse All Solutions "> Expand All Solutions <i aria-hidden="true" data-feather="plus"></i></button>
+        </div>
+<div class="overview card">
+<h2 class="card-header">Overview</h2>
+<div class="row g-0">
+<div class="col-md-4">
+<div class="card-body">
+<div class="inner">
+<h3 class="card-title">Questions</h3>
+<ul>
+<li>How to think about arguments to a function?</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="col-md-8">
+<div class="card-body">
+<div class="inner bordered">
+<h3 class="card-title">Objectives</h3>
+<ul>
+<li>Understand that mutability rules apply to function arguments.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="section level1">
+<h1 id="functions">Functions<a class="anchor" aria-label="anchor" href="#functions"></a>
+</h1>
+<div class="codewrapper sourceCode" id="cb1">
+<h3 class="code-label">PYTHON<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
+</h3>
+<pre class="sourceCode python" tabindex="0"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" tabindex="-1" aria-label="code-block-1-1"></a><span class="im">import</span> memory_graph <span class="im">as</span> mg</span>
+<span id="cb1-2"><a href="#cb1-2" tabindex="-1" aria-label="code-block-1-2"></a></span>
+<span id="cb1-3"><a href="#cb1-3" tabindex="-1" aria-label="code-block-1-3"></a><span class="kw">def</span> add_value(lst, tpl, value):</span>
+<span id="cb1-4"><a href="#cb1-4" tabindex="-1" aria-label="code-block-1-4"></a>    mg.render(mg.stack(), <span class="st">"add_value1.png"</span>)</span>
+<span id="cb1-5"><a href="#cb1-5" tabindex="-1" aria-label="code-block-1-5"></a>    lst <span class="op">+=</span> [value]</span>
+<span id="cb1-6"><a href="#cb1-6" tabindex="-1" aria-label="code-block-1-6"></a>    tpl <span class="op">+=</span> (value,)</span>
+<span id="cb1-7"><a href="#cb1-7" tabindex="-1" aria-label="code-block-1-7"></a>    mg.render(mg.stack(), <span class="st">"add_value2.png"</span>)</span>
+<span id="cb1-8"><a href="#cb1-8" tabindex="-1" aria-label="code-block-1-8"></a></span>
+<span id="cb1-9"><a href="#cb1-9" tabindex="-1" aria-label="code-block-1-9"></a>lst <span class="op">=</span> [<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>]</span>
+<span id="cb1-10"><a href="#cb1-10" tabindex="-1" aria-label="code-block-1-10"></a>tpl <span class="op">=</span> (<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>)</span>
+<span id="cb1-11"><a href="#cb1-11" tabindex="-1" aria-label="code-block-1-11"></a></span>
+<span id="cb1-12"><a href="#cb1-12" tabindex="-1" aria-label="code-block-1-12"></a>add_value(lst, tpl, <span class="dv">4</span>)</span>
+<span id="cb1-13"><a href="#cb1-13" tabindex="-1" aria-label="code-block-1-13"></a><span class="bu">print</span>(<span class="ss">f'</span><span class="sc">{</span>lst<span class="op">=</span><span class="sc">}</span><span class="ss">'</span>)</span>
+<span id="cb1-14"><a href="#cb1-14" tabindex="-1" aria-label="code-block-1-14"></a><span class="bu">print</span>(<span class="ss">f'</span><span class="sc">{</span>tpl<span class="op">=</span><span class="sc">}</span><span class="ss">'</span>)</span></code></pre>
+</div>
+<pre class="text"><code>lst=[1, 2, 3, 4]
+tpl=(1, 2, 3)</code></pre>
+<table class="table">
+<colgroup>
+<col width="50%">
+<col width="50%">
+</colgroup>
+<thead><tr>
+<th align="center"><img src="files/functions/add_value1.png" alt="add_value.png" class="figure"></th>
+<th align="center"><img src="files/functions/add_value2.png" alt="add_value.png" class="figure"></th>
+</tr></thead>
+<tbody><tr>
+<td align="center">add_value1.png</td>
+<td align="center">add_value2.png</td>
+</tr></tbody>
+</table>
+<p>see it in <a href="https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/functions/add_value_wd.py&amp;play" class="external-link">MGWD</a></p>
+<div class="codewrapper sourceCode" id="cb3">
+<h3 class="code-label">PYTHON<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
+</h3>
+<pre class="sourceCode python" tabindex="0"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" tabindex="-1" aria-label="code-block-3-1"></a><span class="im">import</span> memory_graph <span class="im">as</span> mg</span>
+<span id="cb3-2"><a href="#cb3-2" tabindex="-1" aria-label="code-block-3-2"></a></span>
+<span id="cb3-3"><a href="#cb3-3" tabindex="-1" aria-label="code-block-3-3"></a><span class="kw">def</span> c_to_f(celsius: <span class="bu">float</span>) <span class="op">-&gt;</span> <span class="bu">float</span>:</span>
+<span id="cb3-4"><a href="#cb3-4" tabindex="-1" aria-label="code-block-3-4"></a>    <span class="co">""" Convert Celsius to Farenheit """</span></span>
+<span id="cb3-5"><a href="#cb3-5" tabindex="-1" aria-label="code-block-3-5"></a>    <span class="cf">return</span> (celsius <span class="op">*</span> <span class="dv">9</span> <span class="op">/</span> <span class="dv">5</span>) <span class="op">+</span> <span class="dv">32</span></span>
+<span id="cb3-6"><a href="#cb3-6" tabindex="-1" aria-label="code-block-3-6"></a></span>
+<span id="cb3-7"><a href="#cb3-7" tabindex="-1" aria-label="code-block-3-7"></a><span class="kw">def</span> to_farenheit(temperatures: <span class="bu">list</span>[<span class="bu">float</span>]) <span class="op">-&gt;</span> <span class="bu">list</span>[<span class="bu">float</span>]:</span>
+<span id="cb3-8"><a href="#cb3-8" tabindex="-1" aria-label="code-block-3-8"></a>    farenheit <span class="op">=</span> [c_to_f(c) <span class="cf">for</span> c <span class="kw">in</span> temperatures]</span>
+<span id="cb3-9"><a href="#cb3-9" tabindex="-1" aria-label="code-block-3-9"></a>    mg.render(mg.stack(), <span class="st">"to_farenheit.png"</span>)</span>
+<span id="cb3-10"><a href="#cb3-10" tabindex="-1" aria-label="code-block-3-10"></a>    <span class="cf">return</span> farenheit</span>
+<span id="cb3-11"><a href="#cb3-11" tabindex="-1" aria-label="code-block-3-11"></a></span>
+<span id="cb3-12"><a href="#cb3-12" tabindex="-1" aria-label="code-block-3-12"></a><span class="kw">def</span> to_farenheit_in_place(temperatures: <span class="bu">list</span>[<span class="bu">float</span>]) <span class="op">-&gt;</span> <span class="va">None</span>:</span>
+<span id="cb3-13"><a href="#cb3-13" tabindex="-1" aria-label="code-block-3-13"></a>    <span class="cf">for</span> index, value <span class="kw">in</span> <span class="bu">enumerate</span>(temperatures):</span>
+<span id="cb3-14"><a href="#cb3-14" tabindex="-1" aria-label="code-block-3-14"></a>        temperatures[index] <span class="op">=</span> c_to_f(value)</span>
+<span id="cb3-15"><a href="#cb3-15" tabindex="-1" aria-label="code-block-3-15"></a>    mg.render(mg.stack(), <span class="st">"to_farenheit_in_place.png"</span>)</span>
+<span id="cb3-16"><a href="#cb3-16" tabindex="-1" aria-label="code-block-3-16"></a></span>
+<span id="cb3-17"><a href="#cb3-17" tabindex="-1" aria-label="code-block-3-17"></a>temperatures <span class="op">=</span> [<span class="fl">8.0</span>, <span class="fl">14.0</span>, <span class="fl">23.5</span>]</span>
+<span id="cb3-18"><a href="#cb3-18" tabindex="-1" aria-label="code-block-3-18"></a><span class="bu">print</span>(<span class="ss">f'</span><span class="sc">{</span>temperatures<span class="op">=</span><span class="sc">}</span><span class="ss">'</span>)</span>
+<span id="cb3-19"><a href="#cb3-19" tabindex="-1" aria-label="code-block-3-19"></a></span>
+<span id="cb3-20"><a href="#cb3-20" tabindex="-1" aria-label="code-block-3-20"></a>temperatures_f1 <span class="op">=</span> to_farenheit(temperatures)  <span class="co"># returns a new list</span></span>
+<span id="cb3-21"><a href="#cb3-21" tabindex="-1" aria-label="code-block-3-21"></a><span class="bu">print</span>(<span class="ss">f'</span><span class="sc">{</span>temperatures_f1<span class="op">=</span><span class="sc">}</span><span class="ss">'</span>)</span>
+<span id="cb3-22"><a href="#cb3-22" tabindex="-1" aria-label="code-block-3-22"></a></span>
+<span id="cb3-23"><a href="#cb3-23" tabindex="-1" aria-label="code-block-3-23"></a>temperatures_f2 <span class="op">=</span> temperatures.copy()   <span class="co"># makes a copy first</span></span>
+<span id="cb3-24"><a href="#cb3-24" tabindex="-1" aria-label="code-block-3-24"></a>to_farenheit_in_place(temperatures_f2)  <span class="co"># modifies the existing list</span></span>
+<span id="cb3-25"><a href="#cb3-25" tabindex="-1" aria-label="code-block-3-25"></a><span class="bu">print</span>(<span class="ss">f'</span><span class="sc">{</span>temperatures_f2<span class="op">=</span><span class="sc">}</span><span class="ss">'</span>)</span></code></pre>
+</div>
+<pre class="text"><code>temperatures=[8.0, 14.0, 23.5]
+temperatures_f1=[46.4, 57.2, 74.3]
+temperatures_f2=[46.4, 57.2, 74.3]</code></pre>
+<table class="table">
+<colgroup>
+<col width="50%">
+<col width="50%">
+</colgroup>
+<thead><tr>
+<th align="center"><img src="files/functions/to_farenheit.png" alt="add_value.png" class="figure"></th>
+<th align="center"><img src="files/functions/to_farenheit_in_place.png" alt="add_value.png" class="figure"></th>
+</tr></thead>
+<tbody><tr>
+<td align="center">to_farenheit.png</td>
+<td align="center">to_farenheit_in_place.png</td>
+</tr></tbody>
+</table>
+<p>see it in <a href="https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/functions/farenheit_wd.py&amp;play" class="external-link">MGWD</a></p>
+<!--
+::::::::::::::::::::::::::::::::::::: challenge
+## challenge1
+
+``` python
+# Output of this program?
+a = [100, 200]
+b = [100, 200]
+c = b
+d = a
+
+print(a is c, b == a, b is c, d == b)
+# --- possible answers ---
+# A) False True True True
+# B) False True True False
+# C) True True False False
+# D) True False True True
+```
+:::::::::::::::::::::::: solution
+A) False True True True
+
+run [MGWD](https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/introduction/challenge1.py&play)
+:::::::::::::::::::::::::::::::::
+::::::::::::::::::::::::::::::::::::::::::::::::
+
+
+
+::::::::::::::::::::::::::::::::::::: keypoints
+- variables are names that reference a value
+- multiple variables can reference the same value and share it (aliasing)
+- a memory graph can help us understand what data is shared
+- the Memory Graph Web Debugger (MGDB) shows the memory graph at each step of program execution
+::::::::::::::::::::::::::::::::::::::::::::::::
+-->
+<!--
+Place links that you need to refer to multiple times across pages here. Delete
+any links that you are not going to use.
+ -->
 </div></section><section id="aio-copying"><p>Content from <a href="copying.html">Copying</a></p>
 <hr>
 <p>Last updated on 2026-12-22 |
