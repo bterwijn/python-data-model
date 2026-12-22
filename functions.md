@@ -124,7 +124,7 @@ temperatures_f2=[46.4, 57.2, 74.3]
 |:--------------:|:--------------:|
 | to_farenheit.png | to_farenheit_in_place.png |
 
-Funtion `to_farenheit()` makes a new list so uses twice the memory and is slower than function `to_farenheit_in_place()` that modifies in place. On the other hand, `to_farenheit_in_place()` may surprice programmers by modifying the list in place which could easily cause bugs if a programmer is not careful.
+Funtion `to_farenheit()` makes a new list so uses twice the memory and is slower than function `to_farenheit_in_place()` that modifies in place. On the other hand, `to_farenheit_in_place()` may surprice programmers by modifying the list in place which could easily cause bugs if a programmer is not careful. It's important to be clear in documentation about a function modifying data in place.
 
 Run this program step by step in [MGWD](https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/functions/farenheit_wd.py&play).
 
