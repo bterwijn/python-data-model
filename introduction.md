@@ -177,7 +177,7 @@ run [MGWD](https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/b
 # Output of this program?
 a = [10, 20]
 b = [10, 20]
-c = a
+c = b
 
 c.append(30)
 
@@ -189,7 +189,7 @@ print(a, b)
 # D) [10, 20, 30] [10, 20, 30]
 ```
 :::::::::::::::::::::::: solution
-C) [10, 20, 30] [10, 20]
+B) [10, 20] [10, 20, 30]
 
 run [MGWD](https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/introduction/challenge2.py&play)
 :::::::::::::::::::::::::::::::::
