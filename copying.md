@@ -95,7 +95,7 @@ see it in [MGWD](https://memory-graph.com/#codeurl=https://raw.githubusercontent
 
 
 
-<!--
+
 ::::::::::::::::::::::::::::::::::::: challenge
 ## challenge1
 
@@ -121,7 +121,7 @@ run [MGWD](https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/b
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
 
-
+<!--
 ::::::::::::::::::::::::::::::::::::: keypoints
 - variables are names that reference a value
 - multiple variables can reference the same value and share it (aliasing)

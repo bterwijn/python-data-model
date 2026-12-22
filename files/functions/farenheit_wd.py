@@ -17,6 +17,6 @@ print(f'{temperatures=}')
 temperatures_f1 = to_farenheit(temperatures)  # returns a new list
 print(f'{temperatures_f1=}')
 
-temperatures_f2 = temperatures.copy()   # first makes a copy to preserve the original
+temperatures_f2 = temperatures.copy()   # copies to preserve the original
 to_farenheit_in_place(temperatures_f2)  # modifies the existing list
 print(f'{temperatures_f2=}')

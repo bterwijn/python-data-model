@@ -130,37 +130,130 @@ Run this program step by step in [MGWD](https://memory-graph.com/#codeurl=https:
 
 
 
-<!--
 ::::::::::::::::::::::::::::::::::::: challenge
 ## challenge1
 
 ``` python
-# Output of this program?
-a = [100, 200]
-b = [100, 200]
-c = b
-d = a
 
-print(a is c, b == a, b is c, d == b)
+def function(a, b, c, d):
+    a += 10
+    b += [10]
+    c += {10}
+    d += (10,)
+
+a = 100
+b = [100]
+c = {100}
+d = (100,)
+function(a, b, c, d)
+
+print(a, b, c, d)
 # --- possible answers ---
-# A) False True True True
-# B) False True True False
-# C) True True False False
-# D) True False True True
+# A) 100 [100] {100} (100,)
+# B) 100 [100, 10] {100} (100)
+# C) 100 [100, 10] {100, 10} (100)
+# D) 110 [100, 10] {100, 10} (100, 10)
 ```
 :::::::::::::::::::::::: solution
-A) False True True True
+C) 100 [100, 10] {100, 10} (100)
 
-run [MGWD](https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/introduction/challenge1.py&play)
+run [MGWD](https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/functions/challenge1.py&play)
 :::::::::::::::::::::::::::::::::
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
+::::::::::::::::::::::::::::::::::::: challenge
+## challenge2
 
+``` python
+
+def funcB(a, b):
+    a.add(3)
+    b.append(3)
+
+def funcA(a, b):
+    a |= {2}
+    b += [2]
+    funcB(a ,b)
+    a |= {4}
+    b += [4]
+
+a = {1}
+b = [1]
+funcA(a, b)
+
+print(a, b)
+# --- possible answers ---
+# A) {1} [1]
+# B) {1} [1, 2, 4]
+# C) {1, 2, 4} [1, 2, 4]
+# D) {1, 2, 3, 4} [1, 2, 3, 4] 
+```
+:::::::::::::::::::::::: solution
+# D) {1, 2, 3, 4} [1, 2, 3, 4]
+
+run [MGWD](https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/functions/challenge2.py&play)
+:::::::::::::::::::::::::::::::::
+::::::::::::::::::::::::::::::::::::::::::::::::
+
+::::::::::::::::::::::::::::::::::::: challenge
+## challenge3
+
+``` python
+
+def func(a):
+    a[1] = 'ONE'
+    a[2] = 'TWO'
+    a[3] = 'THREE'
+    return a
+
+a = {1: 'one', 2: 'two'}
+b = func(a)
+
+print(a[1], b[3])
+# --- possible answers ---
+# A) one two
+# B) one THREE
+# C) ONE TWO
+# D) ONE THREE
+```
+:::::::::::::::::::::::: solution
+D) ONE THREE
+
+run [MGWD](https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/functions/challenge3.py&play)
+:::::::::::::::::::::::::::::::::
+::::::::::::::::::::::::::::::::::::::::::::::::
+
+::::::::::::::::::::::::::::::::::::: challenge
+## challenge4
+
+``` python
+
+def func(a, b, c ,d):
+    a = 1
+    b = [2]
+    c = (3,)
+    d = {4}
+
+a = 10
+b = [20]
+c = (30,)
+d = {40}
+
+print(a, b, c, d)
+# --- possible answers ---
+# A) 10 [20] (30,) {40}
+# B) 1 [20] (3,) {40}
+# C) 10 [2] (30,) {4}
+# D) 1 [2] (3,) {4}
+```
+:::::::::::::::::::::::: solution
+A) 10 [20] (30,) {40}
+
+run [MGWD](https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/functions/challenge4.py&play)
+:::::::::::::::::::::::::::::::::
+::::::::::::::::::::::::::::::::::::::::::::::::
 
 ::::::::::::::::::::::::::::::::::::: keypoints
-- variables are names that reference a value
-- multiple variables can reference the same value and share it (aliasing)
-- a memory graph can help us understand what data is shared
-- the Memory Graph Web Debugger (MGDB) shows the memory graph at each step of program execution
+- the mutability rules also apply when calling a function with arguments
+- a function can give output by returning, modifying in place, or both
 ::::::::::::::::::::::::::::::::::::::::::::::::
--->
