@@ -69,6 +69,7 @@ contact: 'bterwijn@gmail.com'
 episodes: 
 - introduction.Rmd
 - mutability.Rmd
+- copying.Rmd
 
 # Information for Learners
 learners: 

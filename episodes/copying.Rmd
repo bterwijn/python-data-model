@@ -1,0 +1,72 @@
+---
+title: "Copying"
+teaching: 35
+exercises: 20
+---
+
+:::::::::::::::::::::::::::::::::::::: questions
+
+- How to copy values?
+
+::::::::::::::::::::::::::::::::::::::::::::::::
+
+::::::::::::::::::::::::::::::::::::: objectives
+
+- Understand difference between assignment, shallow copy and deep copy 
+
+::::::::::::::::::::::::::::::::::::::::::::::::
+
+# Copying
+
+```{python, file="files/copying/copying1.py", eval=FALSE, python.reticulate=FALSE}
+```
+![copying1.png](files/copying/copying1.png) |
+|:---------------:|
+| copying1.png |
+
+* `c1` is an **assignment**, nothing is copied, all the values are shared
+* `c2` is a **shallow copy**, only the first value is copied, all the underlying values are shared
+* `c3` is a **deep copy**, all the values are copied, nothing is shared
+
+```{python, file="files/copying/copying2.py", eval=FALSE, python.reticulate=FALSE}
+```
+![copying2.png](files/copying/copying2.png) |
+|:---------------:|
+| copying2.png |
+```{text, file="files/copying/copying2.txt", eval=FALSE, python.reticulate=FALSE}
+```
+
+see it in [MGWD](https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/copying/copying2_wd.py&play)
+
+
+```{python, file="files/copying/custom_copy.py", eval=FALSE, python.reticulate=FALSE}
+```
+![custom_copy.png](files/copying/custom_copy.png) |
+|:---------------:|
+| custom_copy.png |
+
+see it in [MGWD](https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/copying/custom_copy_wd.py&play)
+
+
+
+<!--
+::::::::::::::::::::::::::::::::::::: challenge
+## challenge1
+```{python, file="files/introduction/challenge1.py", eval=FALSE, python.reticulate=FALSE}
+```
+:::::::::::::::::::::::: solution
+A) False True True True
+
+run [MGWD](https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/introduction/challenge1.py&play)
+:::::::::::::::::::::::::::::::::
+::::::::::::::::::::::::::::::::::::::::::::::::
+
+
+
+::::::::::::::::::::::::::::::::::::: keypoints
+- variables are names that reference a value
+- multiple variables can reference the same value and share it (aliasing)
+- a memory graph can help us understand what data is shared
+- the Memory Graph Web Debugger (MGDB) shows the memory graph at each step of program execution
+::::::::::::::::::::::::::::::::::::::::::::::::
+-->
