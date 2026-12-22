@@ -1,0 +1,68 @@
+---
+title: "Functions"
+teaching: 35
+exercises: 20
+---
+
+:::::::::::::::::::::::::::::::::::::: questions
+
+- How to think about arguments to a function?
+
+::::::::::::::::::::::::::::::::::::::::::::::::
+
+::::::::::::::::::::::::::::::::::::: objectives
+
+- Understand that mutability rules apply to function arguments.
+
+::::::::::::::::::::::::::::::::::::::::::::::::
+
+# Functions
+
+
+```{python, file="files/functions/add_value.py", eval=FALSE, python.reticulate=FALSE}
+```
+```{text, file="files/functions/add_value.txt", eval=FALSE, python.reticulate=FALSE}
+```
+![add_value.png](files/functions/add_value1.png) | ![add_value.png](files/functions/add_value2.png) |
+|:--------------:|:--------------:|
+| add_value1.png | add_value2.png |
+
+see it in [MGWD](https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/functions/add_value_wd.py&play)
+
+
+
+
+```{python, file="files/functions/farenheit.py", eval=FALSE, python.reticulate=FALSE}
+```
+```{text, file="files/functions/farenheit.txt", eval=FALSE, python.reticulate=FALSE}
+```
+![add_value.png](files/functions/to_farenheit.png) | ![add_value.png](files/functions/to_farenheit_in_place.png) |
+|:--------------:|:--------------:|
+| to_farenheit.png | to_farenheit_in_place.png |
+
+see it in [MGWD](https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/functions/farenheit_wd.py&play)
+
+
+
+
+<!--
+::::::::::::::::::::::::::::::::::::: challenge
+## challenge1
+```{python, file="files/introduction/challenge1.py", eval=FALSE, python.reticulate=FALSE}
+```
+:::::::::::::::::::::::: solution
+A) False True True True
+
+run [MGWD](https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/introduction/challenge1.py&play)
+:::::::::::::::::::::::::::::::::
+::::::::::::::::::::::::::::::::::::::::::::::::
+
+
+
+::::::::::::::::::::::::::::::::::::: keypoints
+- variables are names that reference a value
+- multiple variables can reference the same value and share it (aliasing)
+- a memory graph can help us understand what data is shared
+- the Memory Graph Web Debugger (MGDB) shows the memory graph at each step of program execution
+::::::::::::::::::::::::::::::::::::::::::::::::
+-->
