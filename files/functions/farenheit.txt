@@ -1,0 +1,3 @@
+temperatures=[8.0, 14.0, 23.5]
+temperatures_f1=[46.4, 57.2, 74.3]
+temperatures_f2=[46.4, 57.2, 74.3]
