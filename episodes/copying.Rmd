@@ -49,7 +49,7 @@ see it in [MGWD](https://memory-graph.com/#codeurl=https://raw.githubusercontent
 
 
 
-<!--
+
 ::::::::::::::::::::::::::::::::::::: challenge
 ## challenge1
 ```{python, file="files/introduction/challenge1.py", eval=FALSE, python.reticulate=FALSE}
@@ -62,7 +62,7 @@ run [MGWD](https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/b
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
 
-
+<!--
 ::::::::::::::::::::::::::::::::::::: keypoints
 - variables are names that reference a value
 - multiple variables can reference the same value and share it (aliasing)

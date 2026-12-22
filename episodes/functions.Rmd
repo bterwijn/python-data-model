@@ -82,24 +82,51 @@ Run this program step by step in [MGWD](https://memory-graph.com/#codeurl=https:
 
 
 
-<!--
 ::::::::::::::::::::::::::::::::::::: challenge
 ## challenge1
-```{python, file="files/introduction/challenge1.py", eval=FALSE, python.reticulate=FALSE}
+```{python, file="files/functions/challenge1.py", eval=FALSE, python.reticulate=FALSE}
 ```
 :::::::::::::::::::::::: solution
-A) False True True True
+C) 100 [100, 10] {100, 10} (100)
 
-run [MGWD](https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/introduction/challenge1.py&play)
+run [MGWD](https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/functions/challenge1.py&play)
 :::::::::::::::::::::::::::::::::
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
+::::::::::::::::::::::::::::::::::::: challenge
+## challenge2
+```{python, file="files/functions/challenge2.py", eval=FALSE, python.reticulate=FALSE}
+```
+:::::::::::::::::::::::: solution
+# D) {1, 2, 3, 4} [1, 2, 3, 4]
 
+run [MGWD](https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/functions/challenge2.py&play)
+:::::::::::::::::::::::::::::::::
+::::::::::::::::::::::::::::::::::::::::::::::::
+
+::::::::::::::::::::::::::::::::::::: challenge
+## challenge3
+```{python, file="files/functions/challenge3.py", eval=FALSE, python.reticulate=FALSE}
+```
+:::::::::::::::::::::::: solution
+D) ONE THREE
+
+run [MGWD](https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/functions/challenge3.py&play)
+:::::::::::::::::::::::::::::::::
+::::::::::::::::::::::::::::::::::::::::::::::::
+
+::::::::::::::::::::::::::::::::::::: challenge
+## challenge4
+```{python, file="files/functions/challenge4.py", eval=FALSE, python.reticulate=FALSE}
+```
+:::::::::::::::::::::::: solution
+A) 10 [20] (30,) {40}
+
+run [MGWD](https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/functions/challenge4.py&play)
+:::::::::::::::::::::::::::::::::
+::::::::::::::::::::::::::::::::::::::::::::::::
 
 ::::::::::::::::::::::::::::::::::::: keypoints
-- variables are names that reference a value
-- multiple variables can reference the same value and share it (aliasing)
-- a memory graph can help us understand what data is shared
-- the Memory Graph Web Debugger (MGDB) shows the memory graph at each step of program execution
+- the mutability rules also apply when calling a function with arguments
+- a function can give output by returning, modifying in place, or both
 ::::::::::::::::::::::::::::::::::::::::::::::::
--->

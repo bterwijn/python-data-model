@@ -63,6 +63,16 @@ One reason is that mutable types make Python faster. If every time we change or 
 
 On the other hand, the immutable types `bool`, `int`, `float`, `complex` have very small values so copying is not much of a concern, and the larger immutables types `str`, `tuple`, `frozenset`, `frozendict`, `bytes` generally don't need to change as much.
 
+## Change vs Assignment
+
+TODO
+
+```{python, file="files/mutability/assignment.py", eval=FALSE, python.reticulate=FALSE}
+```
+![mutable1.png](files/mutability/assignment.png)
+
+Or see it in [Memory Graph Web Debugger](https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/mutability/assignment_wd.py&play).
+
 
 ::::::::::::::::::::::::::::::::::::: challenge
 ## challenge1
@@ -108,6 +118,8 @@ D) [10, 20, 30] (10, 20, 30)
 run [MGWD](https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/mutability/challenge4.py&play)
 :::::::::::::::::::::::::::::::::
 ::::::::::::::::::::::::::::::::::::::::::::::::
+
+TODO: assignment challenge
 
 ::::::::::::::::::::::::::::::::::::: keypoints
 - when changed, a value of mutable type mutates in place
