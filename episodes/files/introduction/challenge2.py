@@ -1,7 +1,7 @@
 # Output of this program?
 a = [10, 20]
 b = [10, 20]
-c = a
+c = b
 
 c.append(30)
 

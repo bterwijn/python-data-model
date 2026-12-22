@@ -118,7 +118,7 @@ run [MGWD](https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/b
 ```{python, file="files/introduction/challenge2.py", eval=FALSE, python.reticulate=FALSE}
 ```
 :::::::::::::::::::::::: solution
-C) [10, 20, 30] [10, 20]
+B) [10, 20] [10, 20, 30]
 
 run [MGWD](https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/introduction/challenge2.py&play)
 :::::::::::::::::::::::::::::::::
