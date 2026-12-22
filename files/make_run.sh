@@ -6,6 +6,16 @@ do
     echo "run: $file"
     path="${file%/*}"
     name="${file##*/}"
+    name_txt="${name%.*}.txt"
+    name_txt="${name_txt#run_}" # remove run_ prefix
 
-    (cd "$path" && python "$name")
+    (
+        cd "$path" || exit 1
+        python "$name" > "$name_txt"
+
+        # Remove empty output file
+        if [ ! -s "$name_txt" ]; then
+            rm -f "$name_txt"
+        fi
+    )
 done
