@@ -619,7 +619,7 @@ references and help with other topics that we will soon discuss.</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution1" aria-expanded="false" aria-controls="collapseSolution1">
   <h4 class="accordion-header" id="headingSolution1"> Show me the solution </h4>
 </button>
-<div id="collapseSolution1" class="accordion-collapse collapse" aria-labelledby="headingSolution1" data-bs-parent="#accordionSolution1">
+<div id="collapseSolution1" class="accordion-collapse collapse" data-bs-parent="#accordionSolution1" aria-labelledby="headingSolution1">
 <div class="accordion-body">
 <ol style="list-style-type: upper-alpha">
 <li>False True True True</li>
@@ -1050,26 +1050,53 @@ any links that you are not going to use.
 <div class="section level1">
 <h1 id="functions">Functions<a class="anchor" aria-label="anchor" href="#functions"></a>
 </h1>
+<p>When calling functions it’s helpful to make a memory graph of the
+whole <strong>call stack</strong> that includes each active function
+call with local variables. We can do that using for example:</p>
 <div class="codewrapper sourceCode" id="cb1">
 <h3 class="code-label">PYTHON<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
 </h3>
-<pre class="sourceCode python" tabindex="0"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" tabindex="-1" aria-label="code-block-1-1"></a><span class="im">import</span> memory_graph <span class="im">as</span> mg</span>
-<span id="cb1-2"><a href="#cb1-2" tabindex="-1" aria-label="code-block-1-2"></a></span>
-<span id="cb1-3"><a href="#cb1-3" tabindex="-1" aria-label="code-block-1-3"></a><span class="kw">def</span> add_value(lst, tpl, value):</span>
-<span id="cb1-4"><a href="#cb1-4" tabindex="-1" aria-label="code-block-1-4"></a>    mg.render(mg.stack(), <span class="st">"add_value1.png"</span>)</span>
-<span id="cb1-5"><a href="#cb1-5" tabindex="-1" aria-label="code-block-1-5"></a>    lst <span class="op">+=</span> [value]</span>
-<span id="cb1-6"><a href="#cb1-6" tabindex="-1" aria-label="code-block-1-6"></a>    tpl <span class="op">+=</span> (value,)</span>
-<span id="cb1-7"><a href="#cb1-7" tabindex="-1" aria-label="code-block-1-7"></a>    mg.render(mg.stack(), <span class="st">"add_value2.png"</span>)</span>
-<span id="cb1-8"><a href="#cb1-8" tabindex="-1" aria-label="code-block-1-8"></a></span>
-<span id="cb1-9"><a href="#cb1-9" tabindex="-1" aria-label="code-block-1-9"></a>lst <span class="op">=</span> [<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>]</span>
-<span id="cb1-10"><a href="#cb1-10" tabindex="-1" aria-label="code-block-1-10"></a>tpl <span class="op">=</span> (<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>)</span>
-<span id="cb1-11"><a href="#cb1-11" tabindex="-1" aria-label="code-block-1-11"></a></span>
-<span id="cb1-12"><a href="#cb1-12" tabindex="-1" aria-label="code-block-1-12"></a>add_value(lst, tpl, <span class="dv">4</span>)</span>
-<span id="cb1-13"><a href="#cb1-13" tabindex="-1" aria-label="code-block-1-13"></a><span class="bu">print</span>(<span class="ss">f'</span><span class="sc">{</span>lst<span class="op">=</span><span class="sc">}</span><span class="ss">'</span>)</span>
-<span id="cb1-14"><a href="#cb1-14" tabindex="-1" aria-label="code-block-1-14"></a><span class="bu">print</span>(<span class="ss">f'</span><span class="sc">{</span>tpl<span class="op">=</span><span class="sc">}</span><span class="ss">'</span>)</span></code></pre>
+<pre class="sourceCode python" tabindex="0"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" tabindex="-1" aria-label="code-block-1-1"></a>mg.render(mg.stack(), <span class="st">"filename.png"</span>)</span></code></pre>
 </div>
+<p>When calling a function with arguments the same mutability rules
+apply. In the example below we call function <code>add_value()</code>
+with a <code>lst</code>, <code>tpl</code> , and <code>int</code>. Figure
+<a href="#add_value1.png">add_value1.png</a> shows the state of the
+program just after calling the <code>add_value()</code> function, the
+local variables <code>lst</code> and <code>tpl</code> of the
+<code>add_value()</code> call reference the same value as the global
+<code>lst</code> and <code>tpl</code> variables.</p>
+<p>Figue <a href="#add_value2.png">add_value2.png</a> shows the state
+after adding <code>value</code> to the <code>lst</code> and
+<code>tpl</code> variables. Because a <code>lst</code> is of a mutable
+type it changes in place so the global <code>lst</code> variable also
+changes. Because <code>tpl</code> is of an immutable type an automatic
+copy is made so this change is confined to the local <code>tpl</code>
+variable and not the global one.</p>
+<div class="codewrapper sourceCode" id="cb2">
+<h3 class="code-label">PYTHON<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
+</h3>
+<pre class="sourceCode python" tabindex="0"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" tabindex="-1" aria-label="code-block-2-1"></a><span class="im">import</span> memory_graph <span class="im">as</span> mg</span>
+<span id="cb2-2"><a href="#cb2-2" tabindex="-1" aria-label="code-block-2-2"></a></span>
+<span id="cb2-3"><a href="#cb2-3" tabindex="-1" aria-label="code-block-2-3"></a><span class="kw">def</span> add_value(lst, tpl, value):</span>
+<span id="cb2-4"><a href="#cb2-4" tabindex="-1" aria-label="code-block-2-4"></a>    mg.render(mg.stack(), <span class="st">"add_value1.png"</span>)</span>
+<span id="cb2-5"><a href="#cb2-5" tabindex="-1" aria-label="code-block-2-5"></a>    lst <span class="op">+=</span> [value]</span>
+<span id="cb2-6"><a href="#cb2-6" tabindex="-1" aria-label="code-block-2-6"></a>    tpl <span class="op">+=</span> (value,)</span>
+<span id="cb2-7"><a href="#cb2-7" tabindex="-1" aria-label="code-block-2-7"></a>    mg.render(mg.stack(), <span class="st">"add_value2.png"</span>)</span>
+<span id="cb2-8"><a href="#cb2-8" tabindex="-1" aria-label="code-block-2-8"></a></span>
+<span id="cb2-9"><a href="#cb2-9" tabindex="-1" aria-label="code-block-2-9"></a>lst <span class="op">=</span> [<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>]</span>
+<span id="cb2-10"><a href="#cb2-10" tabindex="-1" aria-label="code-block-2-10"></a>tpl <span class="op">=</span> (<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>)</span>
+<span id="cb2-11"><a href="#cb2-11" tabindex="-1" aria-label="code-block-2-11"></a></span>
+<span id="cb2-12"><a href="#cb2-12" tabindex="-1" aria-label="code-block-2-12"></a>add_value(lst, tpl, <span class="dv">4</span>)</span>
+<span id="cb2-13"><a href="#cb2-13" tabindex="-1" aria-label="code-block-2-13"></a><span class="bu">print</span>(<span class="ss">f'</span><span class="sc">{</span>lst<span class="op">=</span><span class="sc">}</span><span class="ss">'</span>)</span>
+<span id="cb2-14"><a href="#cb2-14" tabindex="-1" aria-label="code-block-2-14"></a><span class="bu">print</span>(<span class="ss">f'</span><span class="sc">{</span>tpl<span class="op">=</span><span class="sc">}</span><span class="ss">'</span>)</span></code></pre>
+</div>
+<p>Therefore, we only see a change in the <code>lst</code> when printing
+the global <code>lst</code> and <code>tpl</code> variables at the
+end:</p>
 <pre class="text"><code>lst=[1, 2, 3, 4]
 tpl=(1, 2, 3)</code></pre>
+<p><a id="add_value1.png"></a><a id="add_value2.png"></a></p>
 <table class="table">
 <colgroup>
 <col width="50%">
@@ -1084,39 +1111,77 @@ tpl=(1, 2, 3)</code></pre>
 <td align="center">add_value2.png</td>
 </tr></tbody>
 </table>
-<p>see it in <a href="https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/functions/add_value_wd.py&amp;play" class="external-link">MGWD</a></p>
-<div class="codewrapper sourceCode" id="cb3">
+<p>Run this program in <a href="https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/functions/add_value_wd.py&amp;play" class="external-link">MGWD</a>
+to see each step.</p>
+<div class="section level2">
+<h2 id="step-over">Step Over<a class="anchor" aria-label="anchor" href="#step-over"></a>
+</h2>
+<p>When the ‘next line’ highlight is at
+<code>add_value(lst, tpl, 4)</code> on <a href="https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/functions/add_value_wd.py&amp;breakpoints=9&amp;continues=1" class="external-link">line
+9 in MGWD</a>, as in figure <a href="#step_over.png">step_over.png</a>,
+we have a choice. We can either click ‘Step Into’ to see the execution
+of the function call starting on line 3, or click ‘Step Over’ to execute
+the function without showing the steps and move straight to line 10.</p>
+<p>When you click ‘Step Into’ but change our mind and don’t want to see
+the remaing execution of the function, you can click ‘Step Out’ to
+execute the remainder of the function without showing it. Play around
+and get familiar with the these user interface elements.</p>
+<p><a id="step_over.png"> <img src="files/functions/step_over.png" alt="step_over.png" class="figure"></a></p>
+</div>
+<div class="section level2">
+<h2 id="return-new-or-modify-in-place">Return new or modify in place<a class="anchor" aria-label="anchor" href="#return-new-or-modify-in-place"></a>
+</h2>
+<p>In the example below we have two different functions that convert a
+list of temperatures from celcius to farenheit:</p>
+<div class="codewrapper sourceCode" id="cb4">
 <h3 class="code-label">PYTHON<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
 </h3>
-<pre class="sourceCode python" tabindex="0"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" tabindex="-1" aria-label="code-block-3-1"></a><span class="im">import</span> memory_graph <span class="im">as</span> mg</span>
-<span id="cb3-2"><a href="#cb3-2" tabindex="-1" aria-label="code-block-3-2"></a></span>
-<span id="cb3-3"><a href="#cb3-3" tabindex="-1" aria-label="code-block-3-3"></a><span class="kw">def</span> c_to_f(celsius: <span class="bu">float</span>) <span class="op">-&gt;</span> <span class="bu">float</span>:</span>
-<span id="cb3-4"><a href="#cb3-4" tabindex="-1" aria-label="code-block-3-4"></a>    <span class="co">""" Convert Celsius to Farenheit """</span></span>
-<span id="cb3-5"><a href="#cb3-5" tabindex="-1" aria-label="code-block-3-5"></a>    <span class="cf">return</span> (celsius <span class="op">*</span> <span class="dv">9</span> <span class="op">/</span> <span class="dv">5</span>) <span class="op">+</span> <span class="dv">32</span></span>
-<span id="cb3-6"><a href="#cb3-6" tabindex="-1" aria-label="code-block-3-6"></a></span>
-<span id="cb3-7"><a href="#cb3-7" tabindex="-1" aria-label="code-block-3-7"></a><span class="kw">def</span> to_farenheit(temperatures: <span class="bu">list</span>[<span class="bu">float</span>]) <span class="op">-&gt;</span> <span class="bu">list</span>[<span class="bu">float</span>]:</span>
-<span id="cb3-8"><a href="#cb3-8" tabindex="-1" aria-label="code-block-3-8"></a>    farenheit <span class="op">=</span> [c_to_f(c) <span class="cf">for</span> c <span class="kw">in</span> temperatures]</span>
-<span id="cb3-9"><a href="#cb3-9" tabindex="-1" aria-label="code-block-3-9"></a>    mg.render(mg.stack(), <span class="st">"to_farenheit.png"</span>)</span>
-<span id="cb3-10"><a href="#cb3-10" tabindex="-1" aria-label="code-block-3-10"></a>    <span class="cf">return</span> farenheit</span>
-<span id="cb3-11"><a href="#cb3-11" tabindex="-1" aria-label="code-block-3-11"></a></span>
-<span id="cb3-12"><a href="#cb3-12" tabindex="-1" aria-label="code-block-3-12"></a><span class="kw">def</span> to_farenheit_in_place(temperatures: <span class="bu">list</span>[<span class="bu">float</span>]) <span class="op">-&gt;</span> <span class="va">None</span>:</span>
-<span id="cb3-13"><a href="#cb3-13" tabindex="-1" aria-label="code-block-3-13"></a>    <span class="cf">for</span> index, value <span class="kw">in</span> <span class="bu">enumerate</span>(temperatures):</span>
-<span id="cb3-14"><a href="#cb3-14" tabindex="-1" aria-label="code-block-3-14"></a>        temperatures[index] <span class="op">=</span> c_to_f(value)</span>
-<span id="cb3-15"><a href="#cb3-15" tabindex="-1" aria-label="code-block-3-15"></a>    mg.render(mg.stack(), <span class="st">"to_farenheit_in_place.png"</span>)</span>
-<span id="cb3-16"><a href="#cb3-16" tabindex="-1" aria-label="code-block-3-16"></a></span>
-<span id="cb3-17"><a href="#cb3-17" tabindex="-1" aria-label="code-block-3-17"></a>temperatures <span class="op">=</span> [<span class="fl">8.0</span>, <span class="fl">14.0</span>, <span class="fl">23.5</span>]</span>
-<span id="cb3-18"><a href="#cb3-18" tabindex="-1" aria-label="code-block-3-18"></a><span class="bu">print</span>(<span class="ss">f'</span><span class="sc">{</span>temperatures<span class="op">=</span><span class="sc">}</span><span class="ss">'</span>)</span>
-<span id="cb3-19"><a href="#cb3-19" tabindex="-1" aria-label="code-block-3-19"></a></span>
-<span id="cb3-20"><a href="#cb3-20" tabindex="-1" aria-label="code-block-3-20"></a>temperatures_f1 <span class="op">=</span> to_farenheit(temperatures)  <span class="co"># returns a new list</span></span>
-<span id="cb3-21"><a href="#cb3-21" tabindex="-1" aria-label="code-block-3-21"></a><span class="bu">print</span>(<span class="ss">f'</span><span class="sc">{</span>temperatures_f1<span class="op">=</span><span class="sc">}</span><span class="ss">'</span>)</span>
-<span id="cb3-22"><a href="#cb3-22" tabindex="-1" aria-label="code-block-3-22"></a></span>
-<span id="cb3-23"><a href="#cb3-23" tabindex="-1" aria-label="code-block-3-23"></a>temperatures_f2 <span class="op">=</span> temperatures.copy()   <span class="co"># makes a copy first</span></span>
-<span id="cb3-24"><a href="#cb3-24" tabindex="-1" aria-label="code-block-3-24"></a>to_farenheit_in_place(temperatures_f2)  <span class="co"># modifies the existing list</span></span>
-<span id="cb3-25"><a href="#cb3-25" tabindex="-1" aria-label="code-block-3-25"></a><span class="bu">print</span>(<span class="ss">f'</span><span class="sc">{</span>temperatures_f2<span class="op">=</span><span class="sc">}</span><span class="ss">'</span>)</span></code></pre>
+<pre class="sourceCode python" tabindex="0"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" tabindex="-1" aria-label="code-block-4-1"></a>to_farenheit(temperatures: <span class="bu">list</span>[<span class="bu">float</span>]) <span class="op">-&gt;</span> <span class="bu">list</span>[<span class="bu">float</span>]</span></code></pre>
 </div>
+<p>takes in a list in celsius and returns a new list in farenheit, see
+figure <a href="#to_farenheit.png">to_farenheit.png</a></p>
+<div class="codewrapper sourceCode" id="cb5">
+<h3 class="code-label">PYTHON<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
+</h3>
+<pre class="sourceCode python" tabindex="0"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" tabindex="-1" aria-label="code-block-5-1"></a>to_farenheit_in_place(temperatures: <span class="bu">list</span>[<span class="bu">float</span>]) <span class="op">-&gt;</span> <span class="va">None</span></span></code></pre>
+</div>
+<p>takes in a list in celcius and changes it in place and returns
+nothing, see figure <a href="#to_farenheit_in_place.png.png">to_farenheit_in_place.png</a></p>
+<div class="codewrapper sourceCode" id="cb6">
+<h3 class="code-label">PYTHON<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
+</h3>
+<pre class="sourceCode python" tabindex="0"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" tabindex="-1" aria-label="code-block-6-1"></a><span class="im">import</span> memory_graph <span class="im">as</span> mg</span>
+<span id="cb6-2"><a href="#cb6-2" tabindex="-1" aria-label="code-block-6-2"></a></span>
+<span id="cb6-3"><a href="#cb6-3" tabindex="-1" aria-label="code-block-6-3"></a><span class="kw">def</span> c_to_f(celsius: <span class="bu">float</span>) <span class="op">-&gt;</span> <span class="bu">float</span>:</span>
+<span id="cb6-4"><a href="#cb6-4" tabindex="-1" aria-label="code-block-6-4"></a>    <span class="co">""" Convert Celsius to Farenheit """</span></span>
+<span id="cb6-5"><a href="#cb6-5" tabindex="-1" aria-label="code-block-6-5"></a>    <span class="cf">return</span> (celsius <span class="op">*</span> <span class="dv">9</span> <span class="op">/</span> <span class="dv">5</span>) <span class="op">+</span> <span class="dv">32</span></span>
+<span id="cb6-6"><a href="#cb6-6" tabindex="-1" aria-label="code-block-6-6"></a></span>
+<span id="cb6-7"><a href="#cb6-7" tabindex="-1" aria-label="code-block-6-7"></a><span class="kw">def</span> to_farenheit(temperatures: <span class="bu">list</span>[<span class="bu">float</span>]) <span class="op">-&gt;</span> <span class="bu">list</span>[<span class="bu">float</span>]:</span>
+<span id="cb6-8"><a href="#cb6-8" tabindex="-1" aria-label="code-block-6-8"></a>    farenheit <span class="op">=</span> [c_to_f(c) <span class="cf">for</span> c <span class="kw">in</span> temperatures]</span>
+<span id="cb6-9"><a href="#cb6-9" tabindex="-1" aria-label="code-block-6-9"></a>    mg.render(mg.stack(), <span class="st">"to_farenheit.png"</span>)</span>
+<span id="cb6-10"><a href="#cb6-10" tabindex="-1" aria-label="code-block-6-10"></a>    <span class="cf">return</span> farenheit</span>
+<span id="cb6-11"><a href="#cb6-11" tabindex="-1" aria-label="code-block-6-11"></a></span>
+<span id="cb6-12"><a href="#cb6-12" tabindex="-1" aria-label="code-block-6-12"></a><span class="kw">def</span> to_farenheit_in_place(temperatures: <span class="bu">list</span>[<span class="bu">float</span>]) <span class="op">-&gt;</span> <span class="va">None</span>:</span>
+<span id="cb6-13"><a href="#cb6-13" tabindex="-1" aria-label="code-block-6-13"></a>    <span class="cf">for</span> index, value <span class="kw">in</span> <span class="bu">enumerate</span>(temperatures):</span>
+<span id="cb6-14"><a href="#cb6-14" tabindex="-1" aria-label="code-block-6-14"></a>        temperatures[index] <span class="op">=</span> c_to_f(value)</span>
+<span id="cb6-15"><a href="#cb6-15" tabindex="-1" aria-label="code-block-6-15"></a>    mg.render(mg.stack(), <span class="st">"to_farenheit_in_place.png"</span>)</span>
+<span id="cb6-16"><a href="#cb6-16" tabindex="-1" aria-label="code-block-6-16"></a></span>
+<span id="cb6-17"><a href="#cb6-17" tabindex="-1" aria-label="code-block-6-17"></a>temperatures <span class="op">=</span> [<span class="fl">8.0</span>, <span class="fl">14.0</span>, <span class="fl">23.5</span>]  <span class="co"># in celsius</span></span>
+<span id="cb6-18"><a href="#cb6-18" tabindex="-1" aria-label="code-block-6-18"></a><span class="bu">print</span>(<span class="ss">f'</span><span class="sc">{</span>temperatures<span class="op">=</span><span class="sc">}</span><span class="ss">'</span>)</span>
+<span id="cb6-19"><a href="#cb6-19" tabindex="-1" aria-label="code-block-6-19"></a></span>
+<span id="cb6-20"><a href="#cb6-20" tabindex="-1" aria-label="code-block-6-20"></a>temperatures_f1 <span class="op">=</span> to_farenheit(temperatures)  <span class="co"># returns a new list</span></span>
+<span id="cb6-21"><a href="#cb6-21" tabindex="-1" aria-label="code-block-6-21"></a><span class="bu">print</span>(<span class="ss">f'</span><span class="sc">{</span>temperatures_f1<span class="op">=</span><span class="sc">}</span><span class="ss">'</span>)</span>
+<span id="cb6-22"><a href="#cb6-22" tabindex="-1" aria-label="code-block-6-22"></a></span>
+<span id="cb6-23"><a href="#cb6-23" tabindex="-1" aria-label="code-block-6-23"></a>temperatures_f2 <span class="op">=</span> temperatures.copy()   <span class="co"># copies to preserve the original</span></span>
+<span id="cb6-24"><a href="#cb6-24" tabindex="-1" aria-label="code-block-6-24"></a>to_farenheit_in_place(temperatures_f2)  <span class="co"># modifies the existing list</span></span>
+<span id="cb6-25"><a href="#cb6-25" tabindex="-1" aria-label="code-block-6-25"></a><span class="bu">print</span>(<span class="ss">f'</span><span class="sc">{</span>temperatures_f2<span class="op">=</span><span class="sc">}</span><span class="ss">'</span>)</span></code></pre>
+</div>
+<p>The result is the same, the difference is how much memory is used by
+these functions.</p>
 <pre class="text"><code>temperatures=[8.0, 14.0, 23.5]
 temperatures_f1=[46.4, 57.2, 74.3]
 temperatures_f2=[46.4, 57.2, 74.3]</code></pre>
+<p><a id="to_farenheit.png"></a><a id="to_farenheit_in_place.png"></a></p>
 <table class="table">
 <colgroup>
 <col width="50%">
@@ -1131,7 +1196,13 @@ temperatures_f2=[46.4, 57.2, 74.3]</code></pre>
 <td align="center">to_farenheit_in_place.png</td>
 </tr></tbody>
 </table>
-<p>see it in <a href="https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/functions/farenheit_wd.py&amp;play" class="external-link">MGWD</a></p>
+<p>Funtion <code>to_farenheit()</code> makes a new list so uses twice
+the memory and is slower than function
+<code>to_farenheit_in_place()</code> that modifies in place. On the
+other hand, <code>to_farenheit_in_place()</code> may surprice
+programmers by modifying the list in place which could easily cause bugs
+if a programmer is not careful.</p>
+<p>Run this program step by step in <a href="https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/functions/farenheit_wd.py&amp;play" class="external-link">MGWD</a>.</p>
 <!--
 ::::::::::::::::::::::::::::::::::::: challenge
 ## challenge1
@@ -1170,6 +1241,7 @@ run [MGWD](https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/b
 Place links that you need to refer to multiple times across pages here. Delete
 any links that you are not going to use.
  -->
+</div>
 </div></section><section id="aio-copying"><p>Content from <a href="copying.html">Copying</a></p>
 <hr>
 <p>Last updated on 2026-12-22 |
