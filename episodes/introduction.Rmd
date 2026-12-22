@@ -113,7 +113,27 @@ run [MGWD](https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/b
 :::::::::::::::::::::::::::::::::
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
+::::::::::::::::::::::::::::::::::::: challenge
+## challenge2
+```{python, file="files/introduction/challenge2.py", eval=FALSE, python.reticulate=FALSE}
+```
+:::::::::::::::::::::::: solution
+C) [10, 20, 30] [10, 20]
 
+run [MGWD](https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/introduction/challenge2.py&play)
+:::::::::::::::::::::::::::::::::
+::::::::::::::::::::::::::::::::::::::::::::::::
+
+::::::::::::::::::::::::::::::::::::: challenge
+## challenge3
+```{python, file="files/introduction/challenge3.py", eval=FALSE, python.reticulate=FALSE}
+```
+:::::::::::::::::::::::: solution
+D) [10, 20, 40, 50] [10, 20, 30, 40, 50]
+
+run [MGWD](https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/introduction/challenge3.py&play)
+:::::::::::::::::::::::::::::::::
+::::::::::::::::::::::::::::::::::::::::::::::::
 
 ::::::::::::::::::::::::::::::::::::: keypoints
 - variables are names that reference a value
