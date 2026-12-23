@@ -16,7 +16,17 @@ exercises: 20
 
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
-# Copying
+# Shallow vs Deep Copy
+
+A nested list is a list containing other lists, for example:
+
+```{python, file="files/copying/nested_list.py", eval=FALSE, python.reticulate=FALSE}
+```
+![nested_list.png](files/copying/nested_list.png) |
+|:---------------:|
+| nested_list.png |
+
+When coping a nested list, or other nested data, there are multiple options as shown here:
 
 ```{python, file="files/copying/copying1.py", eval=FALSE, python.reticulate=FALSE}
 ```
@@ -25,8 +35,12 @@ exercises: 20
 | copying1.png |
 
 * `c1` is an **assignment**, nothing is copied, all the values are shared
-* `c2` is a **shallow copy**, only the first value is copied, all the underlying values are shared
+* `c2` is a **shallow copy**, only the first value is copied, all the nested values are shared
 * `c3` is a **deep copy**, all the values are copied, nothing is shared
+
+see it in [MGWD](https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/copying/copying1_wd.py&play)
+
+Afterwards, as shown below, changing the first value of `a` only affects `c1`, changing nested values of `a` affect both `c1` and `c2`. Because of the deep copy `c3` is fully independant from `a`, no change in `a` affect `c3` or vice versa.
 
 ```{python, file="files/copying/copying2.py", eval=FALSE, python.reticulate=FALSE}
 ```
@@ -36,8 +50,12 @@ exercises: 20
 ```{text, file="files/copying/copying2.txt", eval=FALSE, python.reticulate=FALSE}
 ```
 
+
 see it in [MGWD](https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/copying/copying2_wd.py&play)
 
+## Custom Copy
+
+Sometimes you need something in between a shallow and deep copy. In those cases we can create our own **custom copy** function. For example here `c3` is a custom copy that shares the first nested list but gets its own copy of the second nested list. We can tailor a custom copy function to fit our needs for a particular problem.
 
 ```{python, file="files/copying/custom_copy.py", eval=FALSE, python.reticulate=FALSE}
 ```
@@ -52,14 +70,38 @@ see it in [MGWD](https://memory-graph.com/#codeurl=https://raw.githubusercontent
 
 ::::::::::::::::::::::::::::::::::::: challenge
 ## challenge1
-```{python, file="files/introduction/challenge1.py", eval=FALSE, python.reticulate=FALSE}
+```{python, file="files/copying/challenge1.py", eval=FALSE, python.reticulate=FALSE}
 ```
 :::::::::::::::::::::::: solution
-A) False True True True
+C) [[0, 1, 2]]
 
-run [MGWD](https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/introduction/challenge1.py&play)
+run [MGWD](https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/copying/challenge1.py&play)
 :::::::::::::::::::::::::::::::::
 ::::::::::::::::::::::::::::::::::::::::::::::::
+
+::::::::::::::::::::::::::::::::::::: challenge
+## challenge2
+```{python, file="files/copying/challenge2.py", eval=FALSE, python.reticulate=FALSE}
+```
+:::::::::::::::::::::::: solution
+D) [[0, 1, 2, 3, 4, 5]]
+
+run [MGWD](https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/copying/challenge2.py&play)
+:::::::::::::::::::::::::::::::::
+::::::::::::::::::::::::::::::::::::::::::::::::
+
+::::::::::::::::::::::::::::::::::::: challenge
+## challenge3
+```{python, file="files/copying/challenge3.py", eval=FALSE, python.reticulate=FALSE}
+```
+:::::::::::::::::::::::: solution
+C) [[0, 1, 2]]
+
+run [MGWD](https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/copying/challenge3.py&play)
+:::::::::::::::::::::::::::::::::
+::::::::::::::::::::::::::::::::::::::::::::::::
+
+
 
 
 <!--

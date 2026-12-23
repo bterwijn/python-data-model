@@ -128,5 +128,5 @@ run [MGWD](https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/b
 
 ::::::::::::::::::::::::::::::::::::: keypoints
 - the mutability rules also apply when calling a function with arguments
-- a function can give output by returning, modifying in place, or both
+- a function can give its result by returning, modifying in place, or both
 ::::::::::::::::::::::::::::::::::::::::::::::::
