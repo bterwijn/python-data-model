@@ -1,7 +1,7 @@
 # Output of this program?
 import copy
 
-a = { 1: [], 2: [], 3: [] }
+a = {1: [], 2: [], 3: []}
 c1 = a
 c2 = a.copy()
 c3 = copy.deepcopy(a)
