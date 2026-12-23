@@ -823,8 +823,7 @@ afterwards.</p>
 <td align="center">immutable2.png</td>
 </tr></tbody>
 </table>
-<p>Or see it in <a href="https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/mutability/immutable_wd.py&amp;play" class="external-link">Memory
-Graph Web Debugger</a>.</p>
+<p>Or see it in <a href="https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/mutability/immutable_wd.py&amp;play" class="external-link">MGWD</a>.</p>
 </div>
 <div class="section level2">
 <h2 id="mutable-type">Mutable Type<a class="anchor" aria-label="anchor" href="#mutable-type"></a>
@@ -862,8 +861,7 @@ variable <code>b</code> its value is mutated in place and so both
 <td align="center">mutable2.png</td>
 </tr></tbody>
 </table>
-<p>Or see it in <a href="https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/mutability/mutable_wd.py&amp;play" class="external-link">Memory
-Graph Web Debugger</a>.</p>
+<p>Or see it in <a href="https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/mutability/mutable_wd.py&amp;play" class="external-link">MGWD</a>.</p>
 </div>
 <div class="section level2">
 <h2 id="why-mutable-types">Why Mutable Types?<a class="anchor" aria-label="anchor" href="#why-mutable-types"></a>
@@ -886,7 +884,11 @@ generally don’t need to change as much.</p>
 <div class="section level2">
 <h2 id="change-vs-assignment">Change vs Assignment<a class="anchor" aria-label="anchor" href="#change-vs-assignment"></a>
 </h2>
-<p>TODO</p>
+<p>If two variables reference the same value of mutable type, then
+changing one variable changes the other. But, an assignment to one does
+<strong>not</strong> affect the other. An assignment, using a single
+<code>=</code> sign, simply just makes a variable reference the value
+it’s assigned to.</p>
 <div class="codewrapper sourceCode" id="cb3">
 <h3 class="code-label">PYTHON<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
 </h3>
@@ -911,8 +913,7 @@ generally don’t need to change as much.</p>
 <span id="cb3-19"><a href="#cb3-19" tabindex="-1" aria-label="code-block-3-19"></a>mg.render(<span class="bu">locals</span>(), <span class="st">"assignment.png"</span>)</span></code></pre>
 </div>
 <figure><img src="files/mutability/assignment.png" alt="mutable1.png" class="figure mx-auto d-block"><div class="figcaption">mutable1.png</div>
-</figure><p>Or see it in <a href="https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/mutability/assignment_wd.py&amp;play" class="external-link">Memory
-Graph Web Debugger</a>.</p>
+</figure><p>Or see it in <a href="https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/mutability/assignment_wd.py&amp;play" class="external-link">MGWD</a>.</p>
 <div id="challenge1" class="callout challenge">
 <div class="callout-square">
 <i class="callout-icon" data-feather="zap"></i>
@@ -949,7 +950,7 @@ Graph Web Debugger</a>.</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution1" aria-expanded="false" aria-controls="collapseSolution1">
   <h4 class="accordion-header" id="headingSolution1"> Show me the solution </h4>
 </button>
-<div id="collapseSolution1" class="accordion-collapse collapse" data-bs-parent="#accordionSolution1" aria-labelledby="headingSolution1">
+<div id="collapseSolution1" class="accordion-collapse collapse" aria-labelledby="headingSolution1" data-bs-parent="#accordionSolution1">
 <div class="accordion-body">
 <ol start="2" style="list-style-type: upper-alpha">
 <li>[10, 20, 30] (10, 20)</li>
@@ -1001,7 +1002,7 @@ Graph Web Debugger</a>.</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution2" aria-expanded="false" aria-controls="collapseSolution2">
   <h4 class="accordion-header" id="headingSolution2"> Show me the solution </h4>
 </button>
-<div id="collapseSolution2" class="accordion-collapse collapse" data-bs-parent="#accordionSolution2" aria-labelledby="headingSolution2">
+<div id="collapseSolution2" class="accordion-collapse collapse" aria-labelledby="headingSolution2" data-bs-parent="#accordionSolution2">
 <div class="accordion-body">
 <ol start="3" style="list-style-type: upper-alpha">
 <li>10 {10, 20} 10 {10: ‘10’, 20: ‘20’}</li>
@@ -1052,7 +1053,7 @@ Graph Web Debugger</a>.</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution3" aria-expanded="false" aria-controls="collapseSolution3">
   <h4 class="accordion-header" id="headingSolution3"> Show me the solution </h4>
 </button>
-<div id="collapseSolution3" class="accordion-collapse collapse" data-bs-parent="#accordionSolution3" aria-labelledby="headingSolution3">
+<div id="collapseSolution3" class="accordion-collapse collapse" aria-labelledby="headingSolution3" data-bs-parent="#accordionSolution3">
 <div class="accordion-body">
 <ol style="list-style-type: upper-alpha">
 <li>[10, 20] (10,) {10, 20} frozenset({10})</li>
@@ -1099,7 +1100,7 @@ Graph Web Debugger</a>.</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution4" aria-expanded="false" aria-controls="collapseSolution4">
   <h4 class="accordion-header" id="headingSolution4"> Show me the solution </h4>
 </button>
-<div id="collapseSolution4" class="accordion-collapse collapse" data-bs-parent="#accordionSolution4" aria-labelledby="headingSolution4">
+<div id="collapseSolution4" class="accordion-collapse collapse" aria-labelledby="headingSolution4" data-bs-parent="#accordionSolution4">
 <div class="accordion-body">
 <ol start="4" style="list-style-type: upper-alpha">
 <li>[10, 20, 30] (10, 20, 30)</li>
@@ -1364,7 +1365,7 @@ documentation about a function modifying data in place.</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution1" aria-expanded="false" aria-controls="collapseSolution1">
   <h4 class="accordion-header" id="headingSolution1"> Show me the solution </h4>
 </button>
-<div id="collapseSolution1" class="accordion-collapse collapse" data-bs-parent="#accordionSolution1" aria-labelledby="headingSolution1">
+<div id="collapseSolution1" class="accordion-collapse collapse" aria-labelledby="headingSolution1" data-bs-parent="#accordionSolution1">
 <div class="accordion-body">
 <ol start="3" style="list-style-type: upper-alpha">
 <li>100 [100, 10] {100, 10} (100)</li>
@@ -1416,7 +1417,7 @@ documentation about a function modifying data in place.</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution2" aria-expanded="false" aria-controls="collapseSolution2">
   <h4 class="accordion-header" id="headingSolution2"> D) {1, 2, 3, 4} [1, 2, 3, 4] </h4>
 </button>
-<div id="collapseSolution2" class="accordion-collapse collapse" data-bs-parent="#accordionSolution2" aria-labelledby="headingSolution2">
+<div id="collapseSolution2" class="accordion-collapse collapse" aria-labelledby="headingSolution2" data-bs-parent="#accordionSolution2">
 <div class="accordion-body">
 <p>run <a href="https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/functions/challenge2.py&amp;play" class="external-link">MGWD</a></p>
 </div>
@@ -1459,7 +1460,7 @@ documentation about a function modifying data in place.</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution3" aria-expanded="false" aria-controls="collapseSolution3">
   <h4 class="accordion-header" id="headingSolution3"> Show me the solution </h4>
 </button>
-<div id="collapseSolution3" class="accordion-collapse collapse" data-bs-parent="#accordionSolution3" aria-labelledby="headingSolution3">
+<div id="collapseSolution3" class="accordion-collapse collapse" aria-labelledby="headingSolution3" data-bs-parent="#accordionSolution3">
 <div class="accordion-body">
 <ol start="4" style="list-style-type: upper-alpha">
 <li>ONE THREE</li>
@@ -1507,7 +1508,7 @@ documentation about a function modifying data in place.</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution4" aria-expanded="false" aria-controls="collapseSolution4">
   <h4 class="accordion-header" id="headingSolution4"> Show me the solution </h4>
 </button>
-<div id="collapseSolution4" class="accordion-collapse collapse" data-bs-parent="#accordionSolution4" aria-labelledby="headingSolution4">
+<div id="collapseSolution4" class="accordion-collapse collapse" aria-labelledby="headingSolution4" data-bs-parent="#accordionSolution4">
 <div class="accordion-body">
 <ol style="list-style-type: upper-alpha">
 <li>10 [20] (30,) {40}</li>
