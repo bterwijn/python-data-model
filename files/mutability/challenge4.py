@@ -1,17 +1,16 @@
 
 # Output of this program?
-list1  = [10, 20]
-tuple1 = (10, 20)
+a = [0]
+b = a
+b += [1]
+b.append(2)
+b = b + [3]
+b.extend([4])
 
-list2  = list1
-tuple2 = tuple1
-
-list2  += [30]
-tuple2 += (30,)
-
-print(list2, tuple2)
+print(a)
 # --- possible answers ---
-# A) [10, 20] (10, 20)
-# B) [10, 20, 30] (10, 20)
-# C) [10, 20] (10, 20, 30)
-# D) [10, 20, 30] (10, 20, 30)
+# A) [0]
+# B) [0, 1]
+# C) [0, 1, 2]
+# D) [0, 1, 2, 3]
+# E) [0, 1, 2, 3, 4]

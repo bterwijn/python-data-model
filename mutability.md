@@ -83,7 +83,7 @@ On the other hand, the immutable types `bool`, `int`, `float`, `complex` have ve
 
 ## Change vs Assignment
 
-If two variables reference the same value of mutable type, then changing one variable changes the other. But, an assignment to one does **not** affect the other. An assignment, using a single `=` sign, simply just makes a variable reference the value it's assigned to.
+If two variables reference the same value of mutable type, then changing one variable changes the other. But, an assignment to one does **not** affect the other. An assignment, a single `=` sign, simply makes the variable reference the value it's assigned to.
 
 
 ``` python
@@ -214,33 +214,30 @@ run [MGWD](https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/b
 ``` python
 
 # Output of this program?
-list1  = [10, 20]
-tuple1 = (10, 20)
+a = [0]
+b = a
+b += [1]
+b.append(2)
+b = b + [3]
+b.extend([4])
 
-list2  = list1
-tuple2 = tuple1
-
-list2  += [30]
-tuple2 += (30,)
-
-print(list2, tuple2)
+print(a)
 # --- possible answers ---
-# A) [10, 20] (10, 20)
-# B) [10, 20, 30] (10, 20)
-# C) [10, 20] (10, 20, 30)
-# D) [10, 20, 30] (10, 20, 30)
+# A) [0]
+# B) [0, 1]
+# C) [0, 1, 2]
+# D) [0, 1, 2, 3]
+# E) [0, 1, 2, 3, 4]
 ```
 :::::::::::::::::::::::: solution
-D) [10, 20, 30] (10, 20, 30)
+C) [0, 1, 2]
 
 run [MGWD](https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/mutability/challenge4.py&play)
 :::::::::::::::::::::::::::::::::
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
-TODO: assignment challenge
-
 ::::::::::::::::::::::::::::::::::::: keypoints
-- when changed, a value of mutable type mutates in place
-- when changed, a value of immutable type does **not** mutate in place, instead it is copied so that its old value is preserved 
-- immutable types are: `bool`, `int`, `float`, `complex`, `str`, `tuple`, `frozenset`, `frozendict`, `bytes`, most other types are mutable types
+- when changed, a value of **mutable** type mutates in place, a value of **immutable** type does **not** mutate in place, instead it is copied so that its old value is preserved 
+- **immutable** types are: `bool`, `int`, `float`, `complex`, `str`, `tuple`, `frozenset`, `frozendict`, `bytes`, most other types are **mutable** types
+- changing the value a variable reference might affect other variables, assigning a variable does not affect other variables
 ::::::::::::::::::::::::::::::::::::::::::::::::

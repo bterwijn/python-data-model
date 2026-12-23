@@ -16,7 +16,26 @@ exercises: 20
 
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
-# Copying
+# Shallow vs Deep Copy
+
+A nested list is a list containing other lists, for example:
+
+
+``` python
+import memory_graph as mg
+
+a = [ ]
+a.append( [1, 2] )
+a.append( [3, 4] )
+print(a)  # [ [1, 2], [3, 4] ]
+
+mg.render(locals(), "nested_list.png")
+```
+![nested_list.png](files/copying/nested_list.png) |
+|:---------------:|
+| nested_list.png |
+
+When coping a nested list, or other nested data, there are multiple options as shown here:
 
 
 ``` python
@@ -35,8 +54,12 @@ mg.render(locals(), "copying1.png")
 | copying1.png |
 
 * `c1` is an **assignment**, nothing is copied, all the values are shared
-* `c2` is a **shallow copy**, only the first value is copied, all the underlying values are shared
+* `c2` is a **shallow copy**, only the first value is copied, all the nested values are shared
 * `c3` is a **deep copy**, all the values are copied, nothing is shared
+
+see it in [MGWD](https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/copying/copying1_wd.py&play)
+
+Afterwards, as shown below, changing the first value of `a` only affects `c1`, changing nested values of `a` affect both `c1` and `c2`. Because of the deep copy `c3` is fully independant from `a`, no change in `a` affect `c3` or vice versa.
 
 
 ``` python
@@ -50,8 +73,8 @@ c3 = copy.deepcopy(a)
 
 mg.render(locals(), "copying1.png")
 
-a[0].append(200)
-a.append( [5, 6] )
+a.append( [5, 6] )  # changing first value only affect `c1`
+a[0].append(200)    # changing nested value affect both `c1` and `c2`
 print(f'{c1=}\n{c2=}\n{c3=}')
 
 mg.render(locals(), "copying2.png")
@@ -66,8 +89,12 @@ c2=[[1, 2, 200], [3, 4]]
 c3=[[1, 2], [3, 4]]
 ```
 
+
 see it in [MGWD](https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/copying/copying2_wd.py&play)
 
+## Custom Copy
+
+Sometimes you need something in between a shallow and deep copy. In those cases we can create our own **custom copy** function. For example here `c3` is a custom copy that shares the first nested list but gets its own copy of the second nested list. We can tailor a custom copy function to fit our needs for a particular problem.
 
 
 ``` python
@@ -101,24 +128,99 @@ see it in [MGWD](https://memory-graph.com/#codeurl=https://raw.githubusercontent
 
 ``` python
 # Output of this program?
-a = [100, 200]
-b = [100, 200]
-c = b
-d = a
+import copy
 
-print(a is c, b == a, b is c, d == b)
+a = [ [0] ]
+c1 = a
+c2 = a.copy()
+c3 = copy.deepcopy(a)
+
+c1[0] += [1]
+c2[0] += [2]
+c3[0] += [3]
+
+print(a)
 # --- possible answers ---
-# A) False True True True
-# B) False True True False
-# C) True True False False
-# D) True False True True
+# A) [[0]]
+# B) [[0, 1]]
+# C) [[0, 1, 2]]
+# D) [[0, 1, 2, 3]]
 ```
 :::::::::::::::::::::::: solution
-A) False True True True
+C) [[0, 1, 2]]
 
-run [MGWD](https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/introduction/challenge1.py&play)
+run [MGWD](https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/copying/challenge1.py&play)
 :::::::::::::::::::::::::::::::::
 ::::::::::::::::::::::::::::::::::::::::::::::::
+
+::::::::::::::::::::::::::::::::::::: challenge
+## challenge2
+
+``` python
+# Output of this program?
+import copy
+
+a = [[0]]
+c1 = a
+c2 = a[:]
+c3 = list(a)
+c4 = a.copy()
+c5 = copy.copy(a)
+c6 = copy.deepcopy(a)
+
+c1[0].append(1)
+c2[0].append(2)
+c3[0].append(3)
+c4[0].append(4)
+c5[0].append(5)
+c6[0].append(6)
+
+print(a)
+# --- possible answers ---
+# A) [[0]]
+# B) [[0, 1]]
+# C) [[0, 1, 2, 3]]
+# D) [[0, 1, 2, 3, 4, 5]]
+# E) [[0, 1, 2, 3, 4, 5, 6]]
+```
+:::::::::::::::::::::::: solution
+D) [[0, 1, 2, 3, 4, 5]]
+
+run [MGWD](https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/copying/challenge2.py&play)
+:::::::::::::::::::::::::::::::::
+::::::::::::::::::::::::::::::::::::::::::::::::
+
+::::::::::::::::::::::::::::::::::::: challenge
+## challenge3
+
+``` python
+# Output of this program?
+import copy
+
+a = { 1: [], 2: [], 3: [] }
+c1 = a
+c2 = a.copy()
+c3 = copy.deepcopy(a)
+
+c1[1] += [10]
+c2[2] += [20]
+c3[3] += [30]
+
+print(a)
+# --- possible answers ---
+# A) {1: [], 2: [], 3: []}
+# B) {1: [10], 2: [], 3: []}
+# C) {1: [10], 2: [20], 3: []}
+# D) {1: [10], 2: [20], 3: [30]}
+```
+:::::::::::::::::::::::: solution
+C) [[0, 1, 2]]
+
+run [MGWD](https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/copying/challenge3.py&play)
+:::::::::::::::::::::::::::::::::
+::::::::::::::::::::::::::::::::::::::::::::::::
+
+
 
 
 <!--
