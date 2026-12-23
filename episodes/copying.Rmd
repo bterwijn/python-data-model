@@ -101,8 +101,16 @@ run [MGWD](https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/b
 :::::::::::::::::::::::::::::::::
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
+::::::::::::::::::::::::::::::::::::: challenge
+## challenge4
+```{python, file="files/copying/challenge4.py", eval=FALSE, python.reticulate=FALSE}
+```
+:::::::::::::::::::::::: solution
+C) [[0, 1, 2], 1]
 
-
+run [MGWD](https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/copying/challenge4.py&play)
+:::::::::::::::::::::::::::::::::
+::::::::::::::::::::::::::::::::::::::::::::::::
 
 <!--
 ::::::::::::::::::::::::::::::::::::: keypoints
