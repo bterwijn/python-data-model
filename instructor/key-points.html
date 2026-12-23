@@ -375,22 +375,26 @@ step of program execution</li>
 </ul></section><section id="mutability"><h2 class="section-heading"><a href="mutability.html">MutabilityMutability<a class="anchor" aria-label="anchor" href="#mutability"></a></a></h2>
 <hr class="half-width">
 <ul>
-<li>when changed, a value of mutable type mutates in place</li>
-<li>when changed, a value of immutable type does <strong>not</strong>
-mutate in place, instead it is copied so that its old value is
-preserved</li>
-<li>immutable types are: <code>bool</code>, <code>int</code>,
-<code>float</code>, <code>complex</code>, <code>str</code>,
-<code>tuple</code>, <code>frozenset</code>, <code>frozendict</code>,
-<code>bytes</code>, most other types are mutable types</li>
+<li>when changed, a value of <strong>mutable</strong> type mutates in
+place, a value of <strong>immutable</strong> type does
+<strong>not</strong> mutate in place, instead it is copied so that its
+old value is preserved</li>
+<li>
+<strong>immutable</strong> types are: <code>bool</code>,
+<code>int</code>, <code>float</code>, <code>complex</code>,
+<code>str</code>, <code>tuple</code>, <code>frozenset</code>,
+<code>frozendict</code>, <code>bytes</code>, most other types are
+<strong>mutable</strong> types</li>
+<li>changing the value a variable reference might affect other
+variables, assigning a variable does not affect other variables</li>
 </ul></section><section id="functions"><h2 class="section-heading"><a href="functions.html">FunctionsFunctions<a class="anchor" aria-label="anchor" href="#functions"></a></a></h2>
 <hr class="half-width">
 <ul>
 <li>the mutability rules also apply when calling a function with
 arguments</li>
-<li>a function can give output by returning, modifying in place, or
+<li>a function can give its result by returning, modifying in place, or
 both</li>
-</ul></section><section id="copying"><h2 class="section-heading"><a href="copying.html">CopyingCopying<a class="anchor" aria-label="anchor" href="#copying"></a></a></h2>
+</ul></section><section id="copying"><h2 class="section-heading"><a href="copying.html">CopyingShallow vs Deep Copy<a class="anchor" aria-label="anchor" href="#shallow-vs-deep-copy"></a></a></h2>
 <hr class="half-width"></section>
 </div>
     </main>

@@ -354,32 +354,25 @@ copy</li>
 </div>
 </div>
 <div class="section level1">
-<h1 id="copying">Copying<a class="anchor" aria-label="anchor" href="#copying"></a></h1>
+<h1 id="shallow-vs-deep-copy">Shallow vs Deep Copy<a class="anchor" aria-label="anchor" href="#shallow-vs-deep-copy"></a></h1>
+<p>A nested list is a list containing other lists, for example:</p>
 <div class="codewrapper sourceCode" id="cb1">
 <h3 class="code-label">PYTHON<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
 </h3>
 <pre class="sourceCode python" tabindex="0"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" tabindex="-1" aria-label="code-block-1-1"></a><span class="im">import</span> memory_graph <span class="im">as</span> mg</span>
-<span id="cb1-2"><a href="#cb1-2" tabindex="-1" aria-label="code-block-1-2"></a><span class="im">import</span> copy</span>
-<span id="cb1-3"><a href="#cb1-3" tabindex="-1" aria-label="code-block-1-3"></a></span>
-<span id="cb1-4"><a href="#cb1-4" tabindex="-1" aria-label="code-block-1-4"></a>a <span class="op">=</span> [ [<span class="dv">1</span>, <span class="dv">2</span>], [<span class="dv">3</span>, <span class="dv">4</span>] ]</span>
-<span id="cb1-5"><a href="#cb1-5" tabindex="-1" aria-label="code-block-1-5"></a>c1 <span class="op">=</span> a</span>
-<span id="cb1-6"><a href="#cb1-6" tabindex="-1" aria-label="code-block-1-6"></a>c2 <span class="op">=</span> copy.copy(a)  <span class="co"># equivalent to: a.copy() list(a) a[:]</span></span>
-<span id="cb1-7"><a href="#cb1-7" tabindex="-1" aria-label="code-block-1-7"></a>c3 <span class="op">=</span> copy.deepcopy(a)</span>
-<span id="cb1-8"><a href="#cb1-8" tabindex="-1" aria-label="code-block-1-8"></a></span>
-<span id="cb1-9"><a href="#cb1-9" tabindex="-1" aria-label="code-block-1-9"></a>mg.render(<span class="bu">locals</span>(), <span class="st">"copying1.png"</span>)</span></code></pre>
+<span id="cb1-2"><a href="#cb1-2" tabindex="-1" aria-label="code-block-1-2"></a></span>
+<span id="cb1-3"><a href="#cb1-3" tabindex="-1" aria-label="code-block-1-3"></a>a <span class="op">=</span> [ ]</span>
+<span id="cb1-4"><a href="#cb1-4" tabindex="-1" aria-label="code-block-1-4"></a>a.append( [<span class="dv">1</span>, <span class="dv">2</span>] )</span>
+<span id="cb1-5"><a href="#cb1-5" tabindex="-1" aria-label="code-block-1-5"></a>a.append( [<span class="dv">3</span>, <span class="dv">4</span>] )</span>
+<span id="cb1-6"><a href="#cb1-6" tabindex="-1" aria-label="code-block-1-6"></a><span class="bu">print</span>(a)  <span class="co"># [ [1, 2], [3, 4] ]</span></span>
+<span id="cb1-7"><a href="#cb1-7" tabindex="-1" aria-label="code-block-1-7"></a></span>
+<span id="cb1-8"><a href="#cb1-8" tabindex="-1" aria-label="code-block-1-8"></a>mg.render(<span class="bu">locals</span>(), <span class="st">"nested_list.png"</span>)</span></code></pre>
 </div>
-<table class="table"><thead><tr><th align="center"><img src="../files/copying/copying1.png" alt="copying1.png" class="figure"></th>
-</tr></thead><tbody><tr><td align="center">copying1.png</td>
-</tr></tbody></table><ul><li>
-<code>c1</code> is an <strong>assignment</strong>, nothing is
-copied, all the values are shared</li>
-<li>
-<code>c2</code> is a <strong>shallow copy</strong>, only the first
-value is copied, all the underlying values are shared</li>
-<li>
-<code>c3</code> is a <strong>deep copy</strong>, all the values are
-copied, nothing is shared</li>
-</ul><div class="codewrapper sourceCode" id="cb2">
+<table class="table"><thead><tr><th align="center"><img src="../files/copying/nested_list.png" alt="nested_list.png" class="figure"></th>
+</tr></thead><tbody><tr><td align="center">nested_list.png</td>
+</tr></tbody></table><p>When coping a nested list, or other nested data, there are multiple
+options as shown here:</p>
+<div class="codewrapper sourceCode" id="cb2">
 <h3 class="code-label">PYTHON<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
 </h3>
 <pre class="sourceCode python" tabindex="0"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" tabindex="-1" aria-label="code-block-2-1"></a><span class="im">import</span> memory_graph <span class="im">as</span> mg</span>
@@ -390,13 +383,44 @@ copied, nothing is shared</li>
 <span id="cb2-6"><a href="#cb2-6" tabindex="-1" aria-label="code-block-2-6"></a>c2 <span class="op">=</span> copy.copy(a)  <span class="co"># equivalent to: a.copy() list(a) a[:]</span></span>
 <span id="cb2-7"><a href="#cb2-7" tabindex="-1" aria-label="code-block-2-7"></a>c3 <span class="op">=</span> copy.deepcopy(a)</span>
 <span id="cb2-8"><a href="#cb2-8" tabindex="-1" aria-label="code-block-2-8"></a></span>
-<span id="cb2-9"><a href="#cb2-9" tabindex="-1" aria-label="code-block-2-9"></a>mg.render(<span class="bu">locals</span>(), <span class="st">"copying1.png"</span>)</span>
-<span id="cb2-10"><a href="#cb2-10" tabindex="-1" aria-label="code-block-2-10"></a></span>
-<span id="cb2-11"><a href="#cb2-11" tabindex="-1" aria-label="code-block-2-11"></a>a[<span class="dv">0</span>].append(<span class="dv">200</span>)</span>
-<span id="cb2-12"><a href="#cb2-12" tabindex="-1" aria-label="code-block-2-12"></a>a.append( [<span class="dv">5</span>, <span class="dv">6</span>] )</span>
-<span id="cb2-13"><a href="#cb2-13" tabindex="-1" aria-label="code-block-2-13"></a><span class="bu">print</span>(<span class="ss">f'</span><span class="sc">{</span>c1<span class="op">=</span><span class="sc">}</span><span class="ch">\n</span><span class="sc">{</span>c2<span class="op">=</span><span class="sc">}</span><span class="ch">\n</span><span class="sc">{</span>c3<span class="op">=</span><span class="sc">}</span><span class="ss">'</span>)</span>
-<span id="cb2-14"><a href="#cb2-14" tabindex="-1" aria-label="code-block-2-14"></a></span>
-<span id="cb2-15"><a href="#cb2-15" tabindex="-1" aria-label="code-block-2-15"></a>mg.render(<span class="bu">locals</span>(), <span class="st">"copying2.png"</span>)</span></code></pre>
+<span id="cb2-9"><a href="#cb2-9" tabindex="-1" aria-label="code-block-2-9"></a>mg.render(<span class="bu">locals</span>(), <span class="st">"copying1.png"</span>)</span></code></pre>
+</div>
+<table class="table"><thead><tr><th align="center"><img src="../files/copying/copying1.png" alt="copying1.png" class="figure"></th>
+</tr></thead><tbody><tr><td align="center">copying1.png</td>
+</tr></tbody></table><ul><li>
+<code>c1</code> is an <strong>assignment</strong>, nothing is
+copied, all the values are shared</li>
+<li>
+<code>c2</code> is a <strong>shallow copy</strong>, only the first
+value is copied, all the nested values are shared</li>
+<li>
+<code>c3</code> is a <strong>deep copy</strong>, all the values are
+copied, nothing is shared</li>
+</ul><p>see it in <a href="https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/copying/copying1_wd.py&amp;play" class="external-link">MGWD</a></p>
+<p>Afterwards, as shown below, changing the first value of
+<code>a</code> only affects <code>c1</code>, changing nested values of
+<code>a</code> affect both <code>c1</code> and <code>c2</code>. Because
+of the deep copy <code>c3</code> is fully independant from
+<code>a</code>, no change in <code>a</code> affect <code>c3</code> or
+vice versa.</p>
+<div class="codewrapper sourceCode" id="cb3">
+<h3 class="code-label">PYTHON<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
+</h3>
+<pre class="sourceCode python" tabindex="0"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" tabindex="-1" aria-label="code-block-3-1"></a><span class="im">import</span> memory_graph <span class="im">as</span> mg</span>
+<span id="cb3-2"><a href="#cb3-2" tabindex="-1" aria-label="code-block-3-2"></a><span class="im">import</span> copy</span>
+<span id="cb3-3"><a href="#cb3-3" tabindex="-1" aria-label="code-block-3-3"></a></span>
+<span id="cb3-4"><a href="#cb3-4" tabindex="-1" aria-label="code-block-3-4"></a>a <span class="op">=</span> [ [<span class="dv">1</span>, <span class="dv">2</span>], [<span class="dv">3</span>, <span class="dv">4</span>] ]</span>
+<span id="cb3-5"><a href="#cb3-5" tabindex="-1" aria-label="code-block-3-5"></a>c1 <span class="op">=</span> a</span>
+<span id="cb3-6"><a href="#cb3-6" tabindex="-1" aria-label="code-block-3-6"></a>c2 <span class="op">=</span> copy.copy(a)  <span class="co"># equivalent to: a.copy() list(a) a[:]</span></span>
+<span id="cb3-7"><a href="#cb3-7" tabindex="-1" aria-label="code-block-3-7"></a>c3 <span class="op">=</span> copy.deepcopy(a)</span>
+<span id="cb3-8"><a href="#cb3-8" tabindex="-1" aria-label="code-block-3-8"></a></span>
+<span id="cb3-9"><a href="#cb3-9" tabindex="-1" aria-label="code-block-3-9"></a>mg.render(<span class="bu">locals</span>(), <span class="st">"copying1.png"</span>)</span>
+<span id="cb3-10"><a href="#cb3-10" tabindex="-1" aria-label="code-block-3-10"></a></span>
+<span id="cb3-11"><a href="#cb3-11" tabindex="-1" aria-label="code-block-3-11"></a>a.append( [<span class="dv">5</span>, <span class="dv">6</span>] )  <span class="co"># changing first value only affect `c1`</span></span>
+<span id="cb3-12"><a href="#cb3-12" tabindex="-1" aria-label="code-block-3-12"></a>a[<span class="dv">0</span>].append(<span class="dv">200</span>)    <span class="co"># changing nested value affect both `c1` and `c2`</span></span>
+<span id="cb3-13"><a href="#cb3-13" tabindex="-1" aria-label="code-block-3-13"></a><span class="bu">print</span>(<span class="ss">f'</span><span class="sc">{</span>c1<span class="op">=</span><span class="sc">}</span><span class="ch">\n</span><span class="sc">{</span>c2<span class="op">=</span><span class="sc">}</span><span class="ch">\n</span><span class="sc">{</span>c3<span class="op">=</span><span class="sc">}</span><span class="ss">'</span>)</span>
+<span id="cb3-14"><a href="#cb3-14" tabindex="-1" aria-label="code-block-3-14"></a></span>
+<span id="cb3-15"><a href="#cb3-15" tabindex="-1" aria-label="code-block-3-15"></a>mg.render(<span class="bu">locals</span>(), <span class="st">"copying2.png"</span>)</span></code></pre>
 </div>
 <table class="table"><thead><tr><th align="center"><img src="../files/copying/copying2.png" alt="copying2.png" class="figure"></th>
 </tr></thead><tbody><tr><td align="center">copying2.png</td>
@@ -404,24 +428,32 @@ copied, nothing is shared</li>
 c2=[[1, 2, 200], [3, 4]]
 c3=[[1, 2], [3, 4]]</code></pre>
 <p>see it in <a href="https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/copying/copying2_wd.py&amp;play" class="external-link">MGWD</a></p>
-<div class="codewrapper sourceCode" id="cb4">
+<div class="section level2">
+<h2 id="custom-copy">Custom Copy<a class="anchor" aria-label="anchor" href="#custom-copy"></a></h2>
+<p>Sometimes you need something in between a shallow and deep copy. In
+those cases we can create our own <strong>custom copy</strong> function.
+For example here <code>c3</code> is a custom copy that shares the first
+nested list but gets its own copy of the second nested list. We can
+tailor a custom copy function to fit our needs for a particular
+problem.</p>
+<div class="codewrapper sourceCode" id="cb5">
 <h3 class="code-label">PYTHON<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
 </h3>
-<pre class="sourceCode python" tabindex="0"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" tabindex="-1" aria-label="code-block-4-1"></a><span class="im">import</span> memory_graph <span class="im">as</span> mg</span>
-<span id="cb4-2"><a href="#cb4-2" tabindex="-1" aria-label="code-block-4-2"></a><span class="im">import</span> copy</span>
-<span id="cb4-3"><a href="#cb4-3" tabindex="-1" aria-label="code-block-4-3"></a></span>
-<span id="cb4-4"><a href="#cb4-4" tabindex="-1" aria-label="code-block-4-4"></a><span class="kw">def</span> custom_copy(a):</span>
-<span id="cb4-5"><a href="#cb4-5" tabindex="-1" aria-label="code-block-4-5"></a>    c <span class="op">=</span> copy.copy(a)</span>
-<span id="cb4-6"><a href="#cb4-6" tabindex="-1" aria-label="code-block-4-6"></a>    c[<span class="dv">1</span>] <span class="op">=</span> copy.copy(a[<span class="dv">1</span>])</span>
-<span id="cb4-7"><a href="#cb4-7" tabindex="-1" aria-label="code-block-4-7"></a>    <span class="cf">return</span> c</span>
-<span id="cb4-8"><a href="#cb4-8" tabindex="-1" aria-label="code-block-4-8"></a></span>
-<span id="cb4-9"><a href="#cb4-9" tabindex="-1" aria-label="code-block-4-9"></a>a <span class="op">=</span> [ [<span class="dv">1</span>, <span class="dv">2</span>], [<span class="dv">3</span>, <span class="dv">4</span>] ]</span>
-<span id="cb4-10"><a href="#cb4-10" tabindex="-1" aria-label="code-block-4-10"></a>c1 <span class="op">=</span> a</span>
-<span id="cb4-11"><a href="#cb4-11" tabindex="-1" aria-label="code-block-4-11"></a>c2 <span class="op">=</span> copy.copy(a)  <span class="co"># equivalent to: a.copy() list(a) a[:]</span></span>
-<span id="cb4-12"><a href="#cb4-12" tabindex="-1" aria-label="code-block-4-12"></a>c3 <span class="op">=</span> custom_copy(a)</span>
-<span id="cb4-13"><a href="#cb4-13" tabindex="-1" aria-label="code-block-4-13"></a>c4 <span class="op">=</span> copy.deepcopy(a)</span>
-<span id="cb4-14"><a href="#cb4-14" tabindex="-1" aria-label="code-block-4-14"></a></span>
-<span id="cb4-15"><a href="#cb4-15" tabindex="-1" aria-label="code-block-4-15"></a>mg.render(<span class="bu">locals</span>(), <span class="st">"custom_copy.png"</span>)</span></code></pre>
+<pre class="sourceCode python" tabindex="0"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" tabindex="-1" aria-label="code-block-5-1"></a><span class="im">import</span> memory_graph <span class="im">as</span> mg</span>
+<span id="cb5-2"><a href="#cb5-2" tabindex="-1" aria-label="code-block-5-2"></a><span class="im">import</span> copy</span>
+<span id="cb5-3"><a href="#cb5-3" tabindex="-1" aria-label="code-block-5-3"></a></span>
+<span id="cb5-4"><a href="#cb5-4" tabindex="-1" aria-label="code-block-5-4"></a><span class="kw">def</span> custom_copy(a):</span>
+<span id="cb5-5"><a href="#cb5-5" tabindex="-1" aria-label="code-block-5-5"></a>    c <span class="op">=</span> copy.copy(a)</span>
+<span id="cb5-6"><a href="#cb5-6" tabindex="-1" aria-label="code-block-5-6"></a>    c[<span class="dv">1</span>] <span class="op">=</span> copy.copy(a[<span class="dv">1</span>])</span>
+<span id="cb5-7"><a href="#cb5-7" tabindex="-1" aria-label="code-block-5-7"></a>    <span class="cf">return</span> c</span>
+<span id="cb5-8"><a href="#cb5-8" tabindex="-1" aria-label="code-block-5-8"></a></span>
+<span id="cb5-9"><a href="#cb5-9" tabindex="-1" aria-label="code-block-5-9"></a>a <span class="op">=</span> [ [<span class="dv">1</span>, <span class="dv">2</span>], [<span class="dv">3</span>, <span class="dv">4</span>] ]</span>
+<span id="cb5-10"><a href="#cb5-10" tabindex="-1" aria-label="code-block-5-10"></a>c1 <span class="op">=</span> a</span>
+<span id="cb5-11"><a href="#cb5-11" tabindex="-1" aria-label="code-block-5-11"></a>c2 <span class="op">=</span> copy.copy(a)  <span class="co"># equivalent to: a.copy() list(a) a[:]</span></span>
+<span id="cb5-12"><a href="#cb5-12" tabindex="-1" aria-label="code-block-5-12"></a>c3 <span class="op">=</span> custom_copy(a)</span>
+<span id="cb5-13"><a href="#cb5-13" tabindex="-1" aria-label="code-block-5-13"></a>c4 <span class="op">=</span> copy.deepcopy(a)</span>
+<span id="cb5-14"><a href="#cb5-14" tabindex="-1" aria-label="code-block-5-14"></a></span>
+<span id="cb5-15"><a href="#cb5-15" tabindex="-1" aria-label="code-block-5-15"></a>mg.render(<span class="bu">locals</span>(), <span class="st">"custom_copy.png"</span>)</span></code></pre>
 </div>
 <table class="table"><thead><tr><th align="center"><img src="../files/copying/custom_copy.png" alt="custom_copy.png" class="figure"></th>
 </tr></thead><tbody><tr><td align="center">custom_copy.png</td>
@@ -434,21 +466,27 @@ c3=[[1, 2], [3, 4]]</code></pre>
 <div id="challenge1" class="callout-inner">
 <h3 class="callout-title">challenge1</h3>
 <div class="callout-content">
-<div class="codewrapper sourceCode" id="cb5">
+<div class="codewrapper sourceCode" id="cb6">
 <h3 class="code-label">PYTHON<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
 </h3>
-<pre class="sourceCode python" tabindex="0"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" tabindex="-1" aria-label="code-block-5-1"></a><span class="co"># Output of this program?</span></span>
-<span id="cb5-2"><a href="#cb5-2" tabindex="-1" aria-label="code-block-5-2"></a>a <span class="op">=</span> [<span class="dv">100</span>, <span class="dv">200</span>]</span>
-<span id="cb5-3"><a href="#cb5-3" tabindex="-1" aria-label="code-block-5-3"></a>b <span class="op">=</span> [<span class="dv">100</span>, <span class="dv">200</span>]</span>
-<span id="cb5-4"><a href="#cb5-4" tabindex="-1" aria-label="code-block-5-4"></a>c <span class="op">=</span> b</span>
-<span id="cb5-5"><a href="#cb5-5" tabindex="-1" aria-label="code-block-5-5"></a>d <span class="op">=</span> a</span>
-<span id="cb5-6"><a href="#cb5-6" tabindex="-1" aria-label="code-block-5-6"></a></span>
-<span id="cb5-7"><a href="#cb5-7" tabindex="-1" aria-label="code-block-5-7"></a><span class="bu">print</span>(a <span class="kw">is</span> c, b <span class="op">==</span> a, b <span class="kw">is</span> c, d <span class="op">==</span> b)</span>
-<span id="cb5-8"><a href="#cb5-8" tabindex="-1" aria-label="code-block-5-8"></a><span class="co"># --- possible answers ---</span></span>
-<span id="cb5-9"><a href="#cb5-9" tabindex="-1" aria-label="code-block-5-9"></a><span class="co"># A) False True True True</span></span>
-<span id="cb5-10"><a href="#cb5-10" tabindex="-1" aria-label="code-block-5-10"></a><span class="co"># B) False True True False</span></span>
-<span id="cb5-11"><a href="#cb5-11" tabindex="-1" aria-label="code-block-5-11"></a><span class="co"># C) True True False False</span></span>
-<span id="cb5-12"><a href="#cb5-12" tabindex="-1" aria-label="code-block-5-12"></a><span class="co"># D) True False True True</span></span></code></pre>
+<pre class="sourceCode python" tabindex="0"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" tabindex="-1" aria-label="code-block-6-1"></a><span class="co"># Output of this program?</span></span>
+<span id="cb6-2"><a href="#cb6-2" tabindex="-1" aria-label="code-block-6-2"></a><span class="im">import</span> copy</span>
+<span id="cb6-3"><a href="#cb6-3" tabindex="-1" aria-label="code-block-6-3"></a></span>
+<span id="cb6-4"><a href="#cb6-4" tabindex="-1" aria-label="code-block-6-4"></a>a <span class="op">=</span> [ [<span class="dv">0</span>] ]</span>
+<span id="cb6-5"><a href="#cb6-5" tabindex="-1" aria-label="code-block-6-5"></a>c1 <span class="op">=</span> a</span>
+<span id="cb6-6"><a href="#cb6-6" tabindex="-1" aria-label="code-block-6-6"></a>c2 <span class="op">=</span> a.copy()</span>
+<span id="cb6-7"><a href="#cb6-7" tabindex="-1" aria-label="code-block-6-7"></a>c3 <span class="op">=</span> copy.deepcopy(a)</span>
+<span id="cb6-8"><a href="#cb6-8" tabindex="-1" aria-label="code-block-6-8"></a></span>
+<span id="cb6-9"><a href="#cb6-9" tabindex="-1" aria-label="code-block-6-9"></a>c1[<span class="dv">0</span>] <span class="op">+=</span> [<span class="dv">1</span>]</span>
+<span id="cb6-10"><a href="#cb6-10" tabindex="-1" aria-label="code-block-6-10"></a>c2[<span class="dv">0</span>] <span class="op">+=</span> [<span class="dv">2</span>]</span>
+<span id="cb6-11"><a href="#cb6-11" tabindex="-1" aria-label="code-block-6-11"></a>c3[<span class="dv">0</span>] <span class="op">+=</span> [<span class="dv">3</span>]</span>
+<span id="cb6-12"><a href="#cb6-12" tabindex="-1" aria-label="code-block-6-12"></a></span>
+<span id="cb6-13"><a href="#cb6-13" tabindex="-1" aria-label="code-block-6-13"></a><span class="bu">print</span>(a)</span>
+<span id="cb6-14"><a href="#cb6-14" tabindex="-1" aria-label="code-block-6-14"></a><span class="co"># --- possible answers ---</span></span>
+<span id="cb6-15"><a href="#cb6-15" tabindex="-1" aria-label="code-block-6-15"></a><span class="co"># A) [[0]]</span></span>
+<span id="cb6-16"><a href="#cb6-16" tabindex="-1" aria-label="code-block-6-16"></a><span class="co"># B) [[0, 1]]</span></span>
+<span id="cb6-17"><a href="#cb6-17" tabindex="-1" aria-label="code-block-6-17"></a><span class="co"># C) [[0, 1, 2]]</span></span>
+<span id="cb6-18"><a href="#cb6-18" tabindex="-1" aria-label="code-block-6-18"></a><span class="co"># D) [[0, 1, 2, 3]]</span></span></code></pre>
 </div>
 </div>
 </div>
@@ -460,8 +498,107 @@ c3=[[1, 2], [3, 4]]</code></pre>
 </button>
 <div id="collapseSolution1" class="accordion-collapse collapse" aria-labelledby="headingSolution1" data-bs-parent="#accordionSolution1">
 <div class="accordion-body">
-<ol style="list-style-type: upper-alpha"><li>False True True True</li>
-</ol><p>run <a href="https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/introduction/challenge1.py&amp;play" class="external-link">MGWD</a></p>
+<ol start="3" style="list-style-type: upper-alpha"><li>[[0, 1, 2]]</li>
+</ol><p>run <a href="https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/copying/challenge1.py&amp;play" class="external-link">MGWD</a></p>
+</div>
+</div>
+</div>
+</div>
+<div id="challenge2" class="callout challenge">
+<div class="callout-square">
+<i class="callout-icon" data-feather="zap"></i>
+</div>
+<span class="callout-header">Challenge</span>
+<div id="challenge2" class="callout-inner">
+<h3 class="callout-title">challenge2</h3>
+<div class="callout-content">
+<div class="codewrapper sourceCode" id="cb7">
+<h3 class="code-label">PYTHON<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
+</h3>
+<pre class="sourceCode python" tabindex="0"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" tabindex="-1" aria-label="code-block-7-1"></a><span class="co"># Output of this program?</span></span>
+<span id="cb7-2"><a href="#cb7-2" tabindex="-1" aria-label="code-block-7-2"></a><span class="im">import</span> copy</span>
+<span id="cb7-3"><a href="#cb7-3" tabindex="-1" aria-label="code-block-7-3"></a></span>
+<span id="cb7-4"><a href="#cb7-4" tabindex="-1" aria-label="code-block-7-4"></a>a <span class="op">=</span> [[<span class="dv">0</span>]]</span>
+<span id="cb7-5"><a href="#cb7-5" tabindex="-1" aria-label="code-block-7-5"></a>c1 <span class="op">=</span> a</span>
+<span id="cb7-6"><a href="#cb7-6" tabindex="-1" aria-label="code-block-7-6"></a>c2 <span class="op">=</span> a[:]</span>
+<span id="cb7-7"><a href="#cb7-7" tabindex="-1" aria-label="code-block-7-7"></a>c3 <span class="op">=</span> <span class="bu">list</span>(a)</span>
+<span id="cb7-8"><a href="#cb7-8" tabindex="-1" aria-label="code-block-7-8"></a>c4 <span class="op">=</span> a.copy()</span>
+<span id="cb7-9"><a href="#cb7-9" tabindex="-1" aria-label="code-block-7-9"></a>c5 <span class="op">=</span> copy.copy(a)</span>
+<span id="cb7-10"><a href="#cb7-10" tabindex="-1" aria-label="code-block-7-10"></a>c6 <span class="op">=</span> copy.deepcopy(a)</span>
+<span id="cb7-11"><a href="#cb7-11" tabindex="-1" aria-label="code-block-7-11"></a></span>
+<span id="cb7-12"><a href="#cb7-12" tabindex="-1" aria-label="code-block-7-12"></a>c1[<span class="dv">0</span>].append(<span class="dv">1</span>)</span>
+<span id="cb7-13"><a href="#cb7-13" tabindex="-1" aria-label="code-block-7-13"></a>c2[<span class="dv">0</span>].append(<span class="dv">2</span>)</span>
+<span id="cb7-14"><a href="#cb7-14" tabindex="-1" aria-label="code-block-7-14"></a>c3[<span class="dv">0</span>].append(<span class="dv">3</span>)</span>
+<span id="cb7-15"><a href="#cb7-15" tabindex="-1" aria-label="code-block-7-15"></a>c4[<span class="dv">0</span>].append(<span class="dv">4</span>)</span>
+<span id="cb7-16"><a href="#cb7-16" tabindex="-1" aria-label="code-block-7-16"></a>c5[<span class="dv">0</span>].append(<span class="dv">5</span>)</span>
+<span id="cb7-17"><a href="#cb7-17" tabindex="-1" aria-label="code-block-7-17"></a>c6[<span class="dv">0</span>].append(<span class="dv">6</span>)</span>
+<span id="cb7-18"><a href="#cb7-18" tabindex="-1" aria-label="code-block-7-18"></a></span>
+<span id="cb7-19"><a href="#cb7-19" tabindex="-1" aria-label="code-block-7-19"></a><span class="bu">print</span>(a)</span>
+<span id="cb7-20"><a href="#cb7-20" tabindex="-1" aria-label="code-block-7-20"></a><span class="co"># --- possible answers ---</span></span>
+<span id="cb7-21"><a href="#cb7-21" tabindex="-1" aria-label="code-block-7-21"></a><span class="co"># A) [[0]]</span></span>
+<span id="cb7-22"><a href="#cb7-22" tabindex="-1" aria-label="code-block-7-22"></a><span class="co"># B) [[0, 1]]</span></span>
+<span id="cb7-23"><a href="#cb7-23" tabindex="-1" aria-label="code-block-7-23"></a><span class="co"># C) [[0, 1, 2, 3]]</span></span>
+<span id="cb7-24"><a href="#cb7-24" tabindex="-1" aria-label="code-block-7-24"></a><span class="co"># D) [[0, 1, 2, 3, 4, 5]]</span></span>
+<span id="cb7-25"><a href="#cb7-25" tabindex="-1" aria-label="code-block-7-25"></a><span class="co"># E) [[0, 1, 2, 3, 4, 5, 6]]</span></span></code></pre>
+</div>
+</div>
+</div>
+</div>
+<div id="accordionSolution2" class="accordion challenge-accordion accordion-flush">
+<div class="accordion-item">
+<button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution2" aria-expanded="false" aria-controls="collapseSolution2">
+  <h4 class="accordion-header" id="headingSolution2"> Show me the solution </h4>
+</button>
+<div id="collapseSolution2" class="accordion-collapse collapse" aria-labelledby="headingSolution2" data-bs-parent="#accordionSolution2">
+<div class="accordion-body">
+<ol start="4" style="list-style-type: upper-alpha"><li>[[0, 1, 2, 3, 4, 5]]</li>
+</ol><p>run <a href="https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/copying/challenge2.py&amp;play" class="external-link">MGWD</a></p>
+</div>
+</div>
+</div>
+</div>
+<div id="challenge3" class="callout challenge">
+<div class="callout-square">
+<i class="callout-icon" data-feather="zap"></i>
+</div>
+<span class="callout-header">Challenge</span>
+<div id="challenge3" class="callout-inner">
+<h3 class="callout-title">challenge3</h3>
+<div class="callout-content">
+<div class="codewrapper sourceCode" id="cb8">
+<h3 class="code-label">PYTHON<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
+</h3>
+<pre class="sourceCode python" tabindex="0"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" tabindex="-1" aria-label="code-block-8-1"></a><span class="co"># Output of this program?</span></span>
+<span id="cb8-2"><a href="#cb8-2" tabindex="-1" aria-label="code-block-8-2"></a><span class="im">import</span> copy</span>
+<span id="cb8-3"><a href="#cb8-3" tabindex="-1" aria-label="code-block-8-3"></a></span>
+<span id="cb8-4"><a href="#cb8-4" tabindex="-1" aria-label="code-block-8-4"></a>a <span class="op">=</span> { <span class="dv">1</span>: [], <span class="dv">2</span>: [], <span class="dv">3</span>: [] }</span>
+<span id="cb8-5"><a href="#cb8-5" tabindex="-1" aria-label="code-block-8-5"></a>c1 <span class="op">=</span> a</span>
+<span id="cb8-6"><a href="#cb8-6" tabindex="-1" aria-label="code-block-8-6"></a>c2 <span class="op">=</span> a.copy()</span>
+<span id="cb8-7"><a href="#cb8-7" tabindex="-1" aria-label="code-block-8-7"></a>c3 <span class="op">=</span> copy.deepcopy(a)</span>
+<span id="cb8-8"><a href="#cb8-8" tabindex="-1" aria-label="code-block-8-8"></a></span>
+<span id="cb8-9"><a href="#cb8-9" tabindex="-1" aria-label="code-block-8-9"></a>c1[<span class="dv">1</span>] <span class="op">+=</span> [<span class="dv">10</span>]</span>
+<span id="cb8-10"><a href="#cb8-10" tabindex="-1" aria-label="code-block-8-10"></a>c2[<span class="dv">2</span>] <span class="op">+=</span> [<span class="dv">20</span>]</span>
+<span id="cb8-11"><a href="#cb8-11" tabindex="-1" aria-label="code-block-8-11"></a>c3[<span class="dv">3</span>] <span class="op">+=</span> [<span class="dv">30</span>]</span>
+<span id="cb8-12"><a href="#cb8-12" tabindex="-1" aria-label="code-block-8-12"></a></span>
+<span id="cb8-13"><a href="#cb8-13" tabindex="-1" aria-label="code-block-8-13"></a><span class="bu">print</span>(a)</span>
+<span id="cb8-14"><a href="#cb8-14" tabindex="-1" aria-label="code-block-8-14"></a><span class="co"># --- possible answers ---</span></span>
+<span id="cb8-15"><a href="#cb8-15" tabindex="-1" aria-label="code-block-8-15"></a><span class="co"># A) {1: [], 2: [], 3: []}</span></span>
+<span id="cb8-16"><a href="#cb8-16" tabindex="-1" aria-label="code-block-8-16"></a><span class="co"># B) {1: [10], 2: [], 3: []}</span></span>
+<span id="cb8-17"><a href="#cb8-17" tabindex="-1" aria-label="code-block-8-17"></a><span class="co"># C) {1: [10], 2: [20], 3: []}</span></span>
+<span id="cb8-18"><a href="#cb8-18" tabindex="-1" aria-label="code-block-8-18"></a><span class="co"># D) {1: [10], 2: [20], 3: [30]}</span></span></code></pre>
+</div>
+</div>
+</div>
+</div>
+<div id="accordionSolution3" class="accordion challenge-accordion accordion-flush">
+<div class="accordion-item">
+<button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution3" aria-expanded="false" aria-controls="collapseSolution3">
+  <h4 class="accordion-header" id="headingSolution3"> Show me the solution </h4>
+</button>
+<div id="collapseSolution3" class="accordion-collapse collapse" aria-labelledby="headingSolution3" data-bs-parent="#accordionSolution3">
+<div class="accordion-body">
+<ol start="3" style="list-style-type: upper-alpha"><li>[[0, 1, 2]]</li>
+</ol><p>run <a href="https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/copying/challenge3.py&amp;play" class="external-link">MGWD</a></p>
 </div>
 </div>
 </div>
@@ -478,6 +615,7 @@ c3=[[1, 2], [3, 4]]</code></pre>
 Place links that you need to refer to multiple times across pages here. Delete
 any links that you are not going to use.
  -->
+</div>
 </div>
 
 

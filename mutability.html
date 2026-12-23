@@ -437,9 +437,9 @@ generally don’t need to change as much.</p>
 <h2 id="change-vs-assignment">Change vs Assignment<a class="anchor" aria-label="anchor" href="#change-vs-assignment"></a></h2>
 <p>If two variables reference the same value of mutable type, then
 changing one variable changes the other. But, an assignment to one does
-<strong>not</strong> affect the other. An assignment, using a single
-<code>=</code> sign, simply just makes a variable reference the value
-it’s assigned to.</p>
+<strong>not</strong> affect the other. An assignment, a single
+<code>=</code> sign, simply makes the variable reference the value it’s
+assigned to.</p>
 <div class="codewrapper sourceCode" id="cb3">
 <h3 class="code-label">PYTHON<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
 </h3>
@@ -621,21 +621,20 @@ it’s assigned to.</p>
 </h3>
 <pre class="sourceCode python" tabindex="0"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" tabindex="-1" aria-label="code-block-7-1"></a></span>
 <span id="cb7-2"><a href="#cb7-2" tabindex="-1" aria-label="code-block-7-2"></a><span class="co"># Output of this program?</span></span>
-<span id="cb7-3"><a href="#cb7-3" tabindex="-1" aria-label="code-block-7-3"></a>list1  <span class="op">=</span> [<span class="dv">10</span>, <span class="dv">20</span>]</span>
-<span id="cb7-4"><a href="#cb7-4" tabindex="-1" aria-label="code-block-7-4"></a>tuple1 <span class="op">=</span> (<span class="dv">10</span>, <span class="dv">20</span>)</span>
-<span id="cb7-5"><a href="#cb7-5" tabindex="-1" aria-label="code-block-7-5"></a></span>
-<span id="cb7-6"><a href="#cb7-6" tabindex="-1" aria-label="code-block-7-6"></a>list2  <span class="op">=</span> list1</span>
-<span id="cb7-7"><a href="#cb7-7" tabindex="-1" aria-label="code-block-7-7"></a>tuple2 <span class="op">=</span> tuple1</span>
-<span id="cb7-8"><a href="#cb7-8" tabindex="-1" aria-label="code-block-7-8"></a></span>
-<span id="cb7-9"><a href="#cb7-9" tabindex="-1" aria-label="code-block-7-9"></a>list2  <span class="op">+=</span> [<span class="dv">30</span>]</span>
-<span id="cb7-10"><a href="#cb7-10" tabindex="-1" aria-label="code-block-7-10"></a>tuple2 <span class="op">+=</span> (<span class="dv">30</span>,)</span>
-<span id="cb7-11"><a href="#cb7-11" tabindex="-1" aria-label="code-block-7-11"></a></span>
-<span id="cb7-12"><a href="#cb7-12" tabindex="-1" aria-label="code-block-7-12"></a><span class="bu">print</span>(list2, tuple2)</span>
-<span id="cb7-13"><a href="#cb7-13" tabindex="-1" aria-label="code-block-7-13"></a><span class="co"># --- possible answers ---</span></span>
-<span id="cb7-14"><a href="#cb7-14" tabindex="-1" aria-label="code-block-7-14"></a><span class="co"># A) [10, 20] (10, 20)</span></span>
-<span id="cb7-15"><a href="#cb7-15" tabindex="-1" aria-label="code-block-7-15"></a><span class="co"># B) [10, 20, 30] (10, 20)</span></span>
-<span id="cb7-16"><a href="#cb7-16" tabindex="-1" aria-label="code-block-7-16"></a><span class="co"># C) [10, 20] (10, 20, 30)</span></span>
-<span id="cb7-17"><a href="#cb7-17" tabindex="-1" aria-label="code-block-7-17"></a><span class="co"># D) [10, 20, 30] (10, 20, 30)</span></span></code></pre>
+<span id="cb7-3"><a href="#cb7-3" tabindex="-1" aria-label="code-block-7-3"></a>a <span class="op">=</span> [<span class="dv">0</span>]</span>
+<span id="cb7-4"><a href="#cb7-4" tabindex="-1" aria-label="code-block-7-4"></a>b <span class="op">=</span> a</span>
+<span id="cb7-5"><a href="#cb7-5" tabindex="-1" aria-label="code-block-7-5"></a>b <span class="op">+=</span> [<span class="dv">1</span>]</span>
+<span id="cb7-6"><a href="#cb7-6" tabindex="-1" aria-label="code-block-7-6"></a>b.append(<span class="dv">2</span>)</span>
+<span id="cb7-7"><a href="#cb7-7" tabindex="-1" aria-label="code-block-7-7"></a>b <span class="op">=</span> b <span class="op">+</span> [<span class="dv">3</span>]</span>
+<span id="cb7-8"><a href="#cb7-8" tabindex="-1" aria-label="code-block-7-8"></a>b.extend([<span class="dv">4</span>])</span>
+<span id="cb7-9"><a href="#cb7-9" tabindex="-1" aria-label="code-block-7-9"></a></span>
+<span id="cb7-10"><a href="#cb7-10" tabindex="-1" aria-label="code-block-7-10"></a><span class="bu">print</span>(a)</span>
+<span id="cb7-11"><a href="#cb7-11" tabindex="-1" aria-label="code-block-7-11"></a><span class="co"># --- possible answers ---</span></span>
+<span id="cb7-12"><a href="#cb7-12" tabindex="-1" aria-label="code-block-7-12"></a><span class="co"># A) [0]</span></span>
+<span id="cb7-13"><a href="#cb7-13" tabindex="-1" aria-label="code-block-7-13"></a><span class="co"># B) [0, 1]</span></span>
+<span id="cb7-14"><a href="#cb7-14" tabindex="-1" aria-label="code-block-7-14"></a><span class="co"># C) [0, 1, 2]</span></span>
+<span id="cb7-15"><a href="#cb7-15" tabindex="-1" aria-label="code-block-7-15"></a><span class="co"># D) [0, 1, 2, 3]</span></span>
+<span id="cb7-16"><a href="#cb7-16" tabindex="-1" aria-label="code-block-7-16"></a><span class="co"># E) [0, 1, 2, 3, 4]</span></span></code></pre>
 </div>
 </div>
 </div>
@@ -647,13 +646,12 @@ it’s assigned to.</p>
 </button>
 <div id="collapseSolution4" class="accordion-collapse collapse" aria-labelledby="headingSolution4" data-bs-parent="#accordionSolution4">
 <div class="accordion-body">
-<ol start="4" style="list-style-type: upper-alpha"><li>[10, 20, 30] (10, 20, 30)</li>
+<ol start="3" style="list-style-type: upper-alpha"><li>[0, 1, 2]</li>
 </ol><p>run <a href="https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/mutability/challenge4.py&amp;play" class="external-link">MGWD</a></p>
 </div>
 </div>
 </div>
 </div>
-<p>TODO: assignment challenge</p>
 <div id="keypoints1" class="callout keypoints">
 <div class="callout-square">
 <i class="callout-icon" data-feather="key"></i>
@@ -661,14 +659,18 @@ it’s assigned to.</p>
 <h2 class="callout-header">Key Points</h2>
 <div class="callout-inner">
 <div class="callout-content">
-<ul><li>when changed, a value of mutable type mutates in place</li>
-<li>when changed, a value of immutable type does <strong>not</strong>
-mutate in place, instead it is copied so that its old value is
-preserved</li>
-<li>immutable types are: <code>bool</code>, <code>int</code>,
-<code>float</code>, <code>complex</code>, <code>str</code>,
-<code>tuple</code>, <code>frozenset</code>, <code>frozendict</code>,
-<code>bytes</code>, most other types are mutable types</li>
+<ul><li>when changed, a value of <strong>mutable</strong> type mutates in
+place, a value of <strong>immutable</strong> type does
+<strong>not</strong> mutate in place, instead it is copied so that its
+old value is preserved</li>
+<li>
+<strong>immutable</strong> types are: <code>bool</code>,
+<code>int</code>, <code>float</code>, <code>complex</code>,
+<code>str</code>, <code>tuple</code>, <code>frozenset</code>,
+<code>frozendict</code>, <code>bytes</code>, most other types are
+<strong>mutable</strong> types</li>
+<li>changing the value a variable reference might affect other
+variables, assigning a variable does not affect other variables</li>
 </ul></div>
 </div>
 </div>
