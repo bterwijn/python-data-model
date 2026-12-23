@@ -1,7 +1,7 @@
 # Output of this program?
 import copy
 
-a = [ [0] ]
+a = [[0]]
 c1 = a
 c2 = a.copy()
 c3 = copy.deepcopy(a)
