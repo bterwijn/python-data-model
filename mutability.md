@@ -46,7 +46,7 @@ mg.render(locals(), 'immutable2.png')
 |:--------------:|:--------------:|
 | immutable1.png | immutable2.png |
 
-Or see it in [Memory Graph Web Debugger](https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/mutability/immutable_wd.py&play).
+Or see it in [MGWD](https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/mutability/immutable_wd.py&play).
 
 
 ## Mutable Type
@@ -71,7 +71,7 @@ mg.render(locals(), 'mutable2.png')
 |:------------:|:------------:|
 | mutable1.png | mutable2.png |
 
-Or see it in [Memory Graph Web Debugger](https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/mutability/mutable_wd.py&play).
+Or see it in [MGWD](https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/mutability/mutable_wd.py&play).
 
 
 ## Why Mutable Types?
@@ -83,7 +83,7 @@ On the other hand, the immutable types `bool`, `int`, `float`, `complex` have ve
 
 ## Change vs Assignment
 
-TODO
+If two variables reference the same value of mutable type, then changing one variable changes the other. But, an assignment to one does **not** affect the other. An assignment, using a single `=` sign, simply just makes a variable reference the value it's assigned to.
 
 
 ``` python
@@ -109,7 +109,7 @@ mg.render(locals(), "assignment.png")
 ```
 ![mutable1.png](files/mutability/assignment.png)
 
-Or see it in [Memory Graph Web Debugger](https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/mutability/assignment_wd.py&play).
+Or see it in [MGWD](https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/mutability/assignment_wd.py&play).
 
 
 ::::::::::::::::::::::::::::::::::::: challenge
