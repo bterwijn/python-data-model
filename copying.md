@@ -27,7 +27,7 @@ import memory_graph as mg
 a = [ ]
 a.append( [1, 2] )
 a.append( [3, 4] )
-print(a)  # [ [1, 2], [3, 4] ]
+print(a)  # [[1, 2], [3, 4]]
 
 mg.render(locals(), "nested_list.png")
 ```
@@ -120,8 +120,47 @@ mg.render(locals(), "custom_copy.png")
 
 see it in [MGWD](https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/copying/custom_copy_wd.py&play)
 
+## Copying Immutable values
+
+Because values of immutable type get copied automatically when changed, there is no need to copy them beforehand. Therefore, shallow and deep copy are the same as assignment to save on the time needed to make the copy and the space (=memory) needed to store the values.
 
 
+``` python
+import memory_graph as mg
+import copy
+
+a = ((1, 2), (3, 4)) # nested immutable values
+c1 = a
+c2 = copy.copy(a)
+c3 = copy.deepcopy(a)
+
+mg.render(locals(), "copy_immutable.png")
+```
+![copy_immutable.png](files/copying/copy_immutable.png) |
+|:---------------:|
+| copy_immutable.png |
+
+see it in [MGWD](https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/copying/copy_immutable_wd.py&play)
+
+When copying a mix of values of mutable and immutable type, to save on time and space, a deep copy will try to copy as few values of immutable type as possible in order to copy each value of mutable type.
+
+
+``` python
+import memory_graph as mg
+import copy
+
+a = ((1, 2), (3, 4)) # nested immutable values
+c1 = a
+c2 = copy.copy(a)
+c3 = copy.deepcopy(a)
+
+mg.render(locals(), "copy_mix.png")
+```
+![copy_mix.png](files/copying/copy_mix.png) |
+|:---------------:|
+| copy_mix.png |
+
+see it in [MGWD](https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/copying/copy_mix_wd.py&play)
 
 ::::::::::::::::::::::::::::::::::::: challenge
 ## challenge1
