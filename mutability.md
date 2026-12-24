@@ -111,6 +111,7 @@ mg.render(locals(), "assignment.png")
 
 Or see it in [MGWD](https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/mutability/assignment_wd.py&play).
 
+So, `x += y` is not the same as `x = x + y` for an `x` of mutable type. For a value of immutable type it is the same, and some people **incorrectly** tend to extend this to mutables types.
 
 ::::::::::::::::::::::::::::::::::::: challenge
 ## challenge1
