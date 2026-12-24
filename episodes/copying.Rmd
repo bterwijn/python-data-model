@@ -65,8 +65,27 @@ Sometimes you need something in between a shallow and deep copy. In those cases 
 
 see it in [MGWD](https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/copying/custom_copy_wd.py&play)
 
+## Copying Immutable values
 
+Because values of immutable type get copied automatically when changed, there is no need to copy them beforehand. Therefore, shallow and deep copy are the same as assignment to save on the time needed to make the copy and the space (=memory) needed to store the values.
 
+```{python, file="files/copying/copy_immutable.py", eval=FALSE, python.reticulate=FALSE}
+```
+![copy_immutable.png](files/copying/copy_immutable.png) |
+|:---------------:|
+| copy_immutable.png |
+
+see it in [MGWD](https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/copying/copy_immutable_wd.py&play)
+
+When copying a mix of values of mutable and immutable type, to save on time and space, a deep copy will try to copy as few values of immutable type as possible in order to copy each value of mutable type.
+
+```{python, file="files/copying/copy_mix.py", eval=FALSE, python.reticulate=FALSE}
+```
+![copy_mix.png](files/copying/copy_mix.png) |
+|:---------------:|
+| copy_mix.png |
+
+see it in [MGWD](https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/copying/copy_mix_wd.py&play)
 
 ::::::::::::::::::::::::::::::::::::: challenge
 ## challenge1
