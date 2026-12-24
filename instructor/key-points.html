@@ -395,7 +395,23 @@ arguments</li>
 <li>a function can give its result by returning, modifying in place, or
 both</li>
 </ul></section><section id="copying"><h2 class="section-heading"><a href="copying.html">CopyingShallow vs Deep Copy<a class="anchor" aria-label="anchor" href="#shallow-vs-deep-copy"></a></a></h2>
-<hr class="half-width"></section>
+<hr class="half-width">
+<ul>
+<li>
+<strong>assignment</strong>: nothing is copied, all the values are
+shared</li>
+<li>
+<strong>shallow copy</strong>: only the first value is copied, all
+the nested values are shared</li>
+<li>
+<strong>deep copy</strong>: all the values are copied, nothing is
+shared</li>
+<li>
+<strong>custom copy</strong>: you decide what is copied and
+shared</li>
+<li>a value of immuable type is only copied when it has nested values of
+mutable type that need to be copied</li>
+</ul></section>
 </div>
     </main>
 </div>
