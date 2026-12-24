@@ -149,7 +149,7 @@ When copying a mix of values of mutable and immutable type, to save on time and 
 import memory_graph as mg
 import copy
 
-a = ((1, 2), (3, 4)) # nested immutable values
+a = ((1, 2), [3, 4]) # nested immutable and mutable values
 c1 = a
 c2 = copy.copy(a)
 c3 = copy.deepcopy(a)
@@ -327,11 +327,42 @@ run [MGWD](https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/b
 :::::::::::::::::::::::::::::::::
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
-<!--
-::::::::::::::::::::::::::::::::::::: keypoints
-- variables are names that reference a value
-- multiple variables can reference the same value and share it (aliasing)
-- a memory graph can help us understand what data is shared
-- the Memory Graph Web Debugger (MGDB) shows the memory graph at each step of program execution
+::::::::::::::::::::::::::::::::::::: challenge
+## challenge6
+
+``` python
+# Output of this program?
+import copy
+
+a = (0, )
+b = [a]
+c1 = b
+c2 = b.copy()
+c3 = copy.deepcopy(b)
+
+c1[0] += (1, )
+c2[0] += (2, )
+c3[0] += (3, )
+
+print(b)
+# --- possible answers ---
+# A) [(0, )]
+# B) [(0, 1)]
+# C) [(0, 1, 2)]
+# D) [(0, 1, 2, 3)]
+```
+:::::::::::::::::::::::: solution
+B) [(0, 1)]
+
+run [MGWD](https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/copying/challenge6.py&play)
+:::::::::::::::::::::::::::::::::
 ::::::::::::::::::::::::::::::::::::::::::::::::
--->
+
+
+::::::::::::::::::::::::::::::::::::: keypoints
+- **assignment**: nothing is copied, all the values are shared
+- **shallow copy**: only the first value is copied, all the nested values are shared
+- **deep copy**: all the values are copied, nothing is shared
+- **custom copy**: you decide what is copied and shared
+- a value of immuable type is only copied when it has nested values of mutable type that need to be copied
+::::::::::::::::::::::::::::::::::::::::::::::::
