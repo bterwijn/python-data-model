@@ -1,0 +1,2 @@
+search list, count: 100000 time: 34.269134521484375
+search set,  count: 100000 time: 0.007456064224243164
