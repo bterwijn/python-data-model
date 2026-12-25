@@ -71,6 +71,7 @@ episodes:
 - mutability.Rmd
 - functions.Rmd
 - copying.Rmd
+- hashability.Rmd
 
 # Information for Learners
 learners: 
