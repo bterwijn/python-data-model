@@ -463,7 +463,9 @@ values stored at this index.</p>
 multiple values can be stored at the same index, but we only need to
 search through a small number of values.</p>
 <figure><img src="files/hashability/search_set.png" alt="search_set.png" class="figure mx-auto d-block"><div class="figcaption">search_set.png</div>
-</figure><p>A set does this hashing when adding and searching automatically, but
+</figure><p>Because if this hashing a set can not hold duplicate values and the
+order in which values are added is lost.</p>
+<p>A set does this hashing when adding and searching automatically, but
 it keeps the details of its implementation hidden. See a Data Structures
 and Algorithms (DSA) course for more information about hashing and data
 structures like (hash) sets. Hashing allows for fast set operations even
@@ -572,6 +574,10 @@ correspondig keys. The other set operators are not available.</p>
 <span id="cb11-5"><a href="#cb11-5" tabindex="-1" aria-label="code-block-11-5"></a><span class="bu">print</span>( a <span class="op">|</span> b )  <span class="co"># union: {1: 'a', 2: 'bb', 3: 'cc', 4: 'dd'}</span></span>
 <span id="cb11-6"><a href="#cb11-6" tabindex="-1" aria-label="code-block-11-6"></a><span class="bu">print</span>( b <span class="op">|</span> a )  <span class="co"># union: {2: 'b', 3: 'c' , 4: 'dd', 1: 'a' }</span></span></code></pre>
 </div>
+<p>As with a set, a dict can not have duplicate keys, but the order in
+which elements are added is preserved, in contrast to a set. To preserve
+this order some extra memory is needed and the dictionary is a little
+bit slower than a set.</p>
 </div>
 <div class="section level2">
 <h2 id="why-immutable-types">Why Immutable Types?<a class="anchor" aria-label="anchor" href="#why-immutable-types"></a></h2>

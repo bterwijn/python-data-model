@@ -1836,7 +1836,7 @@ type.</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution1" aria-expanded="false" aria-controls="collapseSolution1">
   <h4 class="accordion-header" id="headingSolution1"> Show me the solution </h4>
 </button>
-<div id="collapseSolution1" class="accordion-collapse collapse" data-bs-parent="#accordionSolution1" aria-labelledby="headingSolution1">
+<div id="collapseSolution1" class="accordion-collapse collapse" aria-labelledby="headingSolution1" data-bs-parent="#accordionSolution1">
 <div class="accordion-body">
 <ol start="3" style="list-style-type: upper-alpha">
 <li>[[0, 1, 2]]</li>
@@ -1891,7 +1891,7 @@ type.</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution2" aria-expanded="false" aria-controls="collapseSolution2">
   <h4 class="accordion-header" id="headingSolution2"> Show me the solution </h4>
 </button>
-<div id="collapseSolution2" class="accordion-collapse collapse" data-bs-parent="#accordionSolution2" aria-labelledby="headingSolution2">
+<div id="collapseSolution2" class="accordion-collapse collapse" aria-labelledby="headingSolution2" data-bs-parent="#accordionSolution2">
 <div class="accordion-body">
 <ol start="4" style="list-style-type: upper-alpha">
 <li>[[0, 1, 2, 3, 4, 5]]</li>
@@ -1939,7 +1939,7 @@ type.</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution3" aria-expanded="false" aria-controls="collapseSolution3">
   <h4 class="accordion-header" id="headingSolution3"> Show me the solution </h4>
 </button>
-<div id="collapseSolution3" class="accordion-collapse collapse" data-bs-parent="#accordionSolution3" aria-labelledby="headingSolution3">
+<div id="collapseSolution3" class="accordion-collapse collapse" aria-labelledby="headingSolution3" data-bs-parent="#accordionSolution3">
 <div class="accordion-body">
 <ol start="3" style="list-style-type: upper-alpha">
 <li>[[0, 1, 2]]</li>
@@ -1992,7 +1992,7 @@ type.</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution4" aria-expanded="false" aria-controls="collapseSolution4">
   <h4 class="accordion-header" id="headingSolution4"> Show me the solution </h4>
 </button>
-<div id="collapseSolution4" class="accordion-collapse collapse" data-bs-parent="#accordionSolution4" aria-labelledby="headingSolution4">
+<div id="collapseSolution4" class="accordion-collapse collapse" aria-labelledby="headingSolution4" data-bs-parent="#accordionSolution4">
 <div class="accordion-body">
 <ol start="3" style="list-style-type: upper-alpha">
 <li>[[0, 1, 2], 1]</li>
@@ -2043,7 +2043,7 @@ type.</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution5" aria-expanded="false" aria-controls="collapseSolution5">
   <h4 class="accordion-header" id="headingSolution5"> Show me the solution </h4>
 </button>
-<div id="collapseSolution5" class="accordion-collapse collapse" data-bs-parent="#accordionSolution5" aria-labelledby="headingSolution5">
+<div id="collapseSolution5" class="accordion-collapse collapse" aria-labelledby="headingSolution5" data-bs-parent="#accordionSolution5">
 <div class="accordion-body">
 <ol start="4" style="list-style-type: upper-alpha">
 <li>[[0], [0], [0, 3]]</li>
@@ -2092,7 +2092,7 @@ type.</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution6" aria-expanded="false" aria-controls="collapseSolution6">
   <h4 class="accordion-header" id="headingSolution6"> Show me the solution </h4>
 </button>
-<div id="collapseSolution6" class="accordion-collapse collapse" data-bs-parent="#accordionSolution6" aria-labelledby="headingSolution6">
+<div id="collapseSolution6" class="accordion-collapse collapse" aria-labelledby="headingSolution6" data-bs-parent="#accordionSolution6">
 <div class="accordion-body">
 <ol start="2" style="list-style-type: upper-alpha">
 <li>[(0, 1)]</li>
@@ -2266,7 +2266,9 @@ values stored at this index.</p>
 multiple values can be stored at the same index, but we only need to
 search through a small number of values.</p>
 <figure><img src="../files/hashability/search_set.png" alt="search_set.png" class="figure mx-auto d-block"><div class="figcaption">search_set.png</div>
-</figure><p>A set does this hashing when adding and searching automatically, but
+</figure><p>Because if this hashing a set can not hold duplicate values and the
+order in which values are added is lost.</p>
+<p>A set does this hashing when adding and searching automatically, but
 it keeps the details of its implementation hidden. See a Data Structures
 and Algorithms (DSA) course for more information about hashing and data
 structures like (hash) sets. Hashing allows for fast set operations even
@@ -2379,6 +2381,10 @@ correspondig keys. The other set operators are not available.</p>
 <span id="cb11-5"><a href="#cb11-5" tabindex="-1" aria-label="code-block-11-5"></a><span class="bu">print</span>( a <span class="op">|</span> b )  <span class="co"># union: {1: 'a', 2: 'bb', 3: 'cc', 4: 'dd'}</span></span>
 <span id="cb11-6"><a href="#cb11-6" tabindex="-1" aria-label="code-block-11-6"></a><span class="bu">print</span>( b <span class="op">|</span> a )  <span class="co"># union: {2: 'b', 3: 'c' , 4: 'dd', 1: 'a' }</span></span></code></pre>
 </div>
+<p>As with a set, a dict can not have duplicate keys, but the order in
+which elements are added is preserved, in contrast to a set. To preserve
+this order some extra memory is needed and the dictionary is a little
+bit slower than a set.</p>
 </div>
 <div class="section level2">
 <h2 id="why-immutable-types">Why Immutable Types?<a class="anchor" aria-label="anchor" href="#why-immutable-types"></a>
