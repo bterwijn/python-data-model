@@ -10,7 +10,7 @@ def to_immutable(obj):
     else:
         raise TypeError(f"Unsupported type: {type(obj)}")
 
-def to_mutable(obj):
+def from_immutable(obj):
     if isinstance(obj, tuple):
         return list(obj)
     elif isinstance(obj, frozenset):
@@ -30,5 +30,5 @@ myset.add(to_immutable(st))
 myset.add(to_immutable(dct))
 
 for i in myset:
-    x = to_mutable(i)  # optionally convert back to mutable type
+    x = from_immutable(i)  # optionally convert back to mutable type
     print(type(x), x)

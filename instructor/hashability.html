@@ -356,7 +356,7 @@
 <div class="card-body">
 <div class="inner">
 <h3 class="card-title">Questions</h3>
-<ul><li>Why are <code>set</code> and <code>dict</code> fast?</li>
+<ul><li>Why can only values of immutable type be added to a set?</li>
 </ul></div>
 </div>
 </div>
@@ -465,8 +465,13 @@ values stored at this index.</p>
 multiple values can be stored at the same index, but we only need to
 search through a small number of values.</p>
 <figure><img src="../files/hashability/search_set.png" alt="search_set.png" class="figure mx-auto d-block"><div class="figcaption">search_set.png</div>
-</figure><p>A set does this hashing when adding and searching automatically.</p>
-</div>
+</figure><p>A set does this hashing when adding and searching automatically, but
+it keeps the details of its implementation hidden. See a Data Structures
+and Algorithms (DSA) course for more information about hashing and data
+structures like (hash) sets. Hashing allows for fast set operations even
+on large sets.</p>
+<figure><img src="../files/hashability/set_operations.png" alt="set_operations.png" class="figure mx-auto d-block"><div class="figcaption">set_operations.png</div>
+</figure></div>
 <div class="section level2">
 <h2 id="adding-a-list-to-a-set">Adding a list to a set<a class="anchor" aria-label="anchor" href="#adding-a-list-to-a-set"></a></h2>
 <p>However, when we try to add a list to a set we run into an
@@ -510,7 +515,7 @@ them to an immutable type:</p>
 <span id="cb8-10"><a href="#cb8-10" tabindex="-1" aria-label="code-block-8-10"></a>    <span class="cf">else</span>:</span>
 <span id="cb8-11"><a href="#cb8-11" tabindex="-1" aria-label="code-block-8-11"></a>        <span class="cf">raise</span> <span class="pp">TypeError</span>(<span class="ss">f"Unsupported type: </span><span class="sc">{</span><span class="bu">type</span>(obj)<span class="sc">}</span><span class="ss">"</span>)</span>
 <span id="cb8-12"><a href="#cb8-12" tabindex="-1" aria-label="code-block-8-12"></a></span>
-<span id="cb8-13"><a href="#cb8-13" tabindex="-1" aria-label="code-block-8-13"></a><span class="kw">def</span> to_mutable(obj):</span>
+<span id="cb8-13"><a href="#cb8-13" tabindex="-1" aria-label="code-block-8-13"></a><span class="kw">def</span> from_immutable(obj):</span>
 <span id="cb8-14"><a href="#cb8-14" tabindex="-1" aria-label="code-block-8-14"></a>    <span class="cf">if</span> <span class="bu">isinstance</span>(obj, <span class="bu">tuple</span>):</span>
 <span id="cb8-15"><a href="#cb8-15" tabindex="-1" aria-label="code-block-8-15"></a>        <span class="cf">return</span> <span class="bu">list</span>(obj)</span>
 <span id="cb8-16"><a href="#cb8-16" tabindex="-1" aria-label="code-block-8-16"></a>    <span class="cf">elif</span> <span class="bu">isinstance</span>(obj, <span class="bu">frozenset</span>):</span>
@@ -530,7 +535,7 @@ them to an immutable type:</p>
 <span id="cb8-30"><a href="#cb8-30" tabindex="-1" aria-label="code-block-8-30"></a>myset.add(to_immutable(dct))</span>
 <span id="cb8-31"><a href="#cb8-31" tabindex="-1" aria-label="code-block-8-31"></a></span>
 <span id="cb8-32"><a href="#cb8-32" tabindex="-1" aria-label="code-block-8-32"></a><span class="cf">for</span> i <span class="kw">in</span> myset:</span>
-<span id="cb8-33"><a href="#cb8-33" tabindex="-1" aria-label="code-block-8-33"></a>    x <span class="op">=</span> to_mutable(i)  <span class="co"># optionally convert back to mutable type</span></span>
+<span id="cb8-33"><a href="#cb8-33" tabindex="-1" aria-label="code-block-8-33"></a>    x <span class="op">=</span> from_immutable(i)  <span class="co"># optionally convert back to mutable type</span></span>
 <span id="cb8-34"><a href="#cb8-34" tabindex="-1" aria-label="code-block-8-34"></a>    <span class="bu">print</span>(<span class="bu">type</span>(x), x)</span></code></pre>
 </div>
 <pre class="text"><code>&lt;class 'set'&gt; {1, 2, 3}
@@ -539,9 +544,9 @@ them to an immutable type:</p>
 </div>
 <div class="section level2">
 <h2 id="dictionary">Dictionary<a class="anchor" aria-label="anchor" href="#dictionary"></a></h2>
-<p>Just like a set, a dictionary uses hashing to quickly search
-elements. An element of a dictionary is a key-value pair. You search for
-a key and get access to the associated value.</p>
+<p>Just like a set, a dictionary uses hashing to store and quickly
+search elements. An element of a dictionary is a key-value pair. You
+search for a key and get access to its associated value.</p>
 </div>
 <div class="section level2">
 <h2 id="why-immutable-types">Why Immutable Types?<a class="anchor" aria-label="anchor" href="#why-immutable-types"></a></h2>
