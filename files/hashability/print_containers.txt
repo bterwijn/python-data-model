@@ -1,2 +1,2 @@
-mylist=['bvqzwtxwcx', 'kdjrwulvub', 'vvkjypvwva', 'ncffhkauap']
-myset={'kdjrwulvub', 'ncffhkauap', 'vvkjypvwva', 'bvqzwtxwcx'}
+mylist=['mynbi', 'qpmzj', 'plsgq', 'ejeyd', 'tzirw', 'ztejd']
+myset={'tzirw', 'mynbi', 'ztejd', 'plsgq', 'qpmzj', 'ejeyd'}

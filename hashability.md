@@ -24,8 +24,9 @@ Searching is a `set` is much faster than searching in a `list`. Lets look at fil
 ``` python
 import string
 import random
+random.seed(0)  # same random values each run
 
-def random_str(k=10):
+def random_str(k=5):
     letters = string.ascii_lowercase
     return ''.join(random.choice(letters) for _ in range(k))
 
@@ -41,15 +42,15 @@ Here we create and print `mylist` and `myset` of length `N=4`.
 ``` python
 import mycontainers
 
-N = 4
+N = 6
 mylist, myset = mycontainers.create_containers(N)
 print(f'{mylist=}')
 print(f'{myset=}')
 ```
 
 ``` text
-mylist=['bvqzwtxwcx', 'kdjrwulvub', 'vvkjypvwva', 'ncffhkauap']
-myset={'kdjrwulvub', 'ncffhkauap', 'vvkjypvwva', 'bvqzwtxwcx'}
+mylist=['mynbi', 'qpmzj', 'plsgq', 'ejeyd', 'tzirw', 'ztejd']
+myset={'tzirw', 'mynbi', 'ztejd', 'plsgq', 'qpmzj', 'ejeyd'}
 ```
 
 If we create `mylist` and `myset` of length `N=100000` and measure the time it takes to search each element in, we see that searching in a set is about 4500 times faster on average.
@@ -78,11 +79,111 @@ print(f"search set,  count: {count} time: {time.time() - start}")
 ```
 
 ``` text
-search list, count: 100000 time: 34.269134521484375
-search set,  count: 100000 time: 0.007456064224243164
+search list, count: 100000 time: 36.49775004386902
+search set,  count: 99576 time: 0.007670879364013672
 ```
 
+## Searching in list
 
+Searching for exmaple "ztejd" in this list of length `N=10` starts with comparing with the value at index 0 and repeatedly increasing the index by 1 until the value is found or the end of the list is reached. This is slow when the list is large because it takes on average `N/2` comparisons when the value is present and `N` comparisons when the value is not present. 
+
+![search_list.png](files/hashability/search_list.png)
+
+## Searching in set
+
+Searching in a set is much faster because a set stores each value at the index equal to the hash of each value modulo its size.
+
+```python
+print( hash("ztejd") )     # -4024744093399775545
+print( hash("ztejd") % N)  # 5
+```
+
+So the "ztejd" value get stored at index 5. If we later search this value we again compute this index and only have to compare with the values stored at this index.
+
+![search_set_one.png](files/hashability/search_set_one.png)
+
+If we add all `N=10` values to the set we see that multiple values can be stored at the same index, but we only need to search through a small number of values.
+
+![search_set.png](files/hashability/search_set.png)
+
+A set does this hashing when adding and searching automatically.
+
+## Adding a list to a set
+
+However, when we try to add a list to a set we run into an exception.
+
+
+``` python
+
+myset = set()  # empty set
+lst = [1, 2, 3]
+
+try:
+    myset.add(lst)  # add a list to a set?
+except TypeError as e:
+    print(f'Error: {e}')  # Error: unhashable type: 'list'
+```
+
+Because a list is an mutable value it can be changed via the `lst` reference **after** adding it to the set. Changing the list value without the set knowing, would change its hash value and therefore the list value would be at the wrong index and will no longer be found in the set.
+
+![figure_list_in_set.png](files/hashability/figure_list_in_set.png)
+
+For this reason Python does not not define a hash function for mutable types. If you do want to add mutable values to a set, convert them to an immutable type:
+
+- list -> tuple
+- set -> frozenset
+- dict -> frozendict
+
+
+``` python
+from frozendict import frozendict
+
+def to_immutable(obj):
+    if isinstance(obj, list):
+        return tuple(obj)
+    elif isinstance(obj, set):
+        return frozenset(obj)
+    elif isinstance(obj, dict):
+        return frozendict(obj)
+    else:
+        raise TypeError(f"Unsupported type: {type(obj)}")
+
+def to_mutable(obj):
+    if isinstance(obj, tuple):
+        return list(obj)
+    elif isinstance(obj, frozenset):
+        return set(obj)
+    elif isinstance(obj, frozendict):
+        return dict(obj)
+    else:
+        raise TypeError(f"Unsupported type: {type(obj)}")
+
+myset = set()  # empty set
+lst = [1, 2, 3]
+st = {1, 2 ,3}
+dct = {1: 'a', 2: 'b', 3: 'c'}
+
+myset.add(to_immutable(lst))  # covert to immutable type
+myset.add(to_immutable(st))
+myset.add(to_immutable(dct))
+
+for i in myset:
+    x = to_mutable(i)  # optionally convert back to mutable type
+    print(type(x), x)
+```
+
+``` text
+<class 'set'> {1, 2, 3}
+<class 'list'> [1, 2, 3]
+<class 'dict'> {1: 'a', 2: 'b', 3: 'c'}
+```
+## Dictionary
+
+Just like a set, a dictionary uses hashing to quickly search elements. An element of a dictionary is a key-value pair. You search for a key and get access to the associated value.
+
+## Why Immutable Types?
+
+Why does Python have immutable types? Because values of immutable type can safely be stored in a set and dictionary. If a reference is used to change a value after adding it, the original value is preserved so the set or dict can still find it. 
 
 <!--
 ::::::::::::::::::::::::::::::::::::: challenge
