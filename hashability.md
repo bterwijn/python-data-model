@@ -106,6 +106,8 @@ If we add all `N=10` values to the set we see that multiple values can be stored
 
 ![search_set.png](files/hashability/search_set.png)
 
+Because if this hashing a set can not hold duplicate values and the order in which values are added is lost.
+
 A set does this hashing when adding and searching automatically, but it keeps the details of its implementation hidden. See a Data Structures and Algorithms (DSA) course for more information about hashing and data structures like (hash) sets. 
 Hashing allows for fast set operations even on large sets.
 
@@ -207,6 +209,8 @@ b = {2: 'bb', 3: 'cc', 4: 'dd'}
 print( a | b )  # union: {1: 'a', 2: 'bb', 3: 'cc', 4: 'dd'}
 print( b | a )  # union: {2: 'b', 3: 'c' , 4: 'dd', 1: 'a' }
 ```
+
+As with a set, a dict can not have duplicate keys, but the order in which elements are added is preserved, in contrast to a set. To preserve this order some extra memory is needed and the dictionary is a little bit slower than a set.
 
 ## Why Immutable Types?
 
