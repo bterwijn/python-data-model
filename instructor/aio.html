@@ -982,7 +982,7 @@ this to mutables types.</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution1" aria-expanded="false" aria-controls="collapseSolution1">
   <h4 class="accordion-header" id="headingSolution1"> Show me the solution </h4>
 </button>
-<div id="collapseSolution1" class="accordion-collapse collapse" aria-labelledby="headingSolution1" data-bs-parent="#accordionSolution1">
+<div id="collapseSolution1" class="accordion-collapse collapse" data-bs-parent="#accordionSolution1" aria-labelledby="headingSolution1">
 <div class="accordion-body">
 <ol start="2" style="list-style-type: upper-alpha">
 <li>[10, 20, 30] (10, 20)</li>
@@ -1034,7 +1034,7 @@ this to mutables types.</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution2" aria-expanded="false" aria-controls="collapseSolution2">
   <h4 class="accordion-header" id="headingSolution2"> Show me the solution </h4>
 </button>
-<div id="collapseSolution2" class="accordion-collapse collapse" aria-labelledby="headingSolution2" data-bs-parent="#accordionSolution2">
+<div id="collapseSolution2" class="accordion-collapse collapse" data-bs-parent="#accordionSolution2" aria-labelledby="headingSolution2">
 <div class="accordion-body">
 <ol start="3" style="list-style-type: upper-alpha">
 <li>10 {10, 20} 10 {10: ‘10’, 20: ‘20’}</li>
@@ -1085,7 +1085,7 @@ this to mutables types.</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution3" aria-expanded="false" aria-controls="collapseSolution3">
   <h4 class="accordion-header" id="headingSolution3"> Show me the solution </h4>
 </button>
-<div id="collapseSolution3" class="accordion-collapse collapse" aria-labelledby="headingSolution3" data-bs-parent="#accordionSolution3">
+<div id="collapseSolution3" class="accordion-collapse collapse" data-bs-parent="#accordionSolution3" aria-labelledby="headingSolution3">
 <div class="accordion-body">
 <ol style="list-style-type: upper-alpha">
 <li>[10, 20] (10,) {10, 20} frozenset({10})</li>
@@ -1131,7 +1131,7 @@ this to mutables types.</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution4" aria-expanded="false" aria-controls="collapseSolution4">
   <h4 class="accordion-header" id="headingSolution4"> Show me the solution </h4>
 </button>
-<div id="collapseSolution4" class="accordion-collapse collapse" aria-labelledby="headingSolution4" data-bs-parent="#accordionSolution4">
+<div id="collapseSolution4" class="accordion-collapse collapse" data-bs-parent="#accordionSolution4" aria-labelledby="headingSolution4">
 <div class="accordion-body">
 <ol start="3" style="list-style-type: upper-alpha">
 <li>[0, 1, 2]</li>
@@ -2313,8 +2313,8 @@ value and therefore the list value would be at the wrong index and will
 no longer be found in the set.</p>
 <figure><img src="../files/hashability/figure_list_in_set.png" alt="figure_list_in_set.png" class="figure mx-auto d-block"><div class="figcaption">figure_list_in_set.png</div>
 </figure><p>For this reason Python does not not define a hash function for
-mutable types. If you do want to add mutable values to a set, convert
-them to an immutable type:</p>
+mutable types like a list. If you do want to add mutable values to a
+set, first convert them to an immutable type:</p>
 <ul>
 <li>list -&gt; tuple</li>
 <li>set -&gt; frozenset</li>
@@ -2375,16 +2375,16 @@ correspondig keys. The other set operators are not available.</p>
 <h3 class="code-label">PYTHON<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
 </h3>
 <pre class="sourceCode python" tabindex="0"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" tabindex="-1" aria-label="code-block-11-1"></a></span>
-<span id="cb11-2"><a href="#cb11-2" tabindex="-1" aria-label="code-block-11-2"></a>a <span class="op">=</span> {<span class="dv">1</span>: <span class="st">'a'</span> , <span class="dv">2</span>: <span class="st">'b'</span> , <span class="dv">3</span>: <span class="st">'c'</span>}</span>
+<span id="cb11-2"><a href="#cb11-2" tabindex="-1" aria-label="code-block-11-2"></a>a <span class="op">=</span> {<span class="dv">1</span>: <span class="st">'a'</span> , <span class="dv">2</span>: <span class="st">'b'</span> , <span class="dv">3</span>: <span class="st">'c'</span> }</span>
 <span id="cb11-3"><a href="#cb11-3" tabindex="-1" aria-label="code-block-11-3"></a>b <span class="op">=</span> {<span class="dv">2</span>: <span class="st">'bb'</span>, <span class="dv">3</span>: <span class="st">'cc'</span>, <span class="dv">4</span>: <span class="st">'dd'</span>}</span>
 <span id="cb11-4"><a href="#cb11-4" tabindex="-1" aria-label="code-block-11-4"></a></span>
 <span id="cb11-5"><a href="#cb11-5" tabindex="-1" aria-label="code-block-11-5"></a><span class="bu">print</span>( a <span class="op">|</span> b )  <span class="co"># union: {1: 'a', 2: 'bb', 3: 'cc', 4: 'dd'}</span></span>
 <span id="cb11-6"><a href="#cb11-6" tabindex="-1" aria-label="code-block-11-6"></a><span class="bu">print</span>( b <span class="op">|</span> a )  <span class="co"># union: {2: 'b', 3: 'c' , 4: 'dd', 1: 'a' }</span></span></code></pre>
 </div>
 <p>As with a set, a dict can not have duplicate keys, but the order in
-which elements are added is preserved, in contrast to a set. To preserve
-this order some extra memory is needed and the dictionary is a little
-bit slower than a set.</p>
+which elements are added is preserved in contrast to a set. To preserve
+this order some extra memory is needed and adding and removing from a
+dictionary is slightly slower than a set.</p>
 </div>
 <div class="section level2">
 <h2 id="why-immutable-types">Why Immutable Types?<a class="anchor" aria-label="anchor" href="#why-immutable-types"></a>

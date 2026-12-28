@@ -511,8 +511,8 @@ value and therefore the list value would be at the wrong index and will
 no longer be found in the set.</p>
 <figure><img src="../files/hashability/figure_list_in_set.png" alt="figure_list_in_set.png" class="figure mx-auto d-block"><div class="figcaption">figure_list_in_set.png</div>
 </figure><p>For this reason Python does not not define a hash function for
-mutable types. If you do want to add mutable values to a set, convert
-them to an immutable type:</p>
+mutable types like a list. If you do want to add mutable values to a
+set, first convert them to an immutable type:</p>
 <ul><li>list -&gt; tuple</li>
 <li>set -&gt; frozenset</li>
 <li>dict -&gt; frozendict</li>
@@ -570,16 +570,16 @@ correspondig keys. The other set operators are not available.</p>
 <h3 class="code-label">PYTHON<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
 </h3>
 <pre class="sourceCode python" tabindex="0"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" tabindex="-1" aria-label="code-block-11-1"></a></span>
-<span id="cb11-2"><a href="#cb11-2" tabindex="-1" aria-label="code-block-11-2"></a>a <span class="op">=</span> {<span class="dv">1</span>: <span class="st">'a'</span> , <span class="dv">2</span>: <span class="st">'b'</span> , <span class="dv">3</span>: <span class="st">'c'</span>}</span>
+<span id="cb11-2"><a href="#cb11-2" tabindex="-1" aria-label="code-block-11-2"></a>a <span class="op">=</span> {<span class="dv">1</span>: <span class="st">'a'</span> , <span class="dv">2</span>: <span class="st">'b'</span> , <span class="dv">3</span>: <span class="st">'c'</span> }</span>
 <span id="cb11-3"><a href="#cb11-3" tabindex="-1" aria-label="code-block-11-3"></a>b <span class="op">=</span> {<span class="dv">2</span>: <span class="st">'bb'</span>, <span class="dv">3</span>: <span class="st">'cc'</span>, <span class="dv">4</span>: <span class="st">'dd'</span>}</span>
 <span id="cb11-4"><a href="#cb11-4" tabindex="-1" aria-label="code-block-11-4"></a></span>
 <span id="cb11-5"><a href="#cb11-5" tabindex="-1" aria-label="code-block-11-5"></a><span class="bu">print</span>( a <span class="op">|</span> b )  <span class="co"># union: {1: 'a', 2: 'bb', 3: 'cc', 4: 'dd'}</span></span>
 <span id="cb11-6"><a href="#cb11-6" tabindex="-1" aria-label="code-block-11-6"></a><span class="bu">print</span>( b <span class="op">|</span> a )  <span class="co"># union: {2: 'b', 3: 'c' , 4: 'dd', 1: 'a' }</span></span></code></pre>
 </div>
 <p>As with a set, a dict can not have duplicate keys, but the order in
-which elements are added is preserved, in contrast to a set. To preserve
-this order some extra memory is needed and the dictionary is a little
-bit slower than a set.</p>
+which elements are added is preserved in contrast to a set. To preserve
+this order some extra memory is needed and adding and removing from a
+dictionary is slightly slower than a set.</p>
 </div>
 <div class="section level2">
 <h2 id="why-immutable-types">Why Immutable Types?<a class="anchor" aria-label="anchor" href="#why-immutable-types"></a></h2>
