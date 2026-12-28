@@ -111,6 +111,18 @@ Hashing allows for fast set operations even on large sets.
 
 ![set_operations.png](files/hashability/set_operations.png)
 
+``` python
+
+a = {1, 2, 3, 4}
+b = {3, 4, 5, 6}
+
+print( a | b )  # union:                {1, 2, 3, 4, 5, 6}
+print( a & b )  # intersection:         {3, 4}
+print( a - b )  # difference:           {1, 2}
+print( b - a )  # difference:           {5, 6}
+print( a ^ b )  # symmetric difference: {1, 2, 5, 6}
+```
+TODO: say something about |=, &|, -=, ^=
 
 ## Adding a list to a set
 
@@ -184,7 +196,17 @@ for i in myset:
 ## Dictionary
 
 Just like a set, a dictionary uses hashing to store and quickly search elements. An element of a dictionary is a key-value pair. You search for a key and get access to its associated value.
+The union operator is available for a dictionary where the values of the right-hand side overwrite the values of the left-hand side of the correspondig keys. The other set operators are not available.
 
+
+``` python
+
+a = {1: 'a' , 2: 'b' , 3: 'c'}
+b = {2: 'bb', 3: 'cc', 4: 'dd'}
+
+print( a | b )  # union: {1: 'a', 2: 'bb', 3: 'cc', 4: 'dd'}
+print( b | a )  # union: {2: 'b', 3: 'c' , 4: 'dd', 1: 'a' }
+```
 
 ## Why Immutable Types?
 
