@@ -37,7 +37,59 @@ If we create `mylist` and `myset` of length `N=100000` and measure the time it t
 ```{text, file="files/hashability/search_containers.txt", eval=FALSE, python.reticulate=FALSE}
 ```
 
+## Searching in list
 
+Searching for exmaple "ztejd" in this list of length `N=10` starts with comparing with the value at index 0 and repeatedly increasing the index by 1 until the value is found or the end of the list is reached. This is slow when the list is large because it takes on average `N/2` comparisons when the value is present and `N` comparisons when the value is not present. 
+
+![search_list.png](files/hashability/search_list.png)
+
+## Searching in set
+
+Searching in a set is much faster because a set stores each value at the index equal to the hash of each value modulo its size.
+
+```python
+print( hash("ztejd") )     # -4024744093399775545
+print( hash("ztejd") % N)  # 5
+```
+
+So the "ztejd" value get stored at index 5. If we later search this value we again compute this index and only have to compare with the values stored at this index.
+
+![search_set_one.png](files/hashability/search_set_one.png)
+
+If we add all `N=10` values to the set we see that multiple values can be stored at the same index, but we only need to search through a small number of values.
+
+![search_set.png](files/hashability/search_set.png)
+
+A set does this hashing when adding and searching automatically.
+
+## Adding a list to a set
+
+However, when we try to add a list to a set we run into an exception.
+
+```{python, file="files/hashability/list_in_set.py", eval=FALSE, python.reticulate=FALSE}
+```
+
+Because a list is an mutable value it can be changed via the `lst` reference **after** adding it to the set. Changing the list value without the set knowing, would change its hash value and therefore the list value would be at the wrong index and will no longer be found in the set.
+
+![figure_list_in_set.png](files/hashability/figure_list_in_set.png)
+
+For this reason Python does not not define a hash function for mutable types. If you do want to add mutable values to a set, convert them to an immutable type:
+
+- list -> tuple
+- set -> frozenset
+- dict -> frozendict
+
+```{python, file="files/hashability/mutable_in_set.py", eval=FALSE, python.reticulate=FALSE}
+```
+```{text, file="files/hashability/mutable_in_set.txt", eval=FALSE, python.reticulate=FALSE}
+```
+## Dictionary
+
+Just like a set, a dictionary uses hashing to quickly search elements. An element of a dictionary is a key-value pair. You search for a key and get access to the associated value.
+
+## Why Immutable Types?
+
+Why does Python have immutable types? Because values of immutable type can safely be stored in a set and dictionary. If a reference is used to change a value after adding it, the original value is preserved so the set or dict can still find it. 
 
 <!--
 ::::::::::::::::::::::::::::::::::::: challenge
