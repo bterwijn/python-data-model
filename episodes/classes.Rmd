@@ -16,8 +16,32 @@ exercises: 20
 
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
+## Classes are Mutable
+
+This Vector2D example shows an object of a class is mutable, as if two variables reference the same object, then changing one changes the other. 
+
+```{python, file="files/classes/vec.py", eval=FALSE, python.reticulate=FALSE}
+```
+
+| ![mutable1.png](files/classes/vec1.png) | ![mutable2.png](files/classes/vec2.png) |
+|:--------------:|:--------------:|
+| vec1.png | vec2.png |
+
+## Operators += and +
+
+Earlier we spoke about the difference for values of mutable type between `x += y` and `x = x + y`:
+
+```{python, file="files/classes/iadd_add.py", eval=FALSE, python.reticulate=FALSE}
+```
+
+If we define these two operators for our Vector2D class we have to use two different dunder methodes:
+
+- `__iadd__` for `+=` 
+- `__add__` for `+`
+
 ```{python, file="files/classes/vector2d.py", eval=FALSE, python.reticulate=FALSE}
 ```
+
 ```{python, file="files/classes/vector_id.py", eval=FALSE, python.reticulate=FALSE}
 ```
 ```{python, file="files/classes/vector_hash.py", eval=FALSE, python.reticulate=FALSE}

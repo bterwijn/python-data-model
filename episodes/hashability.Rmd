@@ -60,7 +60,10 @@ If we add all `N=10` values to the set we see that multiple values can be stored
 
 ![search_set.png](files/hashability/search_set.png)
 
-A set does this hashing when adding and searching automatically, but it keeps the details of its implementation hidden. See a Data Structures and Algorithms (DSA) course for more information about hashing and data structures like (hash) sets.
+A set does this hashing when adding and searching automatically, but it keeps the details of its implementation hidden. See a Data Structures and Algorithms (DSA) course for more information about hashing and data structures like (hash) sets. 
+Hashing allows for fast set operations even on large sets.
+
+![set_operations.png](files/hashability/set_operations.png)
 
 
 ## Adding a list to a set
@@ -87,6 +90,7 @@ For this reason Python does not not define a hash function for mutable types. If
 ## Dictionary
 
 Just like a set, a dictionary uses hashing to store and quickly search elements. An element of a dictionary is a key-value pair. You search for a key and get access to its associated value.
+
 
 ## Why Immutable Types?
 
