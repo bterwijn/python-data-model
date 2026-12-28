@@ -301,6 +301,18 @@
 </div>
 <!--/div.accordion-flush-->
 
+<div class="accordion accordion-flush" id="accordionFlush7">
+  <div class="accordion-item">
+    <div class="accordion-header" id="flush-heading7">
+        <a href="classes.html">6. Classes</a>
+    </div>
+<!--/div.accordion-header-->
+
+  </div>
+<!--/div.accordion-item-->
+</div>
+<!--/div.accordion-flush-->
+
                 </div>
               </div>
             </div>
@@ -2343,7 +2355,7 @@ a key and get access to the associated value.</p>
 type can safely be stored in a set and dictionary. If a reference is
 used to change a value after adding it, the original value is preserved
 so the set or dict can still find it.</p>
-<!--
+<p>TODO: challenge, keypoints <!--
 ::::::::::::::::::::::::::::::::::::: challenge
 ## challenge1
 
@@ -2382,13 +2394,86 @@ run [MGWD](https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/b
 - **custom copy**: you decide what is copied and shared
 - a value of immuable type is only copied when it has nested values of mutable type that need to be copied
 ::::::::::::::::::::::::::::::::::::::::::::::::
--->
+--></p>
 <!--
 Place links that you need to refer to multiple times across pages here. Delete
 any links that you are not going to use.
  -->
 </div>
-</div></section>
+</div></section><section id="aio-classes"><p>Content from <a href="classes.html">Classes</a></p>
+<hr>
+<p>Last updated on 2026-12-28 |
+
+        <a href="https://github.com/bterwijn/python-data-model/edit/main/episodes/classes.Rmd" class="external-link">Edit this page <i aria-hidden="true" data-feather="edit"></i></a></p>
+<p>Estimated time: <i aria-hidden="true" data-feather="clock"></i> 55 minutes</p>
+<div class="text-end">
+          <button role="button" aria-pressed="false" tabindex="0" id="expand-code" class="pull-right" data-expand="Expand All Solutions " data-collapse="Collapse All Solutions "> Expand All Solutions <i aria-hidden="true" data-feather="plus"></i></button>
+        </div>
+<div class="overview card">
+<h2 class="card-header">Overview</h2>
+<div class="row g-0">
+<div class="col-md-4">
+<div class="card-body">
+<div class="inner">
+<h3 class="card-title">Questions</h3>
+<ul>
+<li>TODO</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="col-md-8">
+<div class="card-body">
+<div class="inner bordered">
+<h3 class="card-title">Objectives</h3>
+<ul>
+<li>TODO</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</div>
+<p>TODO: challenge, keypoints <!--
+::::::::::::::::::::::::::::::::::::: challenge
+## challenge1
+
+``` python
+# Output of this program?
+import copy
+
+a = [[0]]
+c1 = a
+c2 = a.copy()
+c3 = copy.deepcopy(a)
+
+c1[0] += [1]
+c2[0] += [2]
+c3[0] += [3]
+
+print(a)
+# --- possible answers ---
+# A) [[0]]
+# B) [[0, 1]]
+# C) [[0, 1, 2]]
+# D) [[0, 1, 2, 3]]
+```
+:::::::::::::::::::::::: solution
+C) [[0, 1, 2]]
+
+run [MGWD](https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/copying/challenge1.py&play)
+:::::::::::::::::::::::::::::::::
+::::::::::::::::::::::::::::::::::::::::::::::::
+
+
+::::::::::::::::::::::::::::::::::::: keypoints
+- **assignment**: nothing is copied, all the values are shared
+- **shallow copy**: only the first value is copied, all the nested values are shared
+- **deep copy**: all the values are copied, nothing is shared
+- **custom copy**: you decide what is copied and shared
+- a value of immuable type is only copied when it has nested values of mutable type that need to be copied
+::::::::::::::::::::::::::::::::::::::::::::::::
+--></p></section>
 </div>
     </main>
 </div>
