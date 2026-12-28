@@ -16,8 +16,14 @@ exercises: 20
 
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
-
-
+```{python, file="files/classes/vector2d.py", eval=FALSE, python.reticulate=FALSE}
+```
+```{python, file="files/classes/vector_id.py", eval=FALSE, python.reticulate=FALSE}
+```
+```{python, file="files/classes/vector_hash.py", eval=FALSE, python.reticulate=FALSE}
+```
+```{python, file="files/classes/vector_immu.py", eval=FALSE, python.reticulate=FALSE}
+```
 
 TODO: challenge, keypoints
 <!--
