@@ -146,7 +146,7 @@ Because a list is an mutable value it can be changed via the `lst` reference **a
 
 ![figure_list_in_set.png](files/hashability/figure_list_in_set.png)
 
-For this reason Python does not not define a hash function for mutable types. If you do want to add mutable values to a set, convert them to an immutable type:
+For this reason Python does not not define a hash function for mutable types like a list. If you do want to add mutable values to a set, first convert them to an immutable type:
 
 - list -> tuple
 - set -> frozenset
@@ -203,14 +203,14 @@ The union operator is available for a dictionary where the values of the right-h
 
 ``` python
 
-a = {1: 'a' , 2: 'b' , 3: 'c'}
+a = {1: 'a' , 2: 'b' , 3: 'c' }
 b = {2: 'bb', 3: 'cc', 4: 'dd'}
 
 print( a | b )  # union: {1: 'a', 2: 'bb', 3: 'cc', 4: 'dd'}
 print( b | a )  # union: {2: 'b', 3: 'c' , 4: 'dd', 1: 'a' }
 ```
 
-As with a set, a dict can not have duplicate keys, but the order in which elements are added is preserved, in contrast to a set. To preserve this order some extra memory is needed and the dictionary is a little bit slower than a set.
+As with a set, a dict can not have duplicate keys, but the order in which elements are added is preserved in contrast to a set. To preserve this order some extra memory is needed and adding and removing from a dictionary is slightly slower than a set.
 
 ## Why Immutable Types?
 
