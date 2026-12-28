@@ -64,7 +64,9 @@ A set does this hashing when adding and searching automatically, but it keeps th
 Hashing allows for fast set operations even on large sets.
 
 ![set_operations.png](files/hashability/set_operations.png)
-
+```{python, file="files/hashability/set_operations.py", eval=FALSE, python.reticulate=FALSE}
+```
+TODO: say something about |=, &|, -=, ^=
 
 ## Adding a list to a set
 
@@ -90,7 +92,10 @@ For this reason Python does not not define a hash function for mutable types. If
 ## Dictionary
 
 Just like a set, a dictionary uses hashing to store and quickly search elements. An element of a dictionary is a key-value pair. You search for a key and get access to its associated value.
+The union operator is available for a dictionary where the values of the right-hand side overwrite the values of the left-hand side of the correspondig keys. The other set operators are not available.
 
+```{python, file="files/hashability/dict_operations.py", eval=FALSE, python.reticulate=FALSE}
+```
 
 ## Why Immutable Types?
 
