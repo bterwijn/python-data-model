@@ -1,7 +1,8 @@
 import string
 import random
+random.seed(0)  # same random values each run
 
-def random_str(k=10):
+def random_str(k=5):
     letters = string.ascii_lowercase
     return ''.join(random.choice(letters) for _ in range(k))
 

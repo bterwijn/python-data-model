@@ -326,7 +326,7 @@
       </div>
     </nav><main id="main-content" class="main-content"><div class="container lesson-content">
         <h1>Hashability</h1>
-        <p>Last updated on 2026-12-25 |
+        <p>Last updated on 2026-12-28 |
 
         <a href="https://github.com/bterwijn/python-data-model/edit/main/episodes/hashability.Rmd" class="external-link">Edit this page <i aria-hidden="true" data-feather="edit"></i></a></p>
 
@@ -372,15 +372,16 @@ in:</p>
 </h3>
 <pre class="sourceCode python" tabindex="0"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" tabindex="-1" aria-label="code-block-1-1"></a><span class="im">import</span> string</span>
 <span id="cb1-2"><a href="#cb1-2" tabindex="-1" aria-label="code-block-1-2"></a><span class="im">import</span> random</span>
-<span id="cb1-3"><a href="#cb1-3" tabindex="-1" aria-label="code-block-1-3"></a></span>
-<span id="cb1-4"><a href="#cb1-4" tabindex="-1" aria-label="code-block-1-4"></a><span class="kw">def</span> random_str(k<span class="op">=</span><span class="dv">10</span>):</span>
-<span id="cb1-5"><a href="#cb1-5" tabindex="-1" aria-label="code-block-1-5"></a>    letters <span class="op">=</span> string.ascii_lowercase</span>
-<span id="cb1-6"><a href="#cb1-6" tabindex="-1" aria-label="code-block-1-6"></a>    <span class="cf">return</span> <span class="st">''</span>.join(random.choice(letters) <span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(k))</span>
-<span id="cb1-7"><a href="#cb1-7" tabindex="-1" aria-label="code-block-1-7"></a></span>
-<span id="cb1-8"><a href="#cb1-8" tabindex="-1" aria-label="code-block-1-8"></a><span class="kw">def</span> create_containers(N):</span>
-<span id="cb1-9"><a href="#cb1-9" tabindex="-1" aria-label="code-block-1-9"></a>    mylist <span class="op">=</span> [random_str() <span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(N)] </span>
-<span id="cb1-10"><a href="#cb1-10" tabindex="-1" aria-label="code-block-1-10"></a>    myset  <span class="op">=</span> <span class="bu">set</span>(mylist)</span>
-<span id="cb1-11"><a href="#cb1-11" tabindex="-1" aria-label="code-block-1-11"></a>    <span class="cf">return</span> mylist, myset</span></code></pre>
+<span id="cb1-3"><a href="#cb1-3" tabindex="-1" aria-label="code-block-1-3"></a>random.seed(<span class="dv">0</span>)  <span class="co"># same random values each run</span></span>
+<span id="cb1-4"><a href="#cb1-4" tabindex="-1" aria-label="code-block-1-4"></a></span>
+<span id="cb1-5"><a href="#cb1-5" tabindex="-1" aria-label="code-block-1-5"></a><span class="kw">def</span> random_str(k<span class="op">=</span><span class="dv">5</span>):</span>
+<span id="cb1-6"><a href="#cb1-6" tabindex="-1" aria-label="code-block-1-6"></a>    letters <span class="op">=</span> string.ascii_lowercase</span>
+<span id="cb1-7"><a href="#cb1-7" tabindex="-1" aria-label="code-block-1-7"></a>    <span class="cf">return</span> <span class="st">''</span>.join(random.choice(letters) <span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(k))</span>
+<span id="cb1-8"><a href="#cb1-8" tabindex="-1" aria-label="code-block-1-8"></a></span>
+<span id="cb1-9"><a href="#cb1-9" tabindex="-1" aria-label="code-block-1-9"></a><span class="kw">def</span> create_containers(N):</span>
+<span id="cb1-10"><a href="#cb1-10" tabindex="-1" aria-label="code-block-1-10"></a>    mylist <span class="op">=</span> [random_str() <span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(N)] </span>
+<span id="cb1-11"><a href="#cb1-11" tabindex="-1" aria-label="code-block-1-11"></a>    myset  <span class="op">=</span> <span class="bu">set</span>(mylist)</span>
+<span id="cb1-12"><a href="#cb1-12" tabindex="-1" aria-label="code-block-1-12"></a>    <span class="cf">return</span> mylist, myset</span></code></pre>
 </div>
 <p>Here we create and print <code>mylist</code> and <code>myset</code>
 of length <code>N=4</code>.</p>
@@ -389,13 +390,13 @@ of length <code>N=4</code>.</p>
 </h3>
 <pre class="sourceCode python" tabindex="0"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" tabindex="-1" aria-label="code-block-2-1"></a><span class="im">import</span> mycontainers</span>
 <span id="cb2-2"><a href="#cb2-2" tabindex="-1" aria-label="code-block-2-2"></a></span>
-<span id="cb2-3"><a href="#cb2-3" tabindex="-1" aria-label="code-block-2-3"></a>N <span class="op">=</span> <span class="dv">4</span></span>
+<span id="cb2-3"><a href="#cb2-3" tabindex="-1" aria-label="code-block-2-3"></a>N <span class="op">=</span> <span class="dv">6</span></span>
 <span id="cb2-4"><a href="#cb2-4" tabindex="-1" aria-label="code-block-2-4"></a>mylist, myset <span class="op">=</span> mycontainers.create_containers(N)</span>
 <span id="cb2-5"><a href="#cb2-5" tabindex="-1" aria-label="code-block-2-5"></a><span class="bu">print</span>(<span class="ss">f'</span><span class="sc">{</span>mylist<span class="op">=</span><span class="sc">}</span><span class="ss">'</span>)</span>
 <span id="cb2-6"><a href="#cb2-6" tabindex="-1" aria-label="code-block-2-6"></a><span class="bu">print</span>(<span class="ss">f'</span><span class="sc">{</span>myset<span class="op">=</span><span class="sc">}</span><span class="ss">'</span>)</span></code></pre>
 </div>
-<pre class="text"><code>mylist=['bvqzwtxwcx', 'kdjrwulvub', 'vvkjypvwva', 'ncffhkauap']
-myset={'kdjrwulvub', 'ncffhkauap', 'vvkjypvwva', 'bvqzwtxwcx'}</code></pre>
+<pre class="text"><code>mylist=['mynbi', 'qpmzj', 'plsgq', 'ejeyd', 'tzirw', 'ztejd']
+myset={'tzirw', 'mynbi', 'ztejd', 'plsgq', 'qpmzj', 'ejeyd'}</code></pre>
 <p>If we create <code>mylist</code> and <code>myset</code> of length
 <code>N=100000</code> and measure the time it takes to search each
 element in, we see that searching in a set is about 4500 times faster on
@@ -423,8 +424,120 @@ average.</p>
 <span id="cb4-18"><a href="#cb4-18" tabindex="-1" aria-label="code-block-4-18"></a>        count <span class="op">+=</span> <span class="dv">1</span></span>
 <span id="cb4-19"><a href="#cb4-19" tabindex="-1" aria-label="code-block-4-19"></a><span class="bu">print</span>(<span class="ss">f"search set,  count: </span><span class="sc">{</span>count<span class="sc">}</span><span class="ss"> time: </span><span class="sc">{</span>time<span class="sc">.</span>time() <span class="op">-</span> start<span class="sc">}</span><span class="ss">"</span>)</span></code></pre>
 </div>
-<pre class="text"><code>search list, count: 100000 time: 34.269134521484375
-search set,  count: 100000 time: 0.007456064224243164</code></pre>
+<pre class="text"><code>search list, count: 100000 time: 36.49775004386902
+search set,  count: 99576 time: 0.007670879364013672</code></pre>
+<div class="section level2">
+<h2 id="searching-in-list">Searching in list<a class="anchor" aria-label="anchor" href="#searching-in-list"></a></h2>
+<p>Searching for exmaple “ztejd” in this list of length
+<code>N=10</code> starts with comparing with the value at index 0 and
+repeatedly increasing the index by 1 until the value is found or the end
+of the list is reached. This is slow when the list is large because it
+takes on average <code>N/2</code> comparisons when the value is present
+and <code>N</code> comparisons when the value is not present.</p>
+<figure><img src="files/hashability/search_list.png" alt="search_list.png" class="figure mx-auto d-block"><div class="figcaption">search_list.png</div>
+</figure></div>
+<div class="section level2">
+<h2 id="searching-in-set">Searching in set<a class="anchor" aria-label="anchor" href="#searching-in-set"></a></h2>
+<p>Searching in a set is much faster because a set stores each value at
+the index equal to the hash of each value modulo its size.</p>
+<div class="codewrapper sourceCode" id="cb6">
+<h3 class="code-label">PYTHON<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
+</h3>
+<pre class="sourceCode python" tabindex="0"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" tabindex="-1" aria-label="code-block-6-1"></a><span class="bu">print</span>( <span class="bu">hash</span>(<span class="st">"ztejd"</span>) )     <span class="co"># -4024744093399775545</span></span>
+<span id="cb6-2"><a href="#cb6-2" tabindex="-1" aria-label="code-block-6-2"></a><span class="bu">print</span>( <span class="bu">hash</span>(<span class="st">"ztejd"</span>) <span class="op">%</span> N)  <span class="co"># 5</span></span></code></pre>
+</div>
+<p>So the “ztejd” value get stored at index 5. If we later search this
+value we again compute this index and only have to compare with the
+values stored at this index.</p>
+<figure><img src="files/hashability/search_set_one.png" alt="search_set_one.png" class="figure mx-auto d-block"><div class="figcaption">search_set_one.png</div>
+</figure><p>If we add all <code>N=10</code> values to the set we see that
+multiple values can be stored at the same index, but we only need to
+search through a small number of values.</p>
+<figure><img src="files/hashability/search_set.png" alt="search_set.png" class="figure mx-auto d-block"><div class="figcaption">search_set.png</div>
+</figure><p>A set does this hashing when adding and searching automatically.</p>
+</div>
+<div class="section level2">
+<h2 id="adding-a-list-to-a-set">Adding a list to a set<a class="anchor" aria-label="anchor" href="#adding-a-list-to-a-set"></a></h2>
+<p>However, when we try to add a list to a set we run into an
+exception.</p>
+<div class="codewrapper sourceCode" id="cb7">
+<h3 class="code-label">PYTHON<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
+</h3>
+<pre class="sourceCode python" tabindex="0"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" tabindex="-1" aria-label="code-block-7-1"></a></span>
+<span id="cb7-2"><a href="#cb7-2" tabindex="-1" aria-label="code-block-7-2"></a>myset <span class="op">=</span> <span class="bu">set</span>()  <span class="co"># empty set</span></span>
+<span id="cb7-3"><a href="#cb7-3" tabindex="-1" aria-label="code-block-7-3"></a>lst <span class="op">=</span> [<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>]</span>
+<span id="cb7-4"><a href="#cb7-4" tabindex="-1" aria-label="code-block-7-4"></a></span>
+<span id="cb7-5"><a href="#cb7-5" tabindex="-1" aria-label="code-block-7-5"></a><span class="cf">try</span>:</span>
+<span id="cb7-6"><a href="#cb7-6" tabindex="-1" aria-label="code-block-7-6"></a>    myset.add(lst)  <span class="co"># add a list to a set?</span></span>
+<span id="cb7-7"><a href="#cb7-7" tabindex="-1" aria-label="code-block-7-7"></a><span class="cf">except</span> <span class="pp">TypeError</span> <span class="im">as</span> e:</span>
+<span id="cb7-8"><a href="#cb7-8" tabindex="-1" aria-label="code-block-7-8"></a>    <span class="bu">print</span>(<span class="ss">f'Error: </span><span class="sc">{</span>e<span class="sc">}</span><span class="ss">'</span>)  <span class="co"># Error: unhashable type: 'list'</span></span></code></pre>
+</div>
+<p>Because a list is an mutable value it can be changed via the
+<code>lst</code> reference <strong>after</strong> adding it to the set.
+Changing the list value without the set knowing, would change its hash
+value and therefore the list value would be at the wrong index and will
+no longer be found in the set.</p>
+<figure><img src="files/hashability/figure_list_in_set.png" alt="figure_list_in_set.png" class="figure mx-auto d-block"><div class="figcaption">figure_list_in_set.png</div>
+</figure><p>For this reason Python does not not define a hash function for
+mutable types. If you do want to add mutable values to a set, convert
+them to an immutable type:</p>
+<ul><li>list -&gt; tuple</li>
+<li>set -&gt; frozenset</li>
+<li>dict -&gt; frozendict</li>
+</ul><div class="codewrapper sourceCode" id="cb8">
+<h3 class="code-label">PYTHON<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
+</h3>
+<pre class="sourceCode python" tabindex="0"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" tabindex="-1" aria-label="code-block-8-1"></a><span class="im">from</span> <span class="bu">frozendict</span> <span class="im">import</span> <span class="bu">frozendict</span></span>
+<span id="cb8-2"><a href="#cb8-2" tabindex="-1" aria-label="code-block-8-2"></a></span>
+<span id="cb8-3"><a href="#cb8-3" tabindex="-1" aria-label="code-block-8-3"></a><span class="kw">def</span> to_immutable(obj):</span>
+<span id="cb8-4"><a href="#cb8-4" tabindex="-1" aria-label="code-block-8-4"></a>    <span class="cf">if</span> <span class="bu">isinstance</span>(obj, <span class="bu">list</span>):</span>
+<span id="cb8-5"><a href="#cb8-5" tabindex="-1" aria-label="code-block-8-5"></a>        <span class="cf">return</span> <span class="bu">tuple</span>(obj)</span>
+<span id="cb8-6"><a href="#cb8-6" tabindex="-1" aria-label="code-block-8-6"></a>    <span class="cf">elif</span> <span class="bu">isinstance</span>(obj, <span class="bu">set</span>):</span>
+<span id="cb8-7"><a href="#cb8-7" tabindex="-1" aria-label="code-block-8-7"></a>        <span class="cf">return</span> <span class="bu">frozenset</span>(obj)</span>
+<span id="cb8-8"><a href="#cb8-8" tabindex="-1" aria-label="code-block-8-8"></a>    <span class="cf">elif</span> <span class="bu">isinstance</span>(obj, <span class="bu">dict</span>):</span>
+<span id="cb8-9"><a href="#cb8-9" tabindex="-1" aria-label="code-block-8-9"></a>        <span class="cf">return</span> <span class="bu">frozendict</span>(obj)</span>
+<span id="cb8-10"><a href="#cb8-10" tabindex="-1" aria-label="code-block-8-10"></a>    <span class="cf">else</span>:</span>
+<span id="cb8-11"><a href="#cb8-11" tabindex="-1" aria-label="code-block-8-11"></a>        <span class="cf">raise</span> <span class="pp">TypeError</span>(<span class="ss">f"Unsupported type: </span><span class="sc">{</span><span class="bu">type</span>(obj)<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb8-12"><a href="#cb8-12" tabindex="-1" aria-label="code-block-8-12"></a></span>
+<span id="cb8-13"><a href="#cb8-13" tabindex="-1" aria-label="code-block-8-13"></a><span class="kw">def</span> to_mutable(obj):</span>
+<span id="cb8-14"><a href="#cb8-14" tabindex="-1" aria-label="code-block-8-14"></a>    <span class="cf">if</span> <span class="bu">isinstance</span>(obj, <span class="bu">tuple</span>):</span>
+<span id="cb8-15"><a href="#cb8-15" tabindex="-1" aria-label="code-block-8-15"></a>        <span class="cf">return</span> <span class="bu">list</span>(obj)</span>
+<span id="cb8-16"><a href="#cb8-16" tabindex="-1" aria-label="code-block-8-16"></a>    <span class="cf">elif</span> <span class="bu">isinstance</span>(obj, <span class="bu">frozenset</span>):</span>
+<span id="cb8-17"><a href="#cb8-17" tabindex="-1" aria-label="code-block-8-17"></a>        <span class="cf">return</span> <span class="bu">set</span>(obj)</span>
+<span id="cb8-18"><a href="#cb8-18" tabindex="-1" aria-label="code-block-8-18"></a>    <span class="cf">elif</span> <span class="bu">isinstance</span>(obj, <span class="bu">frozendict</span>):</span>
+<span id="cb8-19"><a href="#cb8-19" tabindex="-1" aria-label="code-block-8-19"></a>        <span class="cf">return</span> <span class="bu">dict</span>(obj)</span>
+<span id="cb8-20"><a href="#cb8-20" tabindex="-1" aria-label="code-block-8-20"></a>    <span class="cf">else</span>:</span>
+<span id="cb8-21"><a href="#cb8-21" tabindex="-1" aria-label="code-block-8-21"></a>        <span class="cf">raise</span> <span class="pp">TypeError</span>(<span class="ss">f"Unsupported type: </span><span class="sc">{</span><span class="bu">type</span>(obj)<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb8-22"><a href="#cb8-22" tabindex="-1" aria-label="code-block-8-22"></a></span>
+<span id="cb8-23"><a href="#cb8-23" tabindex="-1" aria-label="code-block-8-23"></a>myset <span class="op">=</span> <span class="bu">set</span>()  <span class="co"># empty set</span></span>
+<span id="cb8-24"><a href="#cb8-24" tabindex="-1" aria-label="code-block-8-24"></a>lst <span class="op">=</span> [<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>]</span>
+<span id="cb8-25"><a href="#cb8-25" tabindex="-1" aria-label="code-block-8-25"></a>st <span class="op">=</span> {<span class="dv">1</span>, <span class="dv">2</span> ,<span class="dv">3</span>}</span>
+<span id="cb8-26"><a href="#cb8-26" tabindex="-1" aria-label="code-block-8-26"></a>dct <span class="op">=</span> {<span class="dv">1</span>: <span class="st">'a'</span>, <span class="dv">2</span>: <span class="st">'b'</span>, <span class="dv">3</span>: <span class="st">'c'</span>}</span>
+<span id="cb8-27"><a href="#cb8-27" tabindex="-1" aria-label="code-block-8-27"></a></span>
+<span id="cb8-28"><a href="#cb8-28" tabindex="-1" aria-label="code-block-8-28"></a>myset.add(to_immutable(lst))  <span class="co"># covert to immutable type</span></span>
+<span id="cb8-29"><a href="#cb8-29" tabindex="-1" aria-label="code-block-8-29"></a>myset.add(to_immutable(st))</span>
+<span id="cb8-30"><a href="#cb8-30" tabindex="-1" aria-label="code-block-8-30"></a>myset.add(to_immutable(dct))</span>
+<span id="cb8-31"><a href="#cb8-31" tabindex="-1" aria-label="code-block-8-31"></a></span>
+<span id="cb8-32"><a href="#cb8-32" tabindex="-1" aria-label="code-block-8-32"></a><span class="cf">for</span> i <span class="kw">in</span> myset:</span>
+<span id="cb8-33"><a href="#cb8-33" tabindex="-1" aria-label="code-block-8-33"></a>    x <span class="op">=</span> to_mutable(i)  <span class="co"># optionally convert back to mutable type</span></span>
+<span id="cb8-34"><a href="#cb8-34" tabindex="-1" aria-label="code-block-8-34"></a>    <span class="bu">print</span>(<span class="bu">type</span>(x), x)</span></code></pre>
+</div>
+<pre class="text"><code>&lt;class 'set'&gt; {1, 2, 3}
+&lt;class 'list'&gt; [1, 2, 3]
+&lt;class 'dict'&gt; {1: 'a', 2: 'b', 3: 'c'}</code></pre>
+</div>
+<div class="section level2">
+<h2 id="dictionary">Dictionary<a class="anchor" aria-label="anchor" href="#dictionary"></a></h2>
+<p>Just like a set, a dictionary uses hashing to quickly search
+elements. An element of a dictionary is a key-value pair. You search for
+a key and get access to the associated value.</p>
+</div>
+<div class="section level2">
+<h2 id="why-immutable-types">Why Immutable Types?<a class="anchor" aria-label="anchor" href="#why-immutable-types"></a></h2>
+<p>Why does Python have immutable types? Because values of immutable
+type can safely be stored in a set and dictionary. If a reference is
+used to change a value after adding it, the original value is preserved
+so the set or dict can still find it.</p>
 <!--
 ::::::::::::::::::::::::::::::::::::: challenge
 ## challenge1
@@ -469,6 +582,7 @@ run [MGWD](https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/b
 Place links that you need to refer to multiple times across pages here. Delete
 any links that you are not going to use.
  -->
+</div>
 </div>
 
 
@@ -533,8 +647,8 @@ any links that you are not going to use.
   "url": "https://bterwijn.github.io/python-data-model/hashability.html",
   "identifier": "https://bterwijn.github.io/python-data-model/hashability.html",
   "dateCreated": "2026-12-20",
-  "dateModified": "2026-12-25",
-  "datePublished": "2026-12-25"
+  "dateModified": "2026-12-28",
+  "datePublished": "2026-12-28"
 }
 
   </script><script>
