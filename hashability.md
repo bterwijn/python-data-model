@@ -6,7 +6,7 @@ exercises: 20
 
 :::::::::::::::::::::::::::::::::::::: questions
 
-- Why are `set` and `dict` fast?
+- Why can only values of immutable type be added to a set? 
 
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
@@ -106,7 +106,11 @@ If we add all `N=10` values to the set we see that multiple values can be stored
 
 ![search_set.png](files/hashability/search_set.png)
 
-A set does this hashing when adding and searching automatically.
+A set does this hashing when adding and searching automatically, but it keeps the details of its implementation hidden. See a Data Structures and Algorithms (DSA) course for more information about hashing and data structures like (hash) sets. 
+Hashing allows for fast set operations even on large sets.
+
+![set_operations.png](files/hashability/set_operations.png)
+
 
 ## Adding a list to a set
 
@@ -148,7 +152,7 @@ def to_immutable(obj):
     else:
         raise TypeError(f"Unsupported type: {type(obj)}")
 
-def to_mutable(obj):
+def from_immutable(obj):
     if isinstance(obj, tuple):
         return list(obj)
     elif isinstance(obj, frozenset):
@@ -168,7 +172,7 @@ myset.add(to_immutable(st))
 myset.add(to_immutable(dct))
 
 for i in myset:
-    x = to_mutable(i)  # optionally convert back to mutable type
+    x = from_immutable(i)  # optionally convert back to mutable type
     print(type(x), x)
 ```
 
@@ -179,7 +183,8 @@ for i in myset:
 ```
 ## Dictionary
 
-Just like a set, a dictionary uses hashing to quickly search elements. An element of a dictionary is a key-value pair. You search for a key and get access to the associated value.
+Just like a set, a dictionary uses hashing to store and quickly search elements. An element of a dictionary is a key-value pair. You search for a key and get access to its associated value.
+
 
 ## Why Immutable Types?
 
