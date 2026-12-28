@@ -185,6 +185,7 @@ Just like a set, a dictionary uses hashing to quickly search elements. An elemen
 
 Why does Python have immutable types? Because values of immutable type can safely be stored in a set and dictionary. If a reference is used to change a value after adding it, the original value is preserved so the set or dict can still find it. 
 
+TODO: challenge, keypoints
 <!--
 ::::::::::::::::::::::::::::::::::::: challenge
 ## challenge1
