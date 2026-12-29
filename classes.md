@@ -16,7 +16,7 @@ exercises: 20
 
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
-## Classes are Mutable
+## Classes are Mutable Types
 
 This Vector2D example shows an object of a class is mutable, as if two variables reference the same object, then changing one changes the other. 
 
@@ -27,16 +27,13 @@ import memory_graph as mg
 class Vector2D:
     def __init__(self, x, y):
         self.v = [x, y]
-
-    def __repr__(self):  # enables printing
-        return f"Vector2D({self.v[0]}, {self.v[1]})"
-        
+       
 v1 = Vector2D(3, 4)
 v2 = v1
 mg.render(locals(), "vec1.png")
 
 v2.v.append(5)  # test mutability: v2 changes v1
-v2.more = 100
+v2.more = 100   #                  v2 changes v1
 mg.render(locals(), "vec2.png")
 ```
 
@@ -50,20 +47,31 @@ Earlier we spoke about the difference for values of mutable type between `x += y
 
 
 ``` python
+import memory_graph as mg
+
 a = [1, 2]
 b = a
+c = [3]
+mg.render(locals(), "list_add1.png")
 
-b += [3]     # change of value, changes 'a'
-b = b + [4]  # assignment of new value, 'a' is unaffected
+b += c     # change of value, changes 'a'
+b = b + c  # assignment of new value, 'a' is unaffected
+mg.render(locals(), "list_add2.png")
 ```
+| ![mutable1.png](files/classes/list_add1.png) | ![mutable2.png](files/classes/list_add2.png) |
+|:--------------:|:--------------:|
+| list_add1.png | list_add2.png |
 
-If we define these two operators for our Vector2D class we have to use two different dunder methodes:
+The same is true for objects after defining these two dunder methodes in "vector2d.py" for each operator:
 
-- `__iadd__` for `+=` 
-- `__add__` for `+`
+- `__iadd__(self, other)` for `+=` 
+- `__add__(self, other)` for `+`
+
+where `__iadd__()` changes the current value referenced by `self` and where `__add__()` creates a new value. Often it's helpful to define `__add__()` in terms of `+=`, defined by `__iadd__()`, to avoid code duplication.
 
 
 ``` python
+import memory_graph as mg
 import copy
 
 class Vector2D:
@@ -78,58 +86,59 @@ class Vector2D:
         self.v[1] += other.v[1]
         return self  # allows chaining of operations
 
+    def copy(self):
+        return copy.deepcopy(self)  # create a deep copy of self
+
     def __add__(self, other):  # enables addition (+)
-        c = copy.deepcopy(self)  # create a deep copy of self
-        c += other           # use the in-place addition method
-        return c             # return the new object
-        
-v1 = Vector2D(3, 4)
-v2 = Vector2D(1, 2)
-print(f'{v1=}')  # v1=Vector2D(3, 4)
-print(f'{v2=}')  # v2=Vector2D(1, 2)
-v1 += v2
-print(f'{v1=}')  # v1=Vector2D(4, 6)   v1 changed
-v3 = v1 + v2
-print(f'{v1=}')  # v1=Vector2D(4, 6)   v1 unchanged
-print(f'{v3=}')  # v3=Vector2D(5, 8)
+        c = self.copy()  # create a copy of self
+        c += other       # use the in-place addition method
+        return c         # return the new object
+
+a = Vector2D(3, 4)
+b = a
+c = Vector2D(1, 2)
+mg.render(locals(), "vector2d1.png")
+
+b += c     # change of value, changes 'a'
+b = b + c  # assignment of new value, 'a' is unaffected
+mg.render(locals(), "vector2d2.png")
    
 ```
+| ![mutable1.png](files/classes/vector2d1.png) | ![mutable2.png](files/classes/vector2d2.png) |
+|:--------------:|:--------------:|
+| vector2d1.png | vector2d2.png |
+
+
+## Adding Vector2D objects to set
+
+After adding `a` to a set and searching for `b` we find it, but we don't find `c` even though it as the same value. The reason is that a set uses both `hash()` and `==` to search for elements, and that these operations for a class are by default defined in terms of identity. So because `c` not the same object as `a` it is not found.
 
 
 ``` python
-import copy
+import vector2d
 
-class Vector2D:
-    def __init__(self, x, y):
-        self.v = [x, y]
+a = vector2d.Vector2D(3, 4)
+b = a
+c = vector2d.Vector2D(3, 4)
 
-    def __repr__(self):  # enables printing
-        return f"Vector2D({self.v[0]}, {self.v[1]})"
+myset = {a}
+print(b in myset)  # True
+print(c in myset)  # False, *PROBLEM*
 
-    def __iadd__(self, other):  # enables in-place addition (+=)
-        self.v[0] += other.v[0]
-        self.v[1] += other.v[1]
-        return self  # allows chaining of operations
+# default __hash__ is based on object identity, not value equality.
+print(hash(a))
+print(hash(b))
+print(hash(c))
 
-    def __add__(self, other):  # enables addition (+)
-        c = copy.deepcopy(self)  # create a deep copy of self
-        c += other           # use the in-place addition method
-        return c             # return the new object
-        
-v1 = Vector2D(3, 4)
-v2 = Vector2D(1, 2)
-v3 = Vector2D(4, 6)
-myset = {v1, v3}
-print(f'{myset=}')
-print( v1 in myset )       # True
-print( v2 in myset )       # False
-print( (v1+v2) in myset )  # False  **PROBLEM**
+# default __eq__is based on object identity, not value equality.
+print(a == b)
+print(a == c)
 
-print(f'{myset=}')
-for v in myset:
-    print(type(v), v)  # print the result
 ```
 
+To fix this problem we have two options. The first options is to define the `__hash__()` and `__eq__()` in terms of value:
+
+
 ``` python
 import copy
 
@@ -145,28 +154,45 @@ class Vector2D:
         self.v[1] += other.v[1]
         return self  # allows chaining of operations
 
-    def __add__(self, other):  # enables addition (+)
-        c = copy.deepcopy(self)  # create a deep copy of self
-        c += other           # use the in-place addition method
-        return c             # return the new object
+    def copy(self):
+        return copy.deepcopy(self)  # create a deep copy of self
 
-    def __eq__(self, other):
-        return self.v == other.v  # enables equality comparison (==)
+    def __add__(self, other):  # enables addition (+)
+        c = self.copy()  # create a copy of self
+        c += other       # use the in-place addition method
+        return c         # return the new object
 
     def __hash__(self):
-        return hash(tuple(self.v))  # enables hashing
-        
-v1 = Vector2D(3, 4)
-v2 = Vector2D(1, 2)
-v3 = Vector2D(4, 6)
-myset = {v1, v3}
-print( v1 in myset )       # True
-print( v2 in myset )       # False
-print( (v1+v2) in myset )  # True
+        return hash(tuple(self.v))  # defined hash() based on value
 
-for v in myset:
-    print(type(v), v)  # print the result
+    def __eq__(self, other):
+        return self.v == other.v  # define == based on value
+        
+a = Vector2D(3, 4)
+b = a
+c = Vector2D(3, 4)
+d = Vector2D(10, 20)
+
+myset = {a}
+print(b in myset)  # True
+print(c in myset)  # True
+print(d in myset)  # False, correct as value of 'd' is not in myset
+
+# as hash() is now based on value not identity
+print(hash(a))  # 1079245023883434373
+print(hash(c))  # 1079245023883434373
+
+# and as == is now based on value not identity
+print(a == c)  # True
+
+# even though 'a' and 'c' have different identities
+print(a is c)  # False
 ```
+
+The problem with this approach it that we now have mutables values in a set that are indexed based on their value. A mutable values can change value after it is added to a set without the set knowing. In that case the value is likely at the wrong index and can no longer be found.
+
+The second options avoids this problem by conversion to and from immutable type, but this conversion does require more memory and is slightly slower.
+
 
 ``` python
 import copy
@@ -183,10 +209,13 @@ class Vector2D:
         self.v[1] += other.v[1]
         return self  # allows chaining of operations
 
+    def copy(self):
+        return copy.deepcopy(self)  # create a deep copy of self
+
     def __add__(self, other):  # enables addition (+)
-        c = copy.deepcopy(self)  # create a deep copy of self
-        c += other           # use the in-place addition method
-        return c             # return the new object
+        c = self.copy()  # create a copy of self
+        c += other       # use the in-place addition method
+        return c         # return the new object
 
     def to_immutable(self):
         return tuple(self.v)  # convert to an immutable tuple
@@ -194,19 +223,24 @@ class Vector2D:
     @classmethod
     def from_immutable(cls, immutable_tuple):
         return cls(*immutable_tuple)  # create a new instance from an immutable tuple
-        
-v1 = Vector2D(3, 4)
-v2 = Vector2D(1, 2)
-v3 = Vector2D(4, 6)
-myset = {v1.to_immutable(), v3.to_immutable()}
-print( v1.to_immutable() in myset )       # True
-print( v2.to_immutable() in myset )       # False
-print( (v1+v2).to_immutable() in myset )  # True
+
+
+a = Vector2D(3, 4)
+b = a
+c = Vector2D(3, 4)
+d = Vector2D(10, 20)
+
+myset = {a.to_immutable()}
+print(b.to_immutable() in myset)  # True
+print(c.to_immutable() in myset)  # True
+print(d.to_immutable() in myset)  # False, correct as value of 'd' is not in myset
 
 for v in myset:
-    vec = Vector2D.from_immutable(v)  # convert back Vector2D
+    vec = Vector2D.from_immutable(v)  # convert back to Vector2D
     print(type(vec), vec)  # print the result
 ```
+
+Which of these two approaches is best depends on the situation the set is used in. Choose wisely.
 
 TODO: challenge, keypoints
 <!--
