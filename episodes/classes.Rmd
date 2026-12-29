@@ -16,7 +16,7 @@ exercises: 20
 
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
-## Classes are Mutable
+## Classes are Mutable Types
 
 This Vector2D example shows an object of a class is mutable, as if two variables reference the same object, then changing one changes the other. 
 
@@ -31,23 +31,46 @@ This Vector2D example shows an object of a class is mutable, as if two variables
 
 Earlier we spoke about the difference for values of mutable type between `x += y` and `x = x + y`:
 
-```{python, file="files/classes/iadd_add.py", eval=FALSE, python.reticulate=FALSE}
+```{python, file="files/classes/list_add.py", eval=FALSE, python.reticulate=FALSE}
 ```
+| ![mutable1.png](files/classes/list_add1.png) | ![mutable2.png](files/classes/list_add2.png) |
+|:--------------:|:--------------:|
+| list_add1.png | list_add2.png |
 
-If we define these two operators for our Vector2D class we have to use two different dunder methodes:
+The same is true for objects after defining these two dunder methodes in "vector2d.py" for each operator:
 
-- `__iadd__` for `+=` 
-- `__add__` for `+`
+- `__iadd__(self, other)` for `+=` 
+- `__add__(self, other)` for `+`
+
+where `__iadd__()` changes the current value referenced by `self` and where `__add__()` creates a new value. Often it's helpful to define `__add__()` in terms of `+=`, defined by `__iadd__()`, to avoid code duplication.
 
 ```{python, file="files/classes/vector2d.py", eval=FALSE, python.reticulate=FALSE}
 ```
+| ![mutable1.png](files/classes/vector2d1.png) | ![mutable2.png](files/classes/vector2d2.png) |
+|:--------------:|:--------------:|
+| vector2d1.png | vector2d2.png |
+
+
+## Adding Vector2D objects to set
+
+After adding `a` to a set and searching for `b` we find it, but we don't find `c` even though it as the same value. The reason is that a set uses both `hash()` and `==` to search for elements, and that these operations for a class are by default defined in terms of identity. So because `c` not the same object as `a` it is not found.
 
 ```{python, file="files/classes/vector_id.py", eval=FALSE, python.reticulate=FALSE}
 ```
+
+To fix this problem we have two options. The first options is to define the `__hash__()` and `__eq__()` in terms of value:
+
 ```{python, file="files/classes/vector_hash.py", eval=FALSE, python.reticulate=FALSE}
 ```
+
+The problem with this approach it that we now have mutables values in a set that are indexed based on their value. A mutable values can change value after it is added to a set without the set knowing. In that case the value is likely at the wrong index and can no longer be found.
+
+The second options avoids this problem by conversion to and from immutable type, but this conversion does require more memory and is slightly slower.
+
 ```{python, file="files/classes/vector_immu.py", eval=FALSE, python.reticulate=FALSE}
 ```
+
+Which of these two approaches is best depends on the situation the set is used in. Choose wisely.
 
 TODO: challenge, keypoints
 <!--

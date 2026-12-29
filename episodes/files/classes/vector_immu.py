@@ -12,10 +12,13 @@ class Vector2D:
         self.v[1] += other.v[1]
         return self  # allows chaining of operations
 
+    def copy(self):
+        return copy.deepcopy(self)  # create a deep copy of self
+
     def __add__(self, other):  # enables addition (+)
-        c = copy.deepcopy(self)  # create a deep copy of self
-        c += other           # use the in-place addition method
-        return c             # return the new object
+        c = self.copy()  # create a copy of self
+        c += other       # use the in-place addition method
+        return c         # return the new object
 
     def to_immutable(self):
         return tuple(self.v)  # convert to an immutable tuple
@@ -23,15 +26,18 @@ class Vector2D:
     @classmethod
     def from_immutable(cls, immutable_tuple):
         return cls(*immutable_tuple)  # create a new instance from an immutable tuple
-        
-v1 = Vector2D(3, 4)
-v2 = Vector2D(1, 2)
-v3 = Vector2D(4, 6)
-myset = {v1.to_immutable(), v3.to_immutable()}
-print( v1.to_immutable() in myset )       # True
-print( v2.to_immutable() in myset )       # False
-print( (v1+v2).to_immutable() in myset )  # True
+
+
+a = Vector2D(3, 4)
+b = a
+c = Vector2D(3, 4)
+d = Vector2D(10, 20)
+
+myset = {a.to_immutable()}
+print(b.to_immutable() in myset)  # True
+print(c.to_immutable() in myset)  # True
+print(d.to_immutable() in myset)  # False, correct as value of 'd' is not in myset
 
 for v in myset:
-    vec = Vector2D.from_immutable(v)  # convert back Vector2D
+    vec = Vector2D.from_immutable(v)  # convert back to Vector2D
     print(type(vec), vec)  # print the result

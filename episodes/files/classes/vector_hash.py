@@ -12,24 +12,36 @@ class Vector2D:
         self.v[1] += other.v[1]
         return self  # allows chaining of operations
 
-    def __add__(self, other):  # enables addition (+)
-        c = copy.deepcopy(self)  # create a deep copy of self
-        c += other           # use the in-place addition method
-        return c             # return the new object
+    def copy(self):
+        return copy.deepcopy(self)  # create a deep copy of self
 
-    def __eq__(self, other):
-        return self.v == other.v  # enables equality comparison (==)
+    def __add__(self, other):  # enables addition (+)
+        c = self.copy()  # create a copy of self
+        c += other       # use the in-place addition method
+        return c         # return the new object
 
     def __hash__(self):
-        return hash(tuple(self.v))  # enables hashing
-        
-v1 = Vector2D(3, 4)
-v2 = Vector2D(1, 2)
-v3 = Vector2D(4, 6)
-myset = {v1, v3}
-print( v1 in myset )       # True
-print( v2 in myset )       # False
-print( (v1+v2) in myset )  # True
+        return hash(tuple(self.v))  # defined hash() based on value
 
-for v in myset:
-    print(type(v), v)  # print the result
+    def __eq__(self, other):
+        return self.v == other.v  # define == based on value
+        
+a = Vector2D(3, 4)
+b = a
+c = Vector2D(3, 4)
+d = Vector2D(10, 20)
+
+myset = {a}
+print(b in myset)  # True
+print(c in myset)  # True
+print(d in myset)  # False, correct as value of 'd' is not in myset
+
+# as hash() is now based on value not identity
+print(hash(a))  # 1079245023883434373
+print(hash(c))  # 1079245023883434373
+
+# and as == is now based on value not identity
+print(a == c)  # True
+
+# even though 'a' and 'c' have different identities
+print(a is c)  # False
