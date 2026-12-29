@@ -1,31 +1,20 @@
-import copy
+import vector2d
 
-class Vector2D:
-    def __init__(self, x, y):
-        self.v = [x, y]
+a = vector2d.Vector2D(3, 4)
+b = a
+c = vector2d.Vector2D(3, 4)
 
-    def __repr__(self):  # enables printing
-        return f"Vector2D({self.v[0]}, {self.v[1]})"
+myset = {a}
+print(b in myset)  # True
+print(c in myset)  # False, *PROBLEM*
 
-    def __iadd__(self, other):  # enables in-place addition (+=)
-        self.v[0] += other.v[0]
-        self.v[1] += other.v[1]
-        return self  # allows chaining of operations
+# default __hash__ is based on object identity, not value equality.
+print(hash(a))
+print(hash(b))
+print(hash(c))
 
-    def __add__(self, other):  # enables addition (+)
-        c = copy.deepcopy(self)  # create a deep copy of self
-        c += other           # use the in-place addition method
-        return c             # return the new object
-        
-v1 = Vector2D(3, 4)
-v2 = Vector2D(1, 2)
-v3 = Vector2D(4, 6)
-myset = {v1, v3}
-print(f'{myset=}')
-print( v1 in myset )       # True
-print( v2 in myset )       # False
-print( (v1+v2) in myset )  # False  **PROBLEM**
+# default __eq__is based on object identity, not value equality.
+print(a == b)
+print(a == c)
 
-print(f'{myset=}')
-for v in myset:
-    print(type(v), v)  # print the result
+
