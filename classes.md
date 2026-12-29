@@ -102,7 +102,10 @@ mg.render(locals(), "vector2d1.png")
 b += c     # change of value, changes 'a'
 b = b + c  # assignment of new value, 'a' is unaffected
 mg.render(locals(), "vector2d2.png")
-   
+
+print(f'{a=}')  # a=Vector2D(4, 6)
+print(f'{b=}')  # b=Vector2D(5, 8)
+print(f'{c=}')  # c=Vector2D(1, 2)
 ```
 | ![mutable1.png](files/classes/vector2d1.png) | ![mutable2.png](files/classes/vector2d2.png) |
 |:--------------:|:--------------:|
