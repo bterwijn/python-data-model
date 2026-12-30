@@ -510,13 +510,13 @@ found.</p>
 <span id="cb4-9"><a href="#cb4-9" tabindex="-1" aria-label="code-block-4-9"></a><span class="bu">print</span>(c <span class="kw">in</span> myset)  <span class="co"># False, *PROBLEM*</span></span>
 <span id="cb4-10"><a href="#cb4-10" tabindex="-1" aria-label="code-block-4-10"></a></span>
 <span id="cb4-11"><a href="#cb4-11" tabindex="-1" aria-label="code-block-4-11"></a><span class="co"># default __hash__ is based on object identity, not value equality.</span></span>
-<span id="cb4-12"><a href="#cb4-12" tabindex="-1" aria-label="code-block-4-12"></a><span class="bu">print</span>(<span class="bu">hash</span>(a))</span>
-<span id="cb4-13"><a href="#cb4-13" tabindex="-1" aria-label="code-block-4-13"></a><span class="bu">print</span>(<span class="bu">hash</span>(b))</span>
-<span id="cb4-14"><a href="#cb4-14" tabindex="-1" aria-label="code-block-4-14"></a><span class="bu">print</span>(<span class="bu">hash</span>(c))</span>
+<span id="cb4-12"><a href="#cb4-12" tabindex="-1" aria-label="code-block-4-12"></a><span class="bu">print</span>(<span class="bu">hash</span>(a))  <span class="co"># 8120483776495</span></span>
+<span id="cb4-13"><a href="#cb4-13" tabindex="-1" aria-label="code-block-4-13"></a><span class="bu">print</span>(<span class="bu">hash</span>(b))  <span class="co"># 8120483776495 (same)</span></span>
+<span id="cb4-14"><a href="#cb4-14" tabindex="-1" aria-label="code-block-4-14"></a><span class="bu">print</span>(<span class="bu">hash</span>(c))  <span class="co"># 8120483776498 (different)</span></span>
 <span id="cb4-15"><a href="#cb4-15" tabindex="-1" aria-label="code-block-4-15"></a></span>
 <span id="cb4-16"><a href="#cb4-16" tabindex="-1" aria-label="code-block-4-16"></a><span class="co"># default __eq__is based on object identity, not value equality.</span></span>
-<span id="cb4-17"><a href="#cb4-17" tabindex="-1" aria-label="code-block-4-17"></a><span class="bu">print</span>(a <span class="op">==</span> b)</span>
-<span id="cb4-18"><a href="#cb4-18" tabindex="-1" aria-label="code-block-4-18"></a><span class="bu">print</span>(a <span class="op">==</span> c)</span></code></pre>
+<span id="cb4-17"><a href="#cb4-17" tabindex="-1" aria-label="code-block-4-17"></a><span class="bu">print</span>(a <span class="op">==</span> b)  <span class="co"># True</span></span>
+<span id="cb4-18"><a href="#cb4-18" tabindex="-1" aria-label="code-block-4-18"></a><span class="bu">print</span>(a <span class="op">==</span> c)  <span class="co"># False</span></span></code></pre>
 </div>
 <p>To fix this problem we have two options. The first options is to
 define the <code>__hash__()</code> and <code>__eq__()</code> in terms of
@@ -533,44 +533,31 @@ value:</p>
 <span id="cb5-7"><a href="#cb5-7" tabindex="-1" aria-label="code-block-5-7"></a>    <span class="kw">def</span> <span class="fu">__repr__</span>(<span class="va">self</span>):  <span class="co"># enables printing</span></span>
 <span id="cb5-8"><a href="#cb5-8" tabindex="-1" aria-label="code-block-5-8"></a>        <span class="cf">return</span> <span class="ss">f"Vector2D(</span><span class="sc">{</span><span class="va">self</span><span class="sc">.</span>v[<span class="dv">0</span>]<span class="sc">}</span><span class="ss">, </span><span class="sc">{</span><span class="va">self</span><span class="sc">.</span>v[<span class="dv">1</span>]<span class="sc">}</span><span class="ss">)"</span></span>
 <span id="cb5-9"><a href="#cb5-9" tabindex="-1" aria-label="code-block-5-9"></a></span>
-<span id="cb5-10"><a href="#cb5-10" tabindex="-1" aria-label="code-block-5-10"></a>    <span class="kw">def</span> <span class="fu">__iadd__</span>(<span class="va">self</span>, other):  <span class="co"># enables in-place addition (+=)</span></span>
-<span id="cb5-11"><a href="#cb5-11" tabindex="-1" aria-label="code-block-5-11"></a>        <span class="va">self</span>.v[<span class="dv">0</span>] <span class="op">+=</span> other.v[<span class="dv">0</span>]</span>
-<span id="cb5-12"><a href="#cb5-12" tabindex="-1" aria-label="code-block-5-12"></a>        <span class="va">self</span>.v[<span class="dv">1</span>] <span class="op">+=</span> other.v[<span class="dv">1</span>]</span>
-<span id="cb5-13"><a href="#cb5-13" tabindex="-1" aria-label="code-block-5-13"></a>        <span class="cf">return</span> <span class="va">self</span>  <span class="co"># allows chaining of operations</span></span>
-<span id="cb5-14"><a href="#cb5-14" tabindex="-1" aria-label="code-block-5-14"></a></span>
-<span id="cb5-15"><a href="#cb5-15" tabindex="-1" aria-label="code-block-5-15"></a>    <span class="kw">def</span> copy(<span class="va">self</span>):</span>
-<span id="cb5-16"><a href="#cb5-16" tabindex="-1" aria-label="code-block-5-16"></a>        <span class="cf">return</span> copy.deepcopy(<span class="va">self</span>)  <span class="co"># create a deep copy of self</span></span>
-<span id="cb5-17"><a href="#cb5-17" tabindex="-1" aria-label="code-block-5-17"></a></span>
-<span id="cb5-18"><a href="#cb5-18" tabindex="-1" aria-label="code-block-5-18"></a>    <span class="kw">def</span> <span class="fu">__add__</span>(<span class="va">self</span>, other):  <span class="co"># enables addition (+)</span></span>
-<span id="cb5-19"><a href="#cb5-19" tabindex="-1" aria-label="code-block-5-19"></a>        c <span class="op">=</span> <span class="va">self</span>.copy()  <span class="co"># create a copy of self</span></span>
-<span id="cb5-20"><a href="#cb5-20" tabindex="-1" aria-label="code-block-5-20"></a>        c <span class="op">+=</span> other       <span class="co"># use the in-place addition method</span></span>
-<span id="cb5-21"><a href="#cb5-21" tabindex="-1" aria-label="code-block-5-21"></a>        <span class="cf">return</span> c         <span class="co"># return the new object</span></span>
-<span id="cb5-22"><a href="#cb5-22" tabindex="-1" aria-label="code-block-5-22"></a></span>
-<span id="cb5-23"><a href="#cb5-23" tabindex="-1" aria-label="code-block-5-23"></a>    <span class="kw">def</span> <span class="fu">__hash__</span>(<span class="va">self</span>):</span>
-<span id="cb5-24"><a href="#cb5-24" tabindex="-1" aria-label="code-block-5-24"></a>        <span class="cf">return</span> <span class="bu">hash</span>(<span class="bu">tuple</span>(<span class="va">self</span>.v))  <span class="co"># defined hash() based on value</span></span>
+<span id="cb5-10"><a href="#cb5-10" tabindex="-1" aria-label="code-block-5-10"></a>    <span class="kw">def</span> <span class="fu">__hash__</span>(<span class="va">self</span>):</span>
+<span id="cb5-11"><a href="#cb5-11" tabindex="-1" aria-label="code-block-5-11"></a>        <span class="cf">return</span> <span class="bu">hash</span>(<span class="bu">tuple</span>(<span class="va">self</span>.v))  <span class="co"># defined hash() based on value</span></span>
+<span id="cb5-12"><a href="#cb5-12" tabindex="-1" aria-label="code-block-5-12"></a></span>
+<span id="cb5-13"><a href="#cb5-13" tabindex="-1" aria-label="code-block-5-13"></a>    <span class="kw">def</span> <span class="fu">__eq__</span>(<span class="va">self</span>, other):</span>
+<span id="cb5-14"><a href="#cb5-14" tabindex="-1" aria-label="code-block-5-14"></a>        <span class="cf">return</span> <span class="va">self</span>.v <span class="op">==</span> other.v  <span class="co"># define == based on value</span></span>
+<span id="cb5-15"><a href="#cb5-15" tabindex="-1" aria-label="code-block-5-15"></a>        </span>
+<span id="cb5-16"><a href="#cb5-16" tabindex="-1" aria-label="code-block-5-16"></a>a <span class="op">=</span> Vector2D(<span class="dv">3</span>, <span class="dv">4</span>)</span>
+<span id="cb5-17"><a href="#cb5-17" tabindex="-1" aria-label="code-block-5-17"></a>b <span class="op">=</span> a</span>
+<span id="cb5-18"><a href="#cb5-18" tabindex="-1" aria-label="code-block-5-18"></a>c <span class="op">=</span> Vector2D(<span class="dv">3</span>, <span class="dv">4</span>)</span>
+<span id="cb5-19"><a href="#cb5-19" tabindex="-1" aria-label="code-block-5-19"></a>d <span class="op">=</span> Vector2D(<span class="dv">10</span>, <span class="dv">20</span>)</span>
+<span id="cb5-20"><a href="#cb5-20" tabindex="-1" aria-label="code-block-5-20"></a></span>
+<span id="cb5-21"><a href="#cb5-21" tabindex="-1" aria-label="code-block-5-21"></a>myset <span class="op">=</span> {a}</span>
+<span id="cb5-22"><a href="#cb5-22" tabindex="-1" aria-label="code-block-5-22"></a><span class="bu">print</span>(b <span class="kw">in</span> myset)  <span class="co"># True</span></span>
+<span id="cb5-23"><a href="#cb5-23" tabindex="-1" aria-label="code-block-5-23"></a><span class="bu">print</span>(c <span class="kw">in</span> myset)  <span class="co"># True</span></span>
+<span id="cb5-24"><a href="#cb5-24" tabindex="-1" aria-label="code-block-5-24"></a><span class="bu">print</span>(d <span class="kw">in</span> myset)  <span class="co"># False, correct as value of 'd' is not in myset</span></span>
 <span id="cb5-25"><a href="#cb5-25" tabindex="-1" aria-label="code-block-5-25"></a></span>
-<span id="cb5-26"><a href="#cb5-26" tabindex="-1" aria-label="code-block-5-26"></a>    <span class="kw">def</span> <span class="fu">__eq__</span>(<span class="va">self</span>, other):</span>
-<span id="cb5-27"><a href="#cb5-27" tabindex="-1" aria-label="code-block-5-27"></a>        <span class="cf">return</span> <span class="va">self</span>.v <span class="op">==</span> other.v  <span class="co"># define == based on value</span></span>
-<span id="cb5-28"><a href="#cb5-28" tabindex="-1" aria-label="code-block-5-28"></a>        </span>
-<span id="cb5-29"><a href="#cb5-29" tabindex="-1" aria-label="code-block-5-29"></a>a <span class="op">=</span> Vector2D(<span class="dv">3</span>, <span class="dv">4</span>)</span>
-<span id="cb5-30"><a href="#cb5-30" tabindex="-1" aria-label="code-block-5-30"></a>b <span class="op">=</span> a</span>
-<span id="cb5-31"><a href="#cb5-31" tabindex="-1" aria-label="code-block-5-31"></a>c <span class="op">=</span> Vector2D(<span class="dv">3</span>, <span class="dv">4</span>)</span>
-<span id="cb5-32"><a href="#cb5-32" tabindex="-1" aria-label="code-block-5-32"></a>d <span class="op">=</span> Vector2D(<span class="dv">10</span>, <span class="dv">20</span>)</span>
-<span id="cb5-33"><a href="#cb5-33" tabindex="-1" aria-label="code-block-5-33"></a></span>
-<span id="cb5-34"><a href="#cb5-34" tabindex="-1" aria-label="code-block-5-34"></a>myset <span class="op">=</span> {a}</span>
-<span id="cb5-35"><a href="#cb5-35" tabindex="-1" aria-label="code-block-5-35"></a><span class="bu">print</span>(b <span class="kw">in</span> myset)  <span class="co"># True</span></span>
-<span id="cb5-36"><a href="#cb5-36" tabindex="-1" aria-label="code-block-5-36"></a><span class="bu">print</span>(c <span class="kw">in</span> myset)  <span class="co"># True</span></span>
-<span id="cb5-37"><a href="#cb5-37" tabindex="-1" aria-label="code-block-5-37"></a><span class="bu">print</span>(d <span class="kw">in</span> myset)  <span class="co"># False, correct as value of 'd' is not in myset</span></span>
-<span id="cb5-38"><a href="#cb5-38" tabindex="-1" aria-label="code-block-5-38"></a></span>
-<span id="cb5-39"><a href="#cb5-39" tabindex="-1" aria-label="code-block-5-39"></a><span class="co"># as hash() is now based on value not identity</span></span>
-<span id="cb5-40"><a href="#cb5-40" tabindex="-1" aria-label="code-block-5-40"></a><span class="bu">print</span>(<span class="bu">hash</span>(a))  <span class="co"># 1079245023883434373</span></span>
-<span id="cb5-41"><a href="#cb5-41" tabindex="-1" aria-label="code-block-5-41"></a><span class="bu">print</span>(<span class="bu">hash</span>(c))  <span class="co"># 1079245023883434373</span></span>
-<span id="cb5-42"><a href="#cb5-42" tabindex="-1" aria-label="code-block-5-42"></a></span>
-<span id="cb5-43"><a href="#cb5-43" tabindex="-1" aria-label="code-block-5-43"></a><span class="co"># and as == is now based on value not identity</span></span>
-<span id="cb5-44"><a href="#cb5-44" tabindex="-1" aria-label="code-block-5-44"></a><span class="bu">print</span>(a <span class="op">==</span> c)  <span class="co"># True</span></span>
-<span id="cb5-45"><a href="#cb5-45" tabindex="-1" aria-label="code-block-5-45"></a></span>
-<span id="cb5-46"><a href="#cb5-46" tabindex="-1" aria-label="code-block-5-46"></a><span class="co"># even though 'a' and 'c' have different identities</span></span>
-<span id="cb5-47"><a href="#cb5-47" tabindex="-1" aria-label="code-block-5-47"></a><span class="bu">print</span>(a <span class="kw">is</span> c)  <span class="co"># False</span></span></code></pre>
+<span id="cb5-26"><a href="#cb5-26" tabindex="-1" aria-label="code-block-5-26"></a><span class="co"># as hash() is now based on value not identity</span></span>
+<span id="cb5-27"><a href="#cb5-27" tabindex="-1" aria-label="code-block-5-27"></a><span class="bu">print</span>(<span class="bu">hash</span>(a))  <span class="co"># 1079245023883434373</span></span>
+<span id="cb5-28"><a href="#cb5-28" tabindex="-1" aria-label="code-block-5-28"></a><span class="bu">print</span>(<span class="bu">hash</span>(c))  <span class="co"># 1079245023883434373</span></span>
+<span id="cb5-29"><a href="#cb5-29" tabindex="-1" aria-label="code-block-5-29"></a></span>
+<span id="cb5-30"><a href="#cb5-30" tabindex="-1" aria-label="code-block-5-30"></a><span class="co"># and as == is now based on value not identity</span></span>
+<span id="cb5-31"><a href="#cb5-31" tabindex="-1" aria-label="code-block-5-31"></a><span class="bu">print</span>(a <span class="op">==</span> c)  <span class="co"># True</span></span>
+<span id="cb5-32"><a href="#cb5-32" tabindex="-1" aria-label="code-block-5-32"></a></span>
+<span id="cb5-33"><a href="#cb5-33" tabindex="-1" aria-label="code-block-5-33"></a><span class="co"># even though 'a' and 'c' have different identities</span></span>
+<span id="cb5-34"><a href="#cb5-34" tabindex="-1" aria-label="code-block-5-34"></a><span class="bu">print</span>(a <span class="kw">is</span> c)  <span class="co"># False</span></span></code></pre>
 </div>
 <p>The problem with this approach it that we now have mutables values in
 a set that are indexed based on their value. A mutable values can change
@@ -591,40 +578,27 @@ slightly slower.</p>
 <span id="cb6-7"><a href="#cb6-7" tabindex="-1" aria-label="code-block-6-7"></a>    <span class="kw">def</span> <span class="fu">__repr__</span>(<span class="va">self</span>):  <span class="co"># enables printing</span></span>
 <span id="cb6-8"><a href="#cb6-8" tabindex="-1" aria-label="code-block-6-8"></a>        <span class="cf">return</span> <span class="ss">f"Vector2D(</span><span class="sc">{</span><span class="va">self</span><span class="sc">.</span>v[<span class="dv">0</span>]<span class="sc">}</span><span class="ss">, </span><span class="sc">{</span><span class="va">self</span><span class="sc">.</span>v[<span class="dv">1</span>]<span class="sc">}</span><span class="ss">)"</span></span>
 <span id="cb6-9"><a href="#cb6-9" tabindex="-1" aria-label="code-block-6-9"></a></span>
-<span id="cb6-10"><a href="#cb6-10" tabindex="-1" aria-label="code-block-6-10"></a>    <span class="kw">def</span> <span class="fu">__iadd__</span>(<span class="va">self</span>, other):  <span class="co"># enables in-place addition (+=)</span></span>
-<span id="cb6-11"><a href="#cb6-11" tabindex="-1" aria-label="code-block-6-11"></a>        <span class="va">self</span>.v[<span class="dv">0</span>] <span class="op">+=</span> other.v[<span class="dv">0</span>]</span>
-<span id="cb6-12"><a href="#cb6-12" tabindex="-1" aria-label="code-block-6-12"></a>        <span class="va">self</span>.v[<span class="dv">1</span>] <span class="op">+=</span> other.v[<span class="dv">1</span>]</span>
-<span id="cb6-13"><a href="#cb6-13" tabindex="-1" aria-label="code-block-6-13"></a>        <span class="cf">return</span> <span class="va">self</span>  <span class="co"># allows chaining of operations</span></span>
-<span id="cb6-14"><a href="#cb6-14" tabindex="-1" aria-label="code-block-6-14"></a></span>
-<span id="cb6-15"><a href="#cb6-15" tabindex="-1" aria-label="code-block-6-15"></a>    <span class="kw">def</span> copy(<span class="va">self</span>):</span>
-<span id="cb6-16"><a href="#cb6-16" tabindex="-1" aria-label="code-block-6-16"></a>        <span class="cf">return</span> copy.deepcopy(<span class="va">self</span>)  <span class="co"># create a deep copy of self</span></span>
+<span id="cb6-10"><a href="#cb6-10" tabindex="-1" aria-label="code-block-6-10"></a>    <span class="kw">def</span> to_immutable(<span class="va">self</span>):</span>
+<span id="cb6-11"><a href="#cb6-11" tabindex="-1" aria-label="code-block-6-11"></a>        <span class="cf">return</span> <span class="bu">tuple</span>(<span class="va">self</span>.v)  <span class="co"># convert to an immutable tuple</span></span>
+<span id="cb6-12"><a href="#cb6-12" tabindex="-1" aria-label="code-block-6-12"></a></span>
+<span id="cb6-13"><a href="#cb6-13" tabindex="-1" aria-label="code-block-6-13"></a>    <span class="at">@classmethod</span></span>
+<span id="cb6-14"><a href="#cb6-14" tabindex="-1" aria-label="code-block-6-14"></a>    <span class="kw">def</span> from_immutable(cls, immutable_tuple):</span>
+<span id="cb6-15"><a href="#cb6-15" tabindex="-1" aria-label="code-block-6-15"></a>        <span class="cf">return</span> cls(<span class="op">*</span>immutable_tuple)  <span class="co"># create a new instance from an immutable tuple</span></span>
+<span id="cb6-16"><a href="#cb6-16" tabindex="-1" aria-label="code-block-6-16"></a></span>
 <span id="cb6-17"><a href="#cb6-17" tabindex="-1" aria-label="code-block-6-17"></a></span>
-<span id="cb6-18"><a href="#cb6-18" tabindex="-1" aria-label="code-block-6-18"></a>    <span class="kw">def</span> <span class="fu">__add__</span>(<span class="va">self</span>, other):  <span class="co"># enables addition (+)</span></span>
-<span id="cb6-19"><a href="#cb6-19" tabindex="-1" aria-label="code-block-6-19"></a>        c <span class="op">=</span> <span class="va">self</span>.copy()  <span class="co"># create a copy of self</span></span>
-<span id="cb6-20"><a href="#cb6-20" tabindex="-1" aria-label="code-block-6-20"></a>        c <span class="op">+=</span> other       <span class="co"># use the in-place addition method</span></span>
-<span id="cb6-21"><a href="#cb6-21" tabindex="-1" aria-label="code-block-6-21"></a>        <span class="cf">return</span> c         <span class="co"># return the new object</span></span>
+<span id="cb6-18"><a href="#cb6-18" tabindex="-1" aria-label="code-block-6-18"></a>a <span class="op">=</span> Vector2D(<span class="dv">3</span>, <span class="dv">4</span>)</span>
+<span id="cb6-19"><a href="#cb6-19" tabindex="-1" aria-label="code-block-6-19"></a>b <span class="op">=</span> a</span>
+<span id="cb6-20"><a href="#cb6-20" tabindex="-1" aria-label="code-block-6-20"></a>c <span class="op">=</span> Vector2D(<span class="dv">3</span>, <span class="dv">4</span>)</span>
+<span id="cb6-21"><a href="#cb6-21" tabindex="-1" aria-label="code-block-6-21"></a>d <span class="op">=</span> Vector2D(<span class="dv">10</span>, <span class="dv">20</span>)</span>
 <span id="cb6-22"><a href="#cb6-22" tabindex="-1" aria-label="code-block-6-22"></a></span>
-<span id="cb6-23"><a href="#cb6-23" tabindex="-1" aria-label="code-block-6-23"></a>    <span class="kw">def</span> to_immutable(<span class="va">self</span>):</span>
-<span id="cb6-24"><a href="#cb6-24" tabindex="-1" aria-label="code-block-6-24"></a>        <span class="cf">return</span> <span class="bu">tuple</span>(<span class="va">self</span>.v)  <span class="co"># convert to an immutable tuple</span></span>
-<span id="cb6-25"><a href="#cb6-25" tabindex="-1" aria-label="code-block-6-25"></a></span>
-<span id="cb6-26"><a href="#cb6-26" tabindex="-1" aria-label="code-block-6-26"></a>    <span class="at">@classmethod</span></span>
-<span id="cb6-27"><a href="#cb6-27" tabindex="-1" aria-label="code-block-6-27"></a>    <span class="kw">def</span> from_immutable(cls, immutable_tuple):</span>
-<span id="cb6-28"><a href="#cb6-28" tabindex="-1" aria-label="code-block-6-28"></a>        <span class="cf">return</span> cls(<span class="op">*</span>immutable_tuple)  <span class="co"># create a new instance from an immutable tuple</span></span>
-<span id="cb6-29"><a href="#cb6-29" tabindex="-1" aria-label="code-block-6-29"></a></span>
-<span id="cb6-30"><a href="#cb6-30" tabindex="-1" aria-label="code-block-6-30"></a></span>
-<span id="cb6-31"><a href="#cb6-31" tabindex="-1" aria-label="code-block-6-31"></a>a <span class="op">=</span> Vector2D(<span class="dv">3</span>, <span class="dv">4</span>)</span>
-<span id="cb6-32"><a href="#cb6-32" tabindex="-1" aria-label="code-block-6-32"></a>b <span class="op">=</span> a</span>
-<span id="cb6-33"><a href="#cb6-33" tabindex="-1" aria-label="code-block-6-33"></a>c <span class="op">=</span> Vector2D(<span class="dv">3</span>, <span class="dv">4</span>)</span>
-<span id="cb6-34"><a href="#cb6-34" tabindex="-1" aria-label="code-block-6-34"></a>d <span class="op">=</span> Vector2D(<span class="dv">10</span>, <span class="dv">20</span>)</span>
-<span id="cb6-35"><a href="#cb6-35" tabindex="-1" aria-label="code-block-6-35"></a></span>
-<span id="cb6-36"><a href="#cb6-36" tabindex="-1" aria-label="code-block-6-36"></a>myset <span class="op">=</span> {a.to_immutable()}</span>
-<span id="cb6-37"><a href="#cb6-37" tabindex="-1" aria-label="code-block-6-37"></a><span class="bu">print</span>(b.to_immutable() <span class="kw">in</span> myset)  <span class="co"># True</span></span>
-<span id="cb6-38"><a href="#cb6-38" tabindex="-1" aria-label="code-block-6-38"></a><span class="bu">print</span>(c.to_immutable() <span class="kw">in</span> myset)  <span class="co"># True</span></span>
-<span id="cb6-39"><a href="#cb6-39" tabindex="-1" aria-label="code-block-6-39"></a><span class="bu">print</span>(d.to_immutable() <span class="kw">in</span> myset)  <span class="co"># False, correct as value of 'd' is not in myset</span></span>
-<span id="cb6-40"><a href="#cb6-40" tabindex="-1" aria-label="code-block-6-40"></a></span>
-<span id="cb6-41"><a href="#cb6-41" tabindex="-1" aria-label="code-block-6-41"></a><span class="cf">for</span> v <span class="kw">in</span> myset:</span>
-<span id="cb6-42"><a href="#cb6-42" tabindex="-1" aria-label="code-block-6-42"></a>    vec <span class="op">=</span> Vector2D.from_immutable(v)  <span class="co"># convert back to Vector2D</span></span>
-<span id="cb6-43"><a href="#cb6-43" tabindex="-1" aria-label="code-block-6-43"></a>    <span class="bu">print</span>(<span class="bu">type</span>(vec), vec)  <span class="co"># print the result</span></span></code></pre>
+<span id="cb6-23"><a href="#cb6-23" tabindex="-1" aria-label="code-block-6-23"></a>myset <span class="op">=</span> {a.to_immutable()}</span>
+<span id="cb6-24"><a href="#cb6-24" tabindex="-1" aria-label="code-block-6-24"></a><span class="bu">print</span>(b.to_immutable() <span class="kw">in</span> myset)  <span class="co"># True</span></span>
+<span id="cb6-25"><a href="#cb6-25" tabindex="-1" aria-label="code-block-6-25"></a><span class="bu">print</span>(c.to_immutable() <span class="kw">in</span> myset)  <span class="co"># True</span></span>
+<span id="cb6-26"><a href="#cb6-26" tabindex="-1" aria-label="code-block-6-26"></a><span class="bu">print</span>(d.to_immutable() <span class="kw">in</span> myset)  <span class="co"># False, correct as value of 'd' is not in myset</span></span>
+<span id="cb6-27"><a href="#cb6-27" tabindex="-1" aria-label="code-block-6-27"></a></span>
+<span id="cb6-28"><a href="#cb6-28" tabindex="-1" aria-label="code-block-6-28"></a><span class="cf">for</span> v <span class="kw">in</span> myset:</span>
+<span id="cb6-29"><a href="#cb6-29" tabindex="-1" aria-label="code-block-6-29"></a>    vec <span class="op">=</span> Vector2D.from_immutable(v)  <span class="co"># convert back to Vector2D</span></span>
+<span id="cb6-30"><a href="#cb6-30" tabindex="-1" aria-label="code-block-6-30"></a>    <span class="bu">print</span>(<span class="bu">type</span>(vec), vec)  <span class="co"># print the result</span></span></code></pre>
 </div>
 <p>Which of these two approaches is best depends on the situation the
 set is used in. Choose wisely.</p>

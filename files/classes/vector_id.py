@@ -9,12 +9,12 @@ print(b in myset)  # True
 print(c in myset)  # False, *PROBLEM*
 
 # default __hash__ is based on object identity, not value equality.
-print(hash(a))
-print(hash(b))
-print(hash(c))
+print(hash(a))  # 8120483776495
+print(hash(b))  # 8120483776495 (same)
+print(hash(c))  # 8120483776498 (different)
 
 # default __eq__is based on object identity, not value equality.
-print(a == b)
-print(a == c)
+print(a == b)  # True
+print(a == c)  # False
 
 

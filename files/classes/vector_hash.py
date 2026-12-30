@@ -7,19 +7,6 @@ class Vector2D:
     def __repr__(self):  # enables printing
         return f"Vector2D({self.v[0]}, {self.v[1]})"
 
-    def __iadd__(self, other):  # enables in-place addition (+=)
-        self.v[0] += other.v[0]
-        self.v[1] += other.v[1]
-        return self  # allows chaining of operations
-
-    def copy(self):
-        return copy.deepcopy(self)  # create a deep copy of self
-
-    def __add__(self, other):  # enables addition (+)
-        c = self.copy()  # create a copy of self
-        c += other       # use the in-place addition method
-        return c         # return the new object
-
     def __hash__(self):
         return hash(tuple(self.v))  # defined hash() based on value
 
