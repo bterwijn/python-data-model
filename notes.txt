@@ -1,23 +1,23 @@
 
 
-# install docker on Linux Mint
+Install docker on Linux Mint to quickly regenerate the website locally after making changes, as GitHub pages takes too long. 
 
 sudo apt update
 sudo apt install docker.io
 sudo systemctl enable --now docker
 
 
-test install:
+Test the docker install:
 
 sudo docker run --rm hello-world
 
 
-download Carpentries/workbench:
+Download Carpentries/workbench:
 
 sudo docker pull carpentries/workbench-docker:latest
 
 
-in config.yaml directory run:
+Then in config.yaml directory run:
 
 sudo docker run --rm -it \
     --user "$(id -u):$(id -g)" \
@@ -29,7 +29,7 @@ sudo docker run --rm -it \
     carpentries/workbench-docker:latest \
     -e 'sandpaper::serve(host="0.0.0.0", port=4321, quiet=FALSE)'
 
-this is in script 'workbench.sh'
+Or simply run script 'workbench.sh' there.
 
 
 With options:
@@ -42,12 +42,15 @@ With options:
 --entrypoint R           Starts R directly instead of RStudio Server.
 sandpaper::serve()       Builds, serves and monitors your lesson for changes.
 
-The bind mount means your files remain on your Linux Mint filesystem, including after the container is removed.
 
-
-add user to docker group, so 'sudo' is not needed:
+Add user to docker group, so 'sudo' is not needed:
 
 sudo usermod -aG docker "$USER"
 newgrp docker
 
+
+
+In directory 'episodes' you find the different sections of this course.
+A section includes images, python files, output, ... from subdirectories in 'episodes/files'
+Run the 'make_all.sh' in 'episodes/files' to regenerate most of these files.
 
