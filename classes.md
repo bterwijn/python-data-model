@@ -27,7 +27,7 @@ import memory_graph as mg
 class Vector2D:
     def __init__(self, x, y):
         self.v = [x, y]
-       
+
 v1 = Vector2D(3, 4)
 v2 = v1
 mg.render(locals(), "vec1.png")
@@ -40,6 +40,7 @@ mg.render(locals(), "vec2.png")
 | ![mutable1.png](files/classes/vec1.png) | ![mutable2.png](files/classes/vec2.png) |
 |:--------------:|:--------------:|
 | vec1.png | vec2.png |
+Or see it in [MGWD](https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/classes/vec_wd.py&play)
 
 ## Operators += and +
 
@@ -61,6 +62,7 @@ mg.render(locals(), "list_add2.png")
 | ![mutable1.png](files/classes/list_add1.png) | ![mutable2.png](files/classes/list_add2.png) |
 |:--------------:|:--------------:|
 | list_add1.png | list_add2.png |
+Or see it in [MGWD](https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/classes/list_add_wd.py&play)
 
 The same is true for objects after defining these two dunder methodes in "vector2d.py" for each operator:
 
@@ -110,7 +112,7 @@ print(f'{c=}')  # c=Vector2D(1, 2)
 | ![mutable1.png](files/classes/vector2d1.png) | ![mutable2.png](files/classes/vector2d2.png) |
 |:--------------:|:--------------:|
 | vector2d1.png | vector2d2.png |
-
+Or see it in [MGWD](https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/classes/vector2d_wd.py&play)
 
 ## Adding Vector2D objects to set
 
@@ -138,6 +140,7 @@ print(a == b)  # True
 print(a == c)  # False
 
 ```
+Or see it in [MGWD](https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/classes/vector_id_wd.py&play)
 
 To fix this problem we have two options. The first options is to define the `__hash__()` and `__eq__()` in terms of value:
 
@@ -178,6 +181,7 @@ print(a == c)  # True
 # even though 'a' and 'c' have different identities
 print(a is c)  # False
 ```
+Or see it in [MGWD](https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/classes/vector_hash_wd.py&play)
 
 The problem with this approach it that we now have mutables values in a set that are indexed based on their value. A mutable values can change value after it is added to a set without the set knowing. In that case the value is likely at the wrong index and can no longer be found.
 
@@ -216,6 +220,8 @@ for v in myset:
     vec = Vector2D.from_immutable(v)  # convert back to Vector2D
     print(type(vec), vec)  # print the result
 ```
+Or see it in [MGWD](https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/classes/vector_immu_wd.py&play)
+
 
 Which of these two approaches is best depends on the situation the set is used in. Choose wisely.
 
