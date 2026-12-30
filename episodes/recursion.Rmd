@@ -16,7 +16,28 @@ exercises: 20
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
 
-factorial
+```{python, file="files/recursion/factorial.py", eval=FALSE, python.reticulate=FALSE}
+```
+![nested_list.png](files/recursion/factorial.png) |
+|:-------------:|
+| factorial.png |
+see it in [MGWD](https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/recursion/factorial_wd.py&play)
+
+
+```{python, file="files/recursion/sum_list.py", eval=FALSE, python.reticulate=FALSE}
+```
+![nested_list.png](files/recursion/sum_list.png) |
+|:------------:|
+| sum_list.png |
+see it in [MGWD](https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/recursion/sum_list_wd.py&play)
+
+
+```{python, file="files/recursion/sum_list_shared.py", eval=FALSE, python.reticulate=FALSE}
+```
+![nested_list.png](files/recursion/sum_list_shared.png) |
+|:-------------------:|
+| sum_list_shared.png |
+see it in [MGWD](https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/recursion/sum_list_shared_wd.py&play)
 
 'Continue' button
 
