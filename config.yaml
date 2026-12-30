@@ -70,6 +70,7 @@ episodes:
 - introduction.Rmd
 - mutability.Rmd
 - functions.Rmd
+- recursion.Rmd
 - copying.Rmd
 - hashability.Rmd
 - classes.Rmd
