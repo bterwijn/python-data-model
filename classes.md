@@ -129,13 +129,13 @@ print(b in myset)  # True
 print(c in myset)  # False, *PROBLEM*
 
 # default __hash__ is based on object identity, not value equality.
-print(hash(a))
-print(hash(b))
-print(hash(c))
+print(hash(a))  # 8120483776495
+print(hash(b))  # 8120483776495 (same)
+print(hash(c))  # 8120483776498 (different)
 
 # default __eq__is based on object identity, not value equality.
-print(a == b)
-print(a == c)
+print(a == b)  # True
+print(a == c)  # False
 
 ```
 
@@ -151,19 +151,6 @@ class Vector2D:
 
     def __repr__(self):  # enables printing
         return f"Vector2D({self.v[0]}, {self.v[1]})"
-
-    def __iadd__(self, other):  # enables in-place addition (+=)
-        self.v[0] += other.v[0]
-        self.v[1] += other.v[1]
-        return self  # allows chaining of operations
-
-    def copy(self):
-        return copy.deepcopy(self)  # create a deep copy of self
-
-    def __add__(self, other):  # enables addition (+)
-        c = self.copy()  # create a copy of self
-        c += other       # use the in-place addition method
-        return c         # return the new object
 
     def __hash__(self):
         return hash(tuple(self.v))  # defined hash() based on value
@@ -206,19 +193,6 @@ class Vector2D:
 
     def __repr__(self):  # enables printing
         return f"Vector2D({self.v[0]}, {self.v[1]})"
-
-    def __iadd__(self, other):  # enables in-place addition (+=)
-        self.v[0] += other.v[0]
-        self.v[1] += other.v[1]
-        return self  # allows chaining of operations
-
-    def copy(self):
-        return copy.deepcopy(self)  # create a deep copy of self
-
-    def __add__(self, other):  # enables addition (+)
-        c = self.copy()  # create a copy of self
-        c += other       # use the in-place addition method
-        return c         # return the new object
 
     def to_immutable(self):
         return tuple(self.v)  # convert to an immutable tuple
