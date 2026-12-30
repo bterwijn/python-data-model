@@ -26,6 +26,7 @@ This Vector2D example shows an object of a class is mutable, as if two variables
 | ![mutable1.png](files/classes/vec1.png) | ![mutable2.png](files/classes/vec2.png) |
 |:--------------:|:--------------:|
 | vec1.png | vec2.png |
+Or see it in [MGWD](https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/classes/vec_wd.py&play)
 
 ## Operators += and +
 
@@ -36,6 +37,7 @@ Earlier we spoke about the difference for values of mutable type between `x += y
 | ![mutable1.png](files/classes/list_add1.png) | ![mutable2.png](files/classes/list_add2.png) |
 |:--------------:|:--------------:|
 | list_add1.png | list_add2.png |
+Or see it in [MGWD](https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/classes/list_add_wd.py&play)
 
 The same is true for objects after defining these two dunder methodes in "vector2d.py" for each operator:
 
@@ -49,7 +51,7 @@ where `__iadd__()` changes the current value referenced by `self` and where `__a
 | ![mutable1.png](files/classes/vector2d1.png) | ![mutable2.png](files/classes/vector2d2.png) |
 |:--------------:|:--------------:|
 | vector2d1.png | vector2d2.png |
-
+Or see it in [MGWD](https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/classes/vector2d_wd.py&play)
 
 ## Adding Vector2D objects to set
 
@@ -57,11 +59,13 @@ After adding `a` to a set and searching for `b` we find it, but we don't find `c
 
 ```{python, file="files/classes/vector_id.py", eval=FALSE, python.reticulate=FALSE}
 ```
+Or see it in [MGWD](https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/classes/vector_id_wd.py&play)
 
 To fix this problem we have two options. The first options is to define the `__hash__()` and `__eq__()` in terms of value:
 
 ```{python, file="files/classes/vector_hash.py", eval=FALSE, python.reticulate=FALSE}
 ```
+Or see it in [MGWD](https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/classes/vector_hash_wd.py&play)
 
 The problem with this approach it that we now have mutables values in a set that are indexed based on their value. A mutable values can change value after it is added to a set without the set knowing. In that case the value is likely at the wrong index and can no longer be found.
 
@@ -69,6 +73,8 @@ The second options avoids this problem by conversion to and from immutable type,
 
 ```{python, file="files/classes/vector_immu.py", eval=FALSE, python.reticulate=FALSE}
 ```
+Or see it in [MGWD](https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/classes/vector_immu_wd.py&play)
+
 
 Which of these two approaches is best depends on the situation the set is used in. Choose wisely.
 
