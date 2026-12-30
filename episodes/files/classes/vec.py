@@ -3,7 +3,7 @@ import memory_graph as mg
 class Vector2D:
     def __init__(self, x, y):
         self.v = [x, y]
-       
+
 v1 = Vector2D(3, 4)
 v2 = v1
 mg.render(locals(), "vec1.png")
