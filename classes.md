@@ -146,7 +146,6 @@ To fix this problem we have two options. The first options is to define the `__h
 
 
 ``` python
-import copy
 
 class Vector2D:
     def __init__(self, x, y):
@@ -189,7 +188,6 @@ The second options avoids this problem by conversion to and from immutable type,
 
 
 ``` python
-import copy
 
 class Vector2D:
     def __init__(self, x, y):
