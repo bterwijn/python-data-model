@@ -16,7 +16,59 @@ exercises: 20
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
 
-factorial
+
+``` python
+import memory_graph as mg
+
+def factorial(n):
+    if n==0:
+        mg.render(mg.stack(), "factorial.png")
+        return 1
+    result = n * factorial(n-1)
+    return result
+
+print(factorial(4))  # 24
+```
+![nested_list.png](files/recursion/factorial.png) |
+|:-------------:|
+| factorial.png |
+see it in [MGWD](https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/recursion/factorial_wd.py&play)
+
+
+
+``` python
+import memory_graph as mg
+
+def sum_list(lst):
+    if not lst:
+        mg.render(mg.stack(), "sum_list.png")
+        return 0
+    return lst[0] + sum_list(lst[1:])
+
+print( sum_list([1, 2, 3, 4]) )  # 10
+```
+![nested_list.png](files/recursion/sum_list.png) |
+|:------------:|
+| sum_list.png |
+see it in [MGWD](https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/recursion/sum_list_wd.py&play)
+
+
+
+``` python
+import memory_graph as mg
+
+def sum_list(lst, i=0):
+    if i == len(lst):
+        mg.render(mg.stack(), "sum_list_shared.png")
+        return 0
+    return lst[i] + sum_list(lst, i+1)
+
+print( sum_list([1, 2, 3, 4]) )  # 10
+```
+![nested_list.png](files/recursion/sum_list_shared.png) |
+|:-------------------:|
+| sum_list_shared.png |
+see it in [MGWD](https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/recursion/sum_list_shared_wd.py&play)
 
 'Continue' button
 
