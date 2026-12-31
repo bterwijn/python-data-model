@@ -192,8 +192,8 @@ for i in myset:
 
 ``` text
 <class 'set'> {1, 2, 3}
-<class 'list'> [1, 2, 3]
 <class 'dict'> {1: 'a', 2: 'b', 3: 'c'}
+<class 'list'> [1, 2, 3]
 ```
 ## Dictionary
 

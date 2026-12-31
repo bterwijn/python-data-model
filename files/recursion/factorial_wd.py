@@ -1,6 +1,6 @@
 
 def factorial(n):
-    if n==0:
+    if n==0:  # stop condition
         return 1
     result = n * factorial(n-1)
     return result

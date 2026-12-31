@@ -61,14 +61,14 @@ factorial(4) = 4 * factorial(3)
 
 ## Summing a list
 
-Similarly we can use recursion to compute `sum([[1, 2, 3, 4]])` that results in `10`. 
+Similarly we can also using recursion to compute the summuation of a list, say `sum([[1, 2, 3, 4]])` which should result in `10`. We can do this with our own recursive `sum_list([1, 2, 3, 4])` function that repeatedly adds the first element `1` to the remainder of the list `sum_list([2, 3, 4])`. 
 
 
 ``` python
 import memory_graph as mg
 
 def sum_list(lst):
-    if len(lst) == 0:
+    if len(lst) == 0:  # stop condition
         mg.render(mg.stack(), "sum_list.png")
         return 0
     return lst[0] + sum_list(lst[1:])
@@ -99,9 +99,9 @@ print( sum_list([1, 2, 3, 4]) )  # 10
 | sum_list_shared.png |
 see it in [MGWD](https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/recursion/sum_list_shared_wd.py&timestep=1&play)
 
-This is faster and generally better, but now all the function calls share the same list so that when one changes the list all functions see the effect and this could be a source of bugs. 
+This is faster and generally better, but now all the function calls share the same list so that when one changes the list all functions see the effect and so this could also be a source of bugs. Be careful with sharing value.
 
-We discussed recursion here to get a better understand of the call stack. Each function call gets its own local variables on the call stack, but these variable can share their value if you choose to. We will stop here but much more can be said about recursion as it's a powerful way of programming and thinking for certain problems. If later you want to learn more about recursion have a look at [this recursion explanation](https://github.com/bterwijn/invocation_tree#iteration-and-recursion) that uses the invocation_tree visualizer instead of memory_graph visualizer.
+We discussed recursion here to get a better understand of the call stack. Each function call gets its own local variables on the call stack, but these variable can share their value if you choose to. We will stop here but much more can be said about recursion as it's a powerful way of programming and thinking for certain problems. If later you want to learn more about recursion have a look at [this recursion explanation](https://github.com/bterwijn/invocation_tree#iteration-and-recursion) that uses the invocation_tree visualizer instead of memory_graph visualizer that we use here.
 
 
 
