@@ -433,15 +433,19 @@ The final result is computed as:</p>
              = 4 * 6
              = 24</code></pre>
 </section><section><h2 class="section-heading" id="summing-a-list">Summing a list<a class="anchor" aria-label="anchor" href="#summing-a-list"></a></h2>
-<hr class="half-width"><p>Similarly we can use recursion to compute
-<code>sum([[1, 2, 3, 4]])</code> that results in <code>10</code>.</p>
+<hr class="half-width"><p>Similarly we can also using recursion to compute the summuation of a
+list, say <code>sum([[1, 2, 3, 4]])</code> which should result in
+<code>10</code>. We can do this with our own recursive
+<code>sum_list([1, 2, 3, 4])</code> function that repeatedly adds the
+first element <code>1</code> to the remainder of the list
+<code>sum_list([2, 3, 4])</code>.</p>
 <div class="codewrapper sourceCode" id="cb4">
 <h3 class="code-label">PYTHON<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
 </h3>
 <pre class="sourceCode python" tabindex="0"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" tabindex="-1" aria-label="code-block-4-1"></a><span class="im">import</span> memory_graph <span class="im">as</span> mg</span>
 <span id="cb4-2"><a href="#cb4-2" tabindex="-1" aria-label="code-block-4-2"></a></span>
 <span id="cb4-3"><a href="#cb4-3" tabindex="-1" aria-label="code-block-4-3"></a><span class="kw">def</span> sum_list(lst):</span>
-<span id="cb4-4"><a href="#cb4-4" tabindex="-1" aria-label="code-block-4-4"></a>    <span class="cf">if</span> <span class="bu">len</span>(lst) <span class="op">==</span> <span class="dv">0</span>:</span>
+<span id="cb4-4"><a href="#cb4-4" tabindex="-1" aria-label="code-block-4-4"></a>    <span class="cf">if</span> <span class="bu">len</span>(lst) <span class="op">==</span> <span class="dv">0</span>:  <span class="co"># stop condition</span></span>
 <span id="cb4-5"><a href="#cb4-5" tabindex="-1" aria-label="code-block-4-5"></a>        mg.render(mg.stack(), <span class="st">"sum_list.png"</span>)</span>
 <span id="cb4-6"><a href="#cb4-6" tabindex="-1" aria-label="code-block-4-6"></a>        <span class="cf">return</span> <span class="dv">0</span></span>
 <span id="cb4-7"><a href="#cb4-7" tabindex="-1" aria-label="code-block-4-7"></a>    <span class="cf">return</span> lst[<span class="dv">0</span>] <span class="op">+</span> sum_list(lst[<span class="dv">1</span>:])</span>
@@ -474,7 +478,8 @@ index that tells the function where the list starts.</p>
 </tr></tbody></table><p>see it in <a href="https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/recursion/sum_list_shared_wd.py&amp;timestep=1&amp;play" class="external-link">MGWD</a></p>
 <p>This is faster and generally better, but now all the function calls
 share the same list so that when one changes the list all functions see
-the effect and this could be a source of bugs.</p>
+the effect and so this could also be a source of bugs. Be careful with
+sharing value.</p>
 <p>We discussed recursion here to get a better understand of the call
 stack. Each function call gets its own local variables on the call
 stack, but these variable can share their value if you choose to. We
@@ -482,7 +487,7 @@ will stop here but much more can be said about recursion as it’s a
 powerful way of programming and thinking for certain problems. If later
 you want to learn more about recursion have a look at <a href="https://github.com/bterwijn/invocation_tree#iteration-and-recursion" class="external-link">this
 recursion explanation</a> that uses the invocation_tree visualizer
-instead of memory_graph visualizer.</p>
+instead of memory_graph visualizer that we use here.</p>
 <p>TODO ‘Continue’ button</p>
 <!--
 ::::::::::::::::::::::::::::::::::::: challenge
