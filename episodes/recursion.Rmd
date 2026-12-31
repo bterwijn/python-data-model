@@ -15,37 +15,66 @@ exercises: 20
 - TODO
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
+## Factorial
+
+The factorial of 4, written as `4!`, is `1 * 2 * 3 * 4 = 24`. We can compute this using:
+
+```python
+import math
+
+print(math.factorial(4)) # 24
+```
+
+We can also use a recursive function to compute `4!`. A recursive function is a function that calls itself. Then we also need a base case as stop condition to prevent the function from calling itself indefinitely. Each time a function it called it gets added to the call stack with its local variables, so that each separate call has its own local variables.
 
 ```{python, file="files/recursion/factorial.py", eval=FALSE, python.reticulate=FALSE}
 ```
+
+The `factorial()` function is called five time, reducing `n` each time, until the stop condition `n == 0` is reached. Then these function calls start returning their result one by one producing the result.
+
 ![nested_list.png](files/recursion/factorial.png) |
 |:-------------:|
 | factorial.png |
-see it in [MGWD](https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/recursion/factorial_wd.py&play)
 
+Watch each step of the recursive execution in [MGWD](https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/recursion/factorial_wd.py&timestep=1&play). The final result is computed as: 
+
+```
+factorial(4) = 4 * factorial(3)
+             = 4 * 3 * factorial(2)
+             = 4 * 3 * 2 * factorial(1)
+             = 4 * 3 * 2 * 1
+             = 4 * 3 * 2
+             = 4 * 6
+             = 24
+```
+
+## Summing a list
+
+Similarly we can use recursion to compute `sum([[1, 2, 3, 4]])` that results in `10`. 
 
 ```{python, file="files/recursion/sum_list.py", eval=FALSE, python.reticulate=FALSE}
 ```
 ![nested_list.png](files/recursion/sum_list.png) |
 |:------------:|
 | sum_list.png |
-see it in [MGWD](https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/recursion/sum_list_wd.py&play)
+see it in [MGWD](https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/recursion/sum_list_wd.py&timestep=1&play)
 
+Each function calls the next function with `lst[1:]`. This is the slicing operator that creates a sublist starting at index 1 to the end. But, this sublist creation takes processing time and memory. It is faster to pass a single list to all functions calls with a start index that tells the function where the list starts. 
 
 ```{python, file="files/recursion/sum_list_shared.py", eval=FALSE, python.reticulate=FALSE}
 ```
 ![nested_list.png](files/recursion/sum_list_shared.png) |
 |:-------------------:|
 | sum_list_shared.png |
-see it in [MGWD](https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/recursion/sum_list_shared_wd.py&play)
+see it in [MGWD](https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/python-data-model/refs/heads/main/episodes/files/recursion/sum_list_shared_wd.py&timestep=1&play)
 
-'Continue' button
+This is faster and generally better, but now all the function calls share the same list so that when one changes the list all functions see the effect and this could be a source of bugs. 
 
-multiply list, copy, shared
+We discussed recursion here to get a better understand of the call stack. Each function call gets its own local variables on the call stack, but these variable can share their value if you choose to. We will stop here but much more can be said about recursion as it's a powerful way of programming and thinking for certain problems. If later you want to learn more about recursion have a look at [this recursion explanation](https://github.com/bterwijn/invocation_tree#iteration-and-recursion) that uses the invocation_tree visualizer instead of memory_graph visualizer.
 
-better understand the call stack, eacj function call gets its own local variables until it returns
 
-invocation tree reference
+
+TODO 'Continue' button
 
 <!--
 ::::::::::::::::::::::::::::::::::::: challenge
